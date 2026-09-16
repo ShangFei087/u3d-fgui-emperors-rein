@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1015,609">
+  <displayList>
+    <component id="n0_j8rl" name="n0" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="0,0"/>
+    <component id="n1_j8rl" name="n1" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="203,0"/>
+    <component id="n2_j8rl" name="n2" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="406,0"/>
+    <component id="n3_j8rl" name="n3" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="609,0"/>
+    <component id="n4_j8rl" name="n4" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="812,0"/>
+  </displayList>
+</component>

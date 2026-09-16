@@ -1034,9 +1034,7 @@ namespace CaiFuZhiJia_3997
                 long winCredit = winInfo.win;
                 long crcreditBefore = MainBlackboardController.Instance.myRealCredit;
                 long creditAfter = MainBlackboardController.Instance.myRealCredit + winCredit;
-                string gameUID = string.IsNullOrEmpty(ContentModel.Instance.curGameGuid)
-                    ? "-1"
-                    : ContentModel.Instance.curGameGuid;
+                string gameUID = string.IsNullOrEmpty(ContentModel.Instance.curGameGuid) ? "-1" : ContentModel.Instance.curGameGuid;
                 long createdAt = winInfo.time;
                 TableJackpotRecordAsyncManager.Instance.AddJackpotRecord(jpLevel, jpName, winCredit, crcreditBefore,
                     creditAfter, gameUID, createdAt);
@@ -1047,12 +1045,17 @@ namespace CaiFuZhiJia_3997
                 {
                     //算法卡加分后同步分数
                     Debug.Log("通知算法卡赢得联网彩金");
-                    JSONNode data = JSONNode.Parse((string)res);
-                    int JackpotWin = (int)data["JackpotWin"];
-                    long creditBefore = MainBlackboardController.Instance.myRealCredit;
-                    long creditAfter = creditBefore + JackpotWin;
-
-                    MainBlackboardController.Instance.SetMyRealCredit(creditAfter);
+                    JSONNode jsonData = JSONNode.Parse((string)res);
+                    int jackpotWin = (int)jsonData["JackpotWin"];
+                    PageManager.Instance.OpenPageAsync(PageName.CaiFuZhiJiaPopupSmallGameWin,
+                        new EventData<Dictionary<string, object>>("",
+                            new Dictionary<string, object>() { ["jackpotWinBet"] = jackpotWin, ["jackpotWinType"] = winInfo.jackpotId }), (eventData) =>
+                        {
+                            long creditBefore = MainBlackboardController.Instance.myRealCredit;
+                            long creditResult = creditBefore + jackpotWin;
+                            MainBlackboardController.Instance.SetMyRealCredit(creditResult);
+                        });
+                    
                 }, (err) => { DebugUtils.Log(err.msg); });
             }
             catch (Exception ex)
@@ -1474,7 +1477,7 @@ namespace CaiFuZhiJia_3997
 
                 _currentNotWinCount = 0;
             }
-            
+
             _panelCtrl.ChangButtonNo(false);
             DebugUtils.Log("进入空闲模式！！！");
             // 本剧同步玩家金钱

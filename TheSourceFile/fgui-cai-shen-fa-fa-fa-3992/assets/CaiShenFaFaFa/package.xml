@@ -206,11 +206,53 @@
     <component id="p6cc5z" name="Game_SlotMachine.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
     <component id="p6cc60" name="Effect_Panel.xml" path="/moudules/pageGameMain/Effect_Panel/" exported="true"/>
     <component id="p6cc61" name="anchorFrame.xml" path="/components/common/" exported="true"/>
-    <component id="nczl62" name="anchorPayLines.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
-    <component id="nczl63" name="slotCover.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
-    <component id="nczl64" name="symbolAnimator.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
-    <component id="nczl65" name="symbol.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
-    <component id="nczl66" name="symbols.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
+    <component id="nczl62" name="anchorPayLines.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <component id="nczl63" name="slotCover.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <component id="nczl64" name="symbolAnimator.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <component id="nczl65" name="symbol.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <component id="nczl66" name="symbols.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <image id="j8rl67" name="ng_sym01_bp.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl68" name="ng_sym16_mini_en.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6a" name="ng_sym16_major_en.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6c" name="ng_sym13_cj.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6d" name="ng_sym12_bonus.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6e" name="ng_sym11_scatter.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6g" name="ng_sym10_jin.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6h" name="ng_sym08_cs.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6i" name="ng_sym07_lu.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6j" name="ng_sym06_nv.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6k" name="ng_sym05_nan.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6l" name="ng_sym04_yp.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6m" name="ng_sym03_gu.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6n" name="ng_sym02_hb.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6o" name="ng_sym09_yin.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6p" name="ng_sym16_minnor_en.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <component id="j8rl6q" name="reel.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
+    <component id="j8rl6r" name="reels.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
+    <image id="hclj6u" name="开机界面2.png" path="/images/效果图/"/>
+    <image id="hclj6v" name="load_bg_01.png" path="/images/popupGameLoading/"/>
+    <image id="hclj6w" name="load_bg_02.png" path="/images/popupGameLoading/"/>
+    <image id="hclj6x" name="load_bg_03.png" path="/images/popupGameLoading/" scale="9grid" scale9grid="214,22,428,44" qualityOption="source"/>
+    <image id="hclj6y" name="load_bg_04.png" path="/images/popupGameLoading/" scale="tile" scale9grid="2,3,797,46"/>
+    <image id="hclj6z" name="load_bg_05.png" path="/images/popupGameLoading/"/>
+    <image id="hclj70" name="load_bg_logo.png" path="/images/popupGameLoading/"/>
+    <component id="hclj72" name="loadingBg.xml" path="/moudules/popupGameLoading/"/>
+    <image id="hclj73" name="LOADING.png" path="/images/popupGameLoading/"/>
+    <component id="hclj75" name="anchorNpc.xml" path="/moudules/popupGameLoading/"/>
+    <image id="hclj76" name="load_bg_%.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj77" name="load_bg_..png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj78" name="load_bg_0.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj79" name="load_bg_1.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7a" name="load_bg_2.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7b" name="load_bg_3.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7c" name="load_bg_4.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7d" name="load_bg_5.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7e" name="load_bg_6.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7f" name="load_bg_7.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7g" name="load_bg_8.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <image id="hclj7h" name="load_bg_9.png" path="/images/common/Game_Fonts/loadingFont/"/>
+    <font id="hclj7i" name="loadingFont.fnt" path="/fonts/" exported="true"/>
+    <component id="hclj7o" name="loadingProgressBar.xml" path="/components/popupGameLoading/" exported="true"/>
   </resources>
   <publish name="" path="../../Assets\GameRes\Games\Cai Shen Fa Fa Fa 3992\FGUIs" packageCount="2"/>
 </packageDescription>

@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1015,609"/>
+<component size="1015,609">
+  <displayList>
+    <component id="n0_j8rl" name="slotCover" src="nczl63" fileName="moudules/pageGameMain/Game_SlotMachine/slotCover.xml" xy="0,0"/>
+    <component id="n1_j8rl" name="playLines" src="nczl62" fileName="moudules/pageGameMain/Game_SlotMachine/anchorPayLines.xml" xy="0,0"/>
+  </displayList>
+</component>

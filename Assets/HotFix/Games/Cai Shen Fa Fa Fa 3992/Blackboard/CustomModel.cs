@@ -56,7 +56,45 @@ namespace CaiShenFaFaFa_3992
             { "12", "ui://CaiShenFaFaFa/" },
         };
 
-        public List<List<int>> payLines { get; set; } = new List<List<int>>() { };
+        public List<List<int>> payLines { get; set; } = new List<List<int>>()
+        {
+            new List<int>() // 0
+            {
+                0, 0, 0, 0, 0
+            },
+            new List<int>() // 1
+            {
+                1, 1, 1, 1, 1
+            },
+            new List<int>() // 2
+            {
+                2, 2, 2, 2, 2
+            },
+            new List<int>() // 3
+            {
+                0, 1, 2, 1, 0
+            },
+            new List<int>() // 4
+            {
+                2, 1, 0, 1, 2
+            },
+            new List<int>() // 5
+            {
+                0, 0, 1, 0, 0
+            },
+            new List<int>() // 6
+            {
+                2, 2, 1, 2, 2
+            },
+            new List<int>() // 7
+            {
+                1, 0, 0, 0, 1
+            },
+            new List<int>() // 8
+            {
+                1, 2, 2, 2, 1
+            },
+        };
         public List<WinMultiple> winLevelMultiple { get; set; } = new List<WinMultiple>() { new WinMultiple("BIG", 5), new WinMultiple("HUGE", 10), new WinMultiple("MASSIVE", 20), };
 
         public List<PayTableSymbolInfo> payTableSymbolWin { get; set; } = new List<PayTableSymbolInfo>()

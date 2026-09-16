@@ -20,21 +20,7 @@ namespace CaiFuZhiJia_3997
         /// <summary>
         /// 显示在滚轴上的图标索引
         /// </summary>
-        public List<int> symbolNumber => new List<int>()
-        {
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6,
-            7,
-            8,
-            9,
-            10,
-            11
-        };
+        public List<int> symbolNumber => new List<int>() { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 };
 
         public int symbolCount => symbolNumber.Count;
 
@@ -81,101 +67,53 @@ namespace CaiFuZhiJia_3997
 
         public List<PayTableSymbolInfo> payTableSymbolWin { get; set; } = new List<PayTableSymbolInfo>()
         {
-            new PayTableSymbolInfo()// 单条金砖
+            new PayTableSymbolInfo() // 单条金砖
             {
-                symbol = 0,
-                x5 = 20,
-                x4 = 10,
-                x3 = 4,
-                x2 = 0,
+                symbol = 0, x5 = 20, x4 = 10, x3 = 4, x2 = 0,
             },
-            new PayTableSymbolInfo()// 堆叠银砖
+            new PayTableSymbolInfo() // 堆叠银砖
             {
-                symbol = 1,
-                x5 = 20,
-                x4 = 10,
-                x3 = 4,
-                x2 = 0,
+                symbol = 1, x5 = 20, x4 = 10, x3 = 4, x2 = 0,
             },
-            new PayTableSymbolInfo()// 堆叠金砖
+            new PayTableSymbolInfo() // 堆叠金砖
             {
-                symbol = 2,
-                x5 = 20,
-                x4 = 10,
-                x3 = 4,
-                x2 = 0,
+                symbol = 2, x5 = 20, x4 = 10, x3 = 4, x2 = 0,
             },
-            new PayTableSymbolInfo()// 金表
+            new PayTableSymbolInfo() // 金表
             {
-                symbol = 3,
-                x5 = 40,
-                x4 = 20,
-                x3 = 6,
-                x2 = 0,
+                symbol = 3, x5 = 40, x4 = 20, x3 = 6, x2 = 0,
             },
-            new PayTableSymbolInfo()// 美元
+            new PayTableSymbolInfo() // 美元
             {
-                symbol = 4,
-                x5 = 40,
-                x4 = 20,
-                x3 = 6,
-                x2 = 0,
+                symbol = 4, x5 = 40, x4 = 20, x3 = 6, x2 = 0,
             },
-            new PayTableSymbolInfo()// 传家宝戒
+            new PayTableSymbolInfo() // 传家宝戒
             {
-                symbol = 5,
-                x5 = 60,
-                x4 = 40,
-                x3 = 10,
-                x2 = 0,
+                symbol = 5, x5 = 60, x4 = 40, x3 = 10, x2 = 0,
             },
-            new PayTableSymbolInfo()// 水晶酒瓶
+            new PayTableSymbolInfo() // 水晶酒瓶
             {
-                symbol = 6,
-                x5 = 80,
-                x4 = 40,
-                x3 = 10,
-                x2 = 0,
+                symbol = 6, x5 = 80, x4 = 40, x3 = 10, x2 = 0,
             },
-            new PayTableSymbolInfo()// 豪宅钥匙
+            new PayTableSymbolInfo() // 豪宅钥匙
             {
-                symbol = 7,
-                x5 = 100,
-                x4 = 60,
-                x3 = 20,
-                x2 = 0,
+                symbol = 7, x5 = 100, x4 = 60, x3 = 20, x2 = 0,
             },
-            new PayTableSymbolInfo()// 名贵跑车
+            new PayTableSymbolInfo() // 名贵跑车
             {
-                symbol = 8,
-                x5 = 120,
-                x4 = 80,
-                x3 = 40,
-                x2 = 0,
+                symbol = 8, x5 = 120, x4 = 80, x3 = 40, x2 = 0,
             },
             new PayTableSymbolInfo() // wild
             {
-                symbol = 9,
-                x5 = 0,
-                x4 = 0,
-                x3 = 0,
-                x2 = 0,
+                symbol = 9, x5 = 0, x4 = 0, x3 = 0, x2 = 0,
             },
             new PayTableSymbolInfo() // scatter
             {
-                symbol = 10,
-                x5 = 0,
-                x4 = 0,
-                x3 = 0,
-                x2 = 0,
+                symbol = 10, x5 = 0, x4 = 0, x3 = 0, x2 = 0,
             },
             new PayTableSymbolInfo() // bonus
             {
-                symbol = 11,
-                x5 = 0,
-                x4 = 0,
-                x3 = 0,
-                x2 = 0,
+                symbol = 11, x5 = 0, x4 = 0, x3 = 0, x2 = 0,
             },
         };
 
@@ -183,164 +121,66 @@ namespace CaiFuZhiJia_3997
         {
             new List<int>() // 0
             {
-                1,
-                1,
-                1,
-                1,
-                1
+                1, 1, 1, 1, 1
             },
             new List<int>() // 1
             {
-                0,
-                0,
-                0,
-                0,
-                0
+                0, 0, 0, 0, 0
             },
             new List<int>() // 2
             {
-                2,
-                2,
-                2,
-                2,
-                2
+                2, 2, 2, 2, 2
             },
             new List<int>() // 3
             {
-                0,
-                1,
-                2,
-                1,
-                0
+                0, 1, 2, 1, 0
             },
             new List<int>() // 4
             {
-                2,
-                1,
-                0,
-                1,
-                2
+                2, 1, 0, 1, 2
             },
             new List<int>() // 5
             {
-                1,
-                0,
-                0,
-                0,
-                1
+                1, 0, 0, 0, 1
             },
             new List<int>() // 6
             {
-                1,
-                2,
-                2,
-                2,
-                1
+                1, 2, 2, 2, 1
             },
             new List<int>() // 7
             {
-                0,
-                0,
-                1,
-                2,
-                2
+                0, 0, 1, 2, 2
             },
             new List<int>() // 8
             {
-                2,
-                2,
-                1,
-                0,
-                0
+                2, 2, 1, 0, 0
             },
             new List<int>() // 9
             {
-                1,
-                0,
-                1,
-                0,
-                1
+                1, 0, 1, 0, 1
             },
             new List<int>() // 10
             {
-                1,
-                2,
-                1,
-                2,
-                1
+                1, 2, 1, 2, 1
             },
             new List<int>() // 11
             {
-                0,
-                1,
-                1,
-                1,
-                0
+                0, 1, 1, 1, 0
             },
             new List<int>() // 12
             {
-                2,
-                1,
-                1,
-                1,
-                0
+                2, 1, 1, 1, 0
             },
             new List<int>() // 13
             {
-                1,
-                1,
-                0,
-                1,
-                2
+                1, 1, 0, 1, 2
             },
-            new List<int>()
-            {
-                1,
-                1,
-                2,
-                1,
-                0
-            },
-            new List<int>()
-            {
-                0,
-                1,
-                0,
-                1,
-                0
-            },
-            new List<int>()
-            {
-                2,
-                1,
-                2,
-                1,
-                2
-            },
-            new List<int>()
-            {
-                0,
-                0,
-                2,
-                0,
-                0
-            },
-            new List<int>()
-            {
-                2,
-                2,
-                0,
-                2,
-                2
-            },
-            new List<int>()
-            {
-                1,
-                0,
-                2,
-                0,
-                1
-            },
+            new List<int>() { 1, 1, 2, 1, 0 },
+            new List<int>() { 0, 1, 0, 1, 0 },
+            new List<int>() { 2, 1, 2, 1, 2 },
+            new List<int>() { 0, 0, 2, 0, 0 },
+            new List<int>() { 2, 2, 0, 2, 2 },
+            new List<int>() { 1, 0, 2, 0, 1 },
         };
 
         public List<WinMultiple> winLevelMultiple { get; set; } = new List<WinMultiple>() { new WinMultiple("BIG", 5), new WinMultiple("HUGE", 10), new WinMultiple("MASSIVE", 20), };

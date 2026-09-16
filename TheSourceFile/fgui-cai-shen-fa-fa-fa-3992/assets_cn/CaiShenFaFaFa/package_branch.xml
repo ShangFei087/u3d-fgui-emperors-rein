@@ -10,8 +10,13 @@
     <image id="p6cc2m" name="4.png" path="/images/common/Game_Introduce/" exported="true"/>
     <image id="p6cc2n" name="5.png" path="/images/common/Game_Introduce/" exported="true"/>
     <image id="p6cc2u" name="fg_txt_free spins.png" path="/images/pageGameMain/Free_Game/" exported="true"/>
-    <image id="p6cc46" name="fg_btn_start.png" path="/images/common/Game_Button/"/>
-    <image id="p6cc47" name="fg_btn_collect.png" path="/images/common/Game_Button/"/>
+    <image id="p6cc46" name="fg_btn_start.png" path="/images/common/Game_Button/" exported="true"/>
+    <image id="p6cc47" name="fg_btn_collect.png" path="/images/common/Game_Button/" exported="true"/>
     <image id="p6cc4c" name="sg_txt_pick remaining.png" path="/images/pageGameMain/Bonus_Game/"/>
+    <image id="j8rl69" name="ng_sym16_mini_en.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6b" name="ng_sym16_major_en.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="j8rl6f" name="ng_sym16_minnor_en.png" path="/images/common/Game_Symbol/" exported="true"/>
+    <image id="hclj71" name="load_bg_logo.png" path="/images/popupGameLoading/"/>
+    <image id="hclj74" name="LOADING.png" path="/images/popupGameLoading/"/>
   </resources>
 </branchDescription>

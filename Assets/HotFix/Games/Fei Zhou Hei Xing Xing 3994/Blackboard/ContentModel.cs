@@ -215,6 +215,10 @@ namespace FeiZhouHeiXingXing_3994
         public JackpotInfo uiMajorJP { get => mUIMajorJp; set => mUIMajorJp = value; }
         public JackpotInfo uiMinorJP { get => mUIMinorJp; set => mUIMinorJp = value; }
         public JackpotInfo uiMiniJP { get => mUIMiniJp; set => mUIMiniJp = value; }
+        
+        // ----------------------------------- 在线彩金 ---------------------------------------
+        /// <summary> 大厅彩金中奖数据  </summary>
+        public readonly List<WinJackpotInfo> JpOnlineWin = new List<WinJackpotInfo>();
 
         #endregion
     }

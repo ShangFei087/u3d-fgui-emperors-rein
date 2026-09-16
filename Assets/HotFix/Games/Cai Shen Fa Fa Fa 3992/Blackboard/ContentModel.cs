@@ -10,7 +10,7 @@ namespace CaiShenFaFaFa_3992
 {
     public class ContentModel : MonoSingleton<ContentModel>, IContentModel
     {
-           #region 观察者实例
+        #region 观察者实例
 
         private Observer _observer;
 
@@ -156,7 +156,7 @@ namespace CaiShenFaFaFa_3992
 
         /// <summary> SmallGame总赢分 </summary>
         public long smallGameWinCredit;
-        
+
         // ------------------------ Jackpot Data -----------------------
         /// <summary> 本局彩金结果 </summary>
         public JackpotRes JpGameRes;
@@ -164,45 +164,13 @@ namespace CaiShenFaFaFa_3992
         /// <summary> bonus数据 </summary>
         public readonly Dictionary<int, JSONNode> BonusResult = new Dictionary<int, JSONNode>();
 
-        [SerializeField] private JackpotInfo mUIGrandJp = new JackpotInfo()
-        {
-            name = "JPGrand",
-            id = 0,
-            nowCredit = 69000,
-            curCredit = 69204,
-            maxCredit = 11100000,
-            minCredit = 0,
-        };
+        [SerializeField] private JackpotInfo mUIGrandJp = new JackpotInfo() { name = "JPGrand", id = 0, nowCredit = 69000, curCredit = 69204, maxCredit = 11100000, minCredit = 0, };
 
-        [SerializeField] private JackpotInfo mUIMajorJp = new JackpotInfo()
-        {
-            name = "JPMajor",
-            id = 1,
-            nowCredit = 15000,
-            curCredit = 15134,
-            maxCredit = 2500000,
-            minCredit = 0,
-        };
+        [SerializeField] private JackpotInfo mUIMajorJp = new JackpotInfo() { name = "JPMajor", id = 1, nowCredit = 15000, curCredit = 15134, maxCredit = 2500000, minCredit = 0, };
 
-        [SerializeField] private JackpotInfo mUIMinorJp = new JackpotInfo()
-        {
-            name = "JPMinor",
-            id = 2,
-            nowCredit = 240000,
-            curCredit = 244073,
-            maxCredit = 300000,
-            minCredit = 0,
-        };
+        [SerializeField] private JackpotInfo mUIMinorJp = new JackpotInfo() { name = "JPMinor", id = 2, nowCredit = 240000, curCredit = 244073, maxCredit = 300000, minCredit = 0, };
 
-        [SerializeField] private JackpotInfo mUIMiniJp = new JackpotInfo()
-        {
-            name = "JPMini",
-            id = 3,
-            nowCredit = 10000,
-            curCredit = 10581,
-            maxCredit = 30000,
-            minCredit = 0,
-        };
+        [SerializeField] private JackpotInfo mUIMiniJp = new JackpotInfo() { name = "JPMini", id = 3, nowCredit = 10000, curCredit = 10581, maxCredit = 30000, minCredit = 0, };
 
         public JackpotInfo uiGrandJP { get => mUIGrandJp; set => mUIGrandJp = value; }
         public JackpotInfo uiMajorJP { get => mUIMajorJp; set => mUIMajorJp = value; }
@@ -212,4 +180,3 @@ namespace CaiShenFaFaFa_3992
         #endregion
     }
 }
-
