@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1080,1920"/>
+<component size="1080,1920">
+  <displayList>
+    <component id="n0_hvs0" name="anchorFadePag" src="hvs07z" fileName="moudules/popupFreeSpinTrigger/anchorFadePag.xml" xy="540,960"/>
+    <component id="n1_hvs0" name="anchorTrigger" src="hvs080" fileName="moudules/popupFreeSpinTrigger/anchorTrigger.xml" xy="540,960"/>
+    <text id="n2_hvs0" name="spinCountText" xy="98,412" size="914,455" font="ui://baedj8ikp6cc3k" fontSize="12" align="center" vAlign="middle" autoSize="none" text="10"/>
+    <component id="n3_hvs0" name="startBtn" src="p6cc5w" fileName="components/common/StartBtn.xml" xy="314,922"/>
+  </displayList>
+</component>

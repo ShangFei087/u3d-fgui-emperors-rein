@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="350,40">
+  <displayList>
+    <list id="n1_kes3" name="n1" xy="0,0" size="350,40" layout="row" overflow="scroll" colGap="-10" defaultItem="ui://baedj8ikn2kh2d" align="center" vAlign="middle">
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+      <item/>
+    </list>
+  </displayList>
+</component>

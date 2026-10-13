@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: ng_bor_congrats_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: ce9504d2def47f740970017faf3d157c, type: 3}
+  materials:
+  - {fileID: 2100000, guid: dcb983da20e457e499fe6110845ad693, type: 2}
+  - {fileID: 2100000, guid: 0cc76f386b6f02146bae9414720d36a0, type: 2}
+  - {fileID: 2100000, guid: 7ef99892fc8cd494e95f3ca4c5c421d5, type: 2}
+  - {fileID: 2100000, guid: 4b8b4dd4ff83610499f5f90d026e9804, type: 2}
+  - {fileID: 2100000, guid: 58348708e058de04cb817a88097cd65a, type: 2}
+  - {fileID: 2100000, guid: 03f15e905545e774198e22f2f39365e4, type: 2}

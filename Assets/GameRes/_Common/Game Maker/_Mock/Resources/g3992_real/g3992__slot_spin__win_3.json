@@ -1,0 +1,14 @@
+{
+  "OpenType": 0,
+  "ResultType": 1,
+  "IDVec": [
+    3303
+  ],
+  "lineNum": 1,
+  "Matrix": [
+    3, 0, 0, 3, 0,
+    2, 3, 1, 2, 6,
+    2, 2, 3, 0, 7
+  ],
+  "TotalBet": 7
+}

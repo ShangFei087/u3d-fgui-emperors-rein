@@ -63,6 +63,10 @@
     <component id="p6cc1x" name="payTable.xml" path="/components/GameIntroduce/" exported="true"/>
     <component id="p6cc1y" name="ButtonL.xml" path="/components/GameIntroduce/" exported="true"/>
     <component id="p6cc1z" name="btnBackGame.xml" path="/components/GameIntroduce/" exported="true"/>
+    <component id="k0jd20" name="ExhibitionPanel.xml" path="/moudules/" exported="true"/>
+    <component id="k0jd21" name="btnExhibition.xml" path="/components/GameExhibition/" exported="true"/>
+    <component id="k0jd22" name="exhibitionBtn.xml" path="/components/GameExhibition/" exported="true"/>
+    <component id="k0jd23" name="ReelBtn.xml" path="/components/GameExhibition/" exported="true"/>
   </resources>
   <publish name="" path="../../Assets/GameRes/Panel/Panel3992/FGUIs" packageCount="2"/>
 </packageDescription>

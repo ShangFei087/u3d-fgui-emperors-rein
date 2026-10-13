@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="1015,609">
   <displayList>
+    <component id="n2_hte7" name="reels" src="j8rl6r" fileName="moudules/pageGameMain/Game_SlotMachine/reels.xml" xy="0,0"/>
     <component id="n0_j8rl" name="slotCover" src="nczl63" fileName="moudules/pageGameMain/Game_SlotMachine/slotCover.xml" xy="0,0"/>
     <component id="n1_j8rl" name="playLines" src="nczl62" fileName="moudules/pageGameMain/Game_SlotMachine/anchorPayLines.xml" xy="0,0"/>
+    <component id="n3_dnjy" name="wildEffect" src="dnjy85" fileName="moudules/pageGameMain/Game_SlotMachine/wildEffect.xml" xy="0,0"/>
   </displayList>
 </component>

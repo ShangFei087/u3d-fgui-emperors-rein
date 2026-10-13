@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1015,609">
+<component size="1015,609" overflow="hidden">
   <displayList>
     <component id="n0_j8rl" name="n0" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="0,0"/>
     <component id="n1_j8rl" name="n1" src="j8rl6q" fileName="moudules/pageGameMain/Game_SlotMachine/reel.xml" xy="203,0"/>

@@ -2,5 +2,6 @@
 <component size="1080,1920">
   <displayList>
     <component id="n0_p6cc" name="anchorFrame" src="p6cc61" fileName="components/common/anchorFrame.xml" xy="539,960"/>
+    <component id="n1_h21v" name="anchorBoostBox" src="h21v7y" fileName="components/common/anchorBoostBox.xml" xy="538,958"/>
   </displayList>
 </component>

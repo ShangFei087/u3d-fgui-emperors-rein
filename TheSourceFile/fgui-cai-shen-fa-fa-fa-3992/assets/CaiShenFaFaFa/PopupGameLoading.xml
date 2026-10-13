@@ -2,7 +2,9 @@
 <component size="1080,1920" designImage="ui://baedj8ikhclj6u">
   <displayList>
     <component id="n2_hclj" name="loadingBg" src="hclj72" fileName="moudules/popupGameLoading/loadingBg.xml" xy="0,0"/>
-    <component id="n3_hclj" name="anchorNpc" src="hclj75" fileName="moudules/popupGameLoading/anchorNpc.xml" xy="540,960"/>
+    <component id="n3_hclj" name="anchorLoadingNpc" src="hclj75" fileName="moudules/popupGameLoading/anchorLoadingNpc.xml" xy="540,960"/>
+    <component id="n7_o2ax" name="anchorNpcEffect" src="o2ax7q" fileName="moudules/popupGameLoading/anchorNpcEffect.xml" xy="540,1204"/>
+    <component id="n6_o2ax" name="anchorGameTitle" src="o2ax7p" fileName="moudules/popupGameLoading/anchorGameTitle.xml" xy="524,960"/>
     <component id="n5_hclj" name="loadingProgressBar" src="hclj7o" fileName="components/popupGameLoading/loadingProgressBar.xml" xy="109,1647">
       <ProgressBar value="50" max="100"/>
     </component>

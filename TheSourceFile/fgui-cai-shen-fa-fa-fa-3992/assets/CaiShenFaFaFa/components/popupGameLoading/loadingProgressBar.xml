@@ -7,6 +7,9 @@
       <relation target="" sidePair="width-width,height-height"/>
     </image>
     <text id="n3_hclj" name="lodaingProcess" xy="0,1" size="856,88" font="ui://baedj8ikhclj7i" fontSize="14" align="center" vAlign="middle" letterSpacing="-9" autoSize="none" text="100%"/>
+    <component id="n4_o2ax" name="anchorLoadingTail" src="o2ax7r" fileName="moudules/popupGameLoading/anchorLoadingTail.xml" xy="833,42">
+      <relation target="n1_hclj" sidePair="right-right"/>
+    </component>
   </displayList>
   <ProgressBar/>
 </component>

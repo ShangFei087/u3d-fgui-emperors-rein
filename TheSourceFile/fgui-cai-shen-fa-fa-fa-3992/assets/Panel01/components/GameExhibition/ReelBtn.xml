@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="105,706">
+  <displayList>
+    <component id="n0_k0jd" name="btnUp" src="k0jd22" fileName="components/GameExhibition/exhibitionBtn.xml" xy="2,15"/>
+    <component id="n1_k0jd" name="BtnDown" src="k0jd22" fileName="components/GameExhibition/exhibitionBtn.xml" xy="2,669"/>
+  </displayList>
+</component>

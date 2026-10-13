@@ -18,42 +18,46 @@ namespace CaiShenFaFaFa_3992
         public Dictionary<string, string> symbolExpectationEffect => new Dictionary<string, string>() { };
         public string borderEffect => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/Border/JackpotFrame.prefab";
 
-        public string[] payTable => new[] { "ui://CaiShenFaFaFa/1", "ui://CaiShenFaFaFa/2", "ui://CaiShenFaFaFa/3", "ui://CaiShenFaFaFa/4", "ui://CaiShenFaFaFa/5" };
+        public string BonusGameCoinSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
+        
+        public string BonusGameMiniSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
+        public string BonusGameMinorSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
+        public string BonusGameMajorSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
 
-        public List<int> symbolNumber => new List<int>() { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };
+        public string[] payTable => new[] { "ui://CaiShenFaFaFa/payTable1", "ui://CaiShenFaFaFa/payTable2", "ui://CaiShenFaFaFa/payTable3", "ui://CaiShenFaFaFa/payTable4", "ui://CaiShenFaFaFa/payTable5" };
+
+        public List<int> symbolNumber => new List<int>() { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, };
 
         public Dictionary<string, string> symbolHitEffect => new Dictionary<string, string>()
         {
-            { "0", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/0_.prefab" },
-            { "1", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/1_.prefab" },
-            { "2", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/2_.prefab" },
-            { "3", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/3_.prefab" },
-            { "4", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/4_.prefab" },
-            { "5", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/5_.prefab" },
-            { "6", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/6_.prefab" },
-            { "7", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/7_.prefab" },
-            { "8", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/8_.prefab" },
-            { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/9_.prefab" },
-            { "10", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/10_Wild.prefab" },
-            { "11", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/11_Scatter.prefab" },
-            { "12", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/12_Bonus.prefab" },
+            { "0", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym01_bp.prefab" },
+            { "1", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym02_hb.prefab" },
+            { "2", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym03_gu.prefab" },
+            { "3", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym04_yp.prefab" },
+            { "4", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym05_nan.prefab" },
+            { "5", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym06_nv.prefab" },
+            { "6", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym07_lu.prefab" },
+            { "7", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym08_cs.prefab" },
+            { "8", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym09_yin.prefab" },
+            { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym10_jin.prefab" },// 免费游戏中拓展的Wild图标
+            { "10", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym11_scatter.prefab" },
+            { "11", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym12_bonus.prefab" },
         };
 
         public Dictionary<string, string> symbolIcon => new Dictionary<string, string>()
         {
-            { "0", "ui://CaiShenFaFaFa/" },
-            { "1", "ui://CaiShenFaFaFa/" },
-            { "2", "ui://CaiShenFaFaFa/" },
-            { "3", "ui://CaiShenFaFaFa/" },
-            { "4", "ui://CaiShenFaFaFa/" },
-            { "5", "ui://CaiShenFaFaFa/" },
-            { "6", "ui://CaiShenFaFaFa/" },
-            { "7", "ui://CaiShenFaFaFa/" },
-            { "8", "ui://CaiShenFaFaFa/" },
-            { "9", "ui://CaiShenFaFaFa/" },
-            { "10", "ui://CaiShenFaFaFa/" },
-            { "11", "ui://CaiShenFaFaFa/" },
-            { "12", "ui://CaiShenFaFaFa/" },
+            { "0", "ui://CaiShenFaFaFa/ng_sym01_bp" },
+            { "1", "ui://CaiShenFaFaFa/ng_sym02_hb" },
+            { "2", "ui://CaiShenFaFaFa/ng_sym03_gu" },
+            { "3", "ui://CaiShenFaFaFa/ng_sym04_yp" },
+            { "4", "ui://CaiShenFaFaFa/ng_sym05_nan" },
+            { "5", "ui://CaiShenFaFaFa/ng_sym06_nv" },
+            { "6", "ui://CaiShenFaFaFa/ng_sym07_lu" },
+            { "7", "ui://CaiShenFaFaFa/ng_sym08_cs" },
+            { "8", "ui://CaiShenFaFaFa/ng_sym09_yin" },// 普通游戏 Wild
+            { "9", "ui://CaiShenFaFaFa/ng_sym10_jin" },// 免费游戏 Wild
+            { "10", "ui://CaiShenFaFaFa/ng_sym11_scatter" },
+            { "11", "ui://CaiShenFaFaFa/ng_sym12_bonus" },
         };
 
         public List<List<int>> payLines { get; set; } = new List<List<int>>()
@@ -99,53 +103,53 @@ namespace CaiShenFaFaFa_3992
 
         public List<PayTableSymbolInfo> payTableSymbolWin { get; set; } = new List<PayTableSymbolInfo>()
         {
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 炮仗
             {
-                symbol = 0, x5 = 20, x4 = 10, x3 = 5,
+                symbol = 0, x5 = 20, x4 = 5, x3 = 2,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 红包
             {
-                symbol = 1, x5 = 30, x4 = 15, x3 = 5,
+                symbol = 1, x5 = 40, x4 = 10, x3 = 3,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 鼓
             {
-                symbol = 2, x5 = 35, x4 = 20, x3 = 8,
+                symbol = 2, x5 = 60, x4 = 15, x3 = 5,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 玉佩
             {
-                symbol = 3, x5 = 40, x4 = 20, x3 = 8,
+                symbol = 3, x5 = 100, x4 = 20, x3 = 7,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 男孩
             {
-                symbol = 4, x5 = 45, x4 = 25, x3 = 10,
+                symbol = 4, x5 = 160, x4 = 30, x3 = 10,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 女孩
             {
-                symbol = 5, x5 = 50, x4 = 30, x3 = 20,
+                symbol = 5, x5 = 200, x4 = 40, x3 = 15,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 禄星
             {
-                symbol = 6, x5 = 60, x4 = 30, x3 = 20,
+                symbol = 6, x5 = 400, x4 = 80, x3 = 20,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // 财神
             {
-                symbol = 7, x5 = 70, x4 = 40, x3 = 30,
+                symbol = 7, x5 = 1000, x4 = 200, x3 = 50,
             },
-            new PayTableSymbolInfo() // 
+            new PayTableSymbolInfo() // wild
             {
-                symbol = 8, x5 = 80, x4 = 45, x3 = 35,
+                symbol = 8, x5 = 0, x4 = 0, x3 = 0,
             },
-            new PayTableSymbolInfo() // Wild
+            new PayTableSymbolInfo() // wild
             {
-                symbol = 10, x5 = 0, x4 = 0, x3 = 0,
+                symbol = 9, x5 = 0, x4 = 0, x3 = 0,
             },
             new PayTableSymbolInfo() // Scatter
             {
-                symbol = 11, x5 = 0, x4 = 0, x3 = 0,
+                symbol = 10, x5 = 0, x4 = 0, x3 = 0,
             },
             new PayTableSymbolInfo() // Bonus
             {
-                symbol = 12, x5 = 0, x4 = 0, x3 = 0,
+                symbol = 11, x5 = 0, x4 = 0, x3 = 0,
             },
         };
 

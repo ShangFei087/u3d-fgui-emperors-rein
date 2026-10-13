@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1015,609">
+  <displayList>
+    <component id="n0_dnjy" name="anchorExpand0" src="avno83" fileName="moudules/pageGameMain/Free_Game/anchorExpand.xml" xy="101,304"/>
+    <component id="n1_dnjy" name="anchorExpand1" src="avno83" fileName="moudules/pageGameMain/Free_Game/anchorExpand.xml" xy="304,304"/>
+    <component id="n2_dnjy" name="anchorExpand2" src="avno83" fileName="moudules/pageGameMain/Free_Game/anchorExpand.xml" xy="507,304"/>
+    <component id="n3_dnjy" name="anchorExpand3" src="avno83" fileName="moudules/pageGameMain/Free_Game/anchorExpand.xml" xy="710,304"/>
+    <component id="n5_dnjy" name="anchorExpand4" src="avno83" fileName="moudules/pageGameMain/Free_Game/anchorExpand.xml" xy="913,304"/>
+  </displayList>
+</component>

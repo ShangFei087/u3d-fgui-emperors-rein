@@ -227,8 +227,8 @@
     <image id="j8rl6n" name="ng_sym02_hb.png" path="/images/common/Game_Symbol/" exported="true"/>
     <image id="j8rl6o" name="ng_sym09_yin.png" path="/images/common/Game_Symbol/" exported="true"/>
     <image id="j8rl6p" name="ng_sym16_minnor_en.png" path="/images/common/Game_Symbol/" exported="true"/>
-    <component id="j8rl6q" name="reel.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
-    <component id="j8rl6r" name="reels.xml" path="/moudules/pageGameMain/Game_SlotMachine/"/>
+    <component id="j8rl6q" name="reel.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <component id="j8rl6r" name="reels.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
     <image id="hclj6u" name="开机界面2.png" path="/images/效果图/"/>
     <image id="hclj6v" name="load_bg_01.png" path="/images/popupGameLoading/"/>
     <image id="hclj6w" name="load_bg_02.png" path="/images/popupGameLoading/"/>
@@ -236,9 +236,9 @@
     <image id="hclj6y" name="load_bg_04.png" path="/images/popupGameLoading/" scale="tile" scale9grid="2,3,797,46"/>
     <image id="hclj6z" name="load_bg_05.png" path="/images/popupGameLoading/"/>
     <image id="hclj70" name="load_bg_logo.png" path="/images/popupGameLoading/"/>
-    <component id="hclj72" name="loadingBg.xml" path="/moudules/popupGameLoading/"/>
+    <component id="hclj72" name="loadingBg.xml" path="/moudules/popupGameLoading/" exported="true"/>
     <image id="hclj73" name="LOADING.png" path="/images/popupGameLoading/"/>
-    <component id="hclj75" name="anchorNpc.xml" path="/moudules/popupGameLoading/"/>
+    <component id="hclj75" name="anchorLoadingNpc.xml" path="/moudules/popupGameLoading/" exported="true"/>
     <image id="hclj76" name="load_bg_%.png" path="/images/common/Game_Fonts/loadingFont/"/>
     <image id="hclj77" name="load_bg_..png" path="/images/common/Game_Fonts/loadingFont/"/>
     <image id="hclj78" name="load_bg_0.png" path="/images/common/Game_Fonts/loadingFont/"/>
@@ -253,6 +253,26 @@
     <image id="hclj7h" name="load_bg_9.png" path="/images/common/Game_Fonts/loadingFont/"/>
     <font id="hclj7i" name="loadingFont.fnt" path="/fonts/" exported="true"/>
     <component id="hclj7o" name="loadingProgressBar.xml" path="/components/popupGameLoading/" exported="true"/>
+    <component id="o2ax7p" name="anchorGameTitle.xml" path="/moudules/popupGameLoading/" exported="true"/>
+    <component id="o2ax7q" name="anchorNpcEffect.xml" path="/moudules/popupGameLoading/" exported="true"/>
+    <component id="o2ax7r" name="anchorLoadingTail.xml" path="/moudules/popupGameLoading/" exported="true"/>
+    <component id="hte77s" name="payTable1.xml" path="/moudules/pageGameMain/Game_Introduce/" exported="true"/>
+    <component id="hte77t" name="payTable2.xml" path="/moudules/pageGameMain/Game_Introduce/" exported="true"/>
+    <component id="hte77u" name="payTable3.xml" path="/moudules/pageGameMain/Game_Introduce/" exported="true"/>
+    <component id="hte77v" name="payTable4.xml" path="/moudules/pageGameMain/Game_Introduce/" exported="true"/>
+    <component id="hte77w" name="payTable5.xml" path="/moudules/pageGameMain/Game_Introduce/" exported="true"/>
+    <component id="kes37x" name="GameJackpotReels.xml" path="/moudules/pageGameMain/Game_Jackpot/" exported="true"/>
+    <component id="h21v7y" name="anchorBoostBox.xml" path="/components/common/" exported="true"/>
+    <component id="hvs07z" name="anchorFadePag.xml" path="/moudules/popupFreeSpinTrigger/" exported="true"/>
+    <component id="hvs080" name="anchorTrigger.xml" path="/moudules/popupFreeSpinTrigger/" exported="true"/>
+    <component id="hvs082" name="anchorResult.xml" path="/moudules/popupFreeSpinResult/" exported="true"/>
+    <component id="avno83" name="anchorExpand.xml" path="/moudules/pageGameMain/Free_Game/" exported="true"/>
+    <component id="avno84" name="anchorWild.xml" path="/moudules/pageGameMain/Free_Game/" exported="true"/>
+    <component id="dnjy85" name="wildEffect.xml" path="/moudules/pageGameMain/Game_SlotMachine/" exported="true"/>
+    <component id="ikdh87" name="anchorBonusResult.xml" path="/moudules/pageGameMain/Bonus_Game/" exported="true"/>
+    <component id="ikdh88" name="Bonus_OnceButton.xml" path="/moudules/pageGameMain/Bonus_SlotMachine/" exported="true"/>
+    <component id="ikdh89" name="anchorIdleObj.xml" path="/moudules/pageGameMain/Bonus_SlotMachine/" exported="true"/>
+    <component id="ikdh8a" name="bonusClickBtn.xml" path="/moudules/pageGameMain/Bonus_SlotMachine/"/>
   </resources>
   <publish name="" path="../../Assets\GameRes\Games\Cai Shen Fa Fa Fa 3992\FGUIs" packageCount="2"/>
 </packageDescription>

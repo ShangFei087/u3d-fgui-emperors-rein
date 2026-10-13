@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="203,203">
+  <displayList>
+    <component id="n0_ikdh" name="anchorIdleObj" src="ikdh89" fileName="moudules/pageGameMain/Bonus_SlotMachine/anchorIdleObj.xml" xy="101,101"/>
+    <text id="n1_ikdh" name="hitScore" xy="0,149" size="203,55" fontSize="12" autoSize="none" text=""/>
+    <component id="n2_ikdh" name="bonusCliclkBtn" src="ikdh8a" fileName="moudules/pageGameMain/Bonus_SlotMachine/bonusClickBtn.xml" xy="101,101"/>
+  </displayList>
+</component>

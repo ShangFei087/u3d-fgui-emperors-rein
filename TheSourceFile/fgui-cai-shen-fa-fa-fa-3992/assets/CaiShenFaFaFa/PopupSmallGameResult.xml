@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1080,1920"/>
+<component size="1080,1920">
+  <displayList>
+    <component id="n3_mfga" name="anchorFadePag" src="hvs07z" fileName="moudules/popupFreeSpinTrigger/anchorFadePag.xml" xy="540,960"/>
+    <component id="n0_mfga" name="anchorResult" src="hvs082" fileName="moudules/popupFreeSpinResult/anchorResult.xml" xy="540,960"/>
+    <text id="n2_mfga" name="scoreText" xy="107,815" size="878,242" font="ui://baedj8ikp6cc4u" fontSize="30" align="center" vAlign="middle" letterSpacing="-30" autoSize="shrink" text="111111111"/>
+    <component id="n1_mfga" name="collectBtn" src="p6cc5x" fileName="components/common/CollectBtn.xml" xy="321,1104"/>
+  </displayList>
+</component>

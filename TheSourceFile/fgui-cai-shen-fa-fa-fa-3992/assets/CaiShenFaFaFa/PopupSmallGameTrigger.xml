@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1080,1920"/>
+<component size="1080,1920">
+  <displayList>
+    <component id="n0_mfga" name="anchorFadePag" src="hvs07z" fileName="moudules/popupFreeSpinTrigger/anchorFadePag.xml" xy="540,960"/>
+    <component id="n2_mfga" name="anchorTrigger" src="hvs080" fileName="moudules/popupFreeSpinTrigger/anchorTrigger.xml" xy="550,745"/>
+    <component id="n1_mfga" name="startBtn" src="p6cc5w" fileName="components/common/StartBtn.xml" xy="314,922"/>
+  </displayList>
+</component>

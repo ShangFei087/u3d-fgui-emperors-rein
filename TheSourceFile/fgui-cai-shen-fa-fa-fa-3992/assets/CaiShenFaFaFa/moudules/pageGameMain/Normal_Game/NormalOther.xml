@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="1080,1920" opaque="false" designImage="ui://baedj8ikn2khg">
   <displayList>
-    <component id="n0_n2kh" name="anchorNpc" src="n2khi" fileName="moudules/pageGameMain/Normal_Game/GameAnchor/anchorNpc.xml" xy="540,960"/>
     <image id="n9_n2kh" name="n9" src="n2khe" fileName="images/pageGameMain/Normal_Game/ng_bor_zs.png" xy="12,948"/>
     <image id="n12_n2kh" name="n12" src="n2khc" fileName="images/pageGameMain/Normal_Game/ng_bor_nk.png" xy="33,1087"/>
     <image id="n2_n2kh" name="n2" src="n2kha" fileName="images/pageGameMain/Normal_Game/ng_bor_fgx.png" xy="225,1078"/>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920" opaque="false">
+  <displayList>
+    <component id="n1_k0jd" name="reel1" src="k0jd23" fileName="components/GameExhibition/ReelBtn.xml" xy="92,503" alpha="0"/>
+    <component id="n2_k0jd" name="reel2" src="k0jd23" fileName="components/GameExhibition/ReelBtn.xml" xy="493,252" alpha="0"/>
+    <component id="n3_k0jd" name="reel3" src="k0jd23" fileName="components/GameExhibition/ReelBtn.xml" xy="493,252" alpha="0"/>
+    <component id="n4_k0jd" name="reel4" src="k0jd23" fileName="components/GameExhibition/ReelBtn.xml" xy="493,252" alpha="0"/>
+    <component id="n5_k0jd" name="reel5" src="k0jd23" fileName="components/GameExhibition/ReelBtn.xml" xy="281,501" alpha="0"/>
+    <component id="n0_k0jd" name="btnExhibition" src="k0jd21" fileName="components/GameExhibition/btnExhibition.xml" xy="97,422" alpha="0"/>
+  </displayList>
+</component>

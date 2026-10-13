@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="1080,209">
   <displayList>
+    <component id="n13_k0jd" name="ExhibitionPanel" src="k0jd20" fileName="moudules/ExhibitionPanel.xml" xy="0,-1711" visible="false"/>
     <graph id="n1_ud6t" name="mash" xy="0,-1711" size="1080,1920" visible="false" type="rect" fillColor="#99000000"/>
     <component id="n0_ud6t" name="gameDiFrame" src="ud6t1c" fileName="moudules/gameDiFrame.xml" xy="0,0"/>
     <component id="n10_p6cc" name="btnHelp" src="ud6t1h" fileName="components/GamePanel/ButtonHelp.xml" xy="1,12"/>

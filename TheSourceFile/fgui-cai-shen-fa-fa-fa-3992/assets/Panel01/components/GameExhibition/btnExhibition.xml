@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="100,20" extention="Button">
+  <controller name="button" pages="0,up,1,down,2,over,3,selectedOver" selected="0"/>
+  <displayList>
+    <image id="n8_kkbu" name="n8" src="ud6tl" fileName="images/gameDiFrame/ng_icon_tb.png" xy="29,-5" group="n6_k0jd" visible="false"/>
+    <graph id="n0_k0jd" name="n0" xy="0,0" size="100,20" group="n6_k0jd" touchable="false" type="rect" lineSize="0" fillColor="#fff0f0f0">
+      <gearDisplay controller="button" pages="0"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <graph id="n1_k0jd" name="n1" xy="0,0" size="100,20" group="n6_k0jd" touchable="false" type="rect" lineSize="0" fillColor="#fffafafa">
+      <gearDisplay controller="button" pages="2"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <graph id="n2_k0jd" name="n2" xy="0,0" size="100,20" group="n6_k0jd" touchable="false" type="rect" lineSize="0" fillColor="#ffcccccc">
+      <gearDisplay controller="button" pages="1,3"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <group id="n6_k0jd" name="openGroup" xy="0,-5" size="100,35" advanced="true"/>
+    <image id="n9_kkbu" name="n9" src="ud6tl" fileName="images/gameDiFrame/ng_icon_tb.png" xy="36,-2" group="n7_k0jd" visible="false"/>
+    <graph id="n3_k0jd" name="n3" xy="6,5" size="100,20" group="n7_k0jd" touchable="false" type="rect" lineSize="0" fillColor="#ffcccccc">
+      <gearDisplay controller="button" pages="1,3"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <graph id="n4_k0jd" name="n4" xy="6,5" size="100,20" group="n7_k0jd" touchable="false" type="rect" lineSize="0" fillColor="#ffcccccc">
+      <gearDisplay controller="button" pages="1,3"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <graph id="n5_k0jd" name="n5" xy="6,5" size="100,20" group="n7_k0jd" touchable="false" type="rect" lineSize="0" fillColor="#ffcccccc">
+      <gearDisplay controller="button" pages="1,3"/>
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <group id="n7_k0jd" name="closeGroup" xy="6,-2" size="100,35" advanced="true"/>
+  </displayList>
+  <Button/>
+</component>

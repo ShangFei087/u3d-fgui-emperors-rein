@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="203,609">
   <displayList>
+    <component id="n2_avno" name="anchorWild" src="avno84" fileName="moudules/pageGameMain/Free_Game/anchorWild.xml" xy="101,304"/>
     <component id="n0_j8rl" name="symbols" src="nczl66" fileName="moudules/pageGameMain/Game_SlotMachine/symbols.xml" xy="0,0"/>
+    <component id="n1_avno" name="anchorExpand" src="avno83" fileName="moudules/pageGameMain/Free_Game/anchorExpand.xml" xy="101,304"/>
   </displayList>
 </component>

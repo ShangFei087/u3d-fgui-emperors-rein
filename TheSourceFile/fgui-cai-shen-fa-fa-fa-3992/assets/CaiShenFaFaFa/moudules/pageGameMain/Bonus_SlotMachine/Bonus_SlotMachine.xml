@@ -1,2 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1015,609"/>
+<component size="1015,609">
+  <displayList>
+    <component id="n0_ikdh" name="n0" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="0,0"/>
+    <component id="n1_ikdh" name="n1" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="203,0"/>
+    <component id="n2_ikdh" name="n2" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="406,0"/>
+    <component id="n3_ikdh" name="n3" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="609,0"/>
+    <component id="n4_ikdh" name="n4" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="812,0"/>
+    <component id="n5_ikdh" name="n5" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="0,203"/>
+    <component id="n6_ikdh" name="n6" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="203,203"/>
+    <component id="n7_ikdh" name="n7" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="406,203"/>
+    <component id="n8_ikdh" name="n8" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="609,203"/>
+    <component id="n9_ikdh" name="n9" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="812,203"/>
+    <component id="n10_ikdh" name="n10" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="0,406"/>
+    <component id="n11_ikdh" name="n11" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="203,406"/>
+    <component id="n12_ikdh" name="n12" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="406,406"/>
+    <component id="n13_ikdh" name="n13" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="609,406"/>
+    <component id="n14_ikdh" name="n14" src="ikdh88" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_OnceButton.xml" xy="812,406"/>
+  </displayList>
+</component>
