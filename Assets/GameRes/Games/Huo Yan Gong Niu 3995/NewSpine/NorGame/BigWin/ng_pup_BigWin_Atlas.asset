@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: ng_pup_BigWin_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: 466547a4e6000504c9905436cccee736, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 3f1a82d0419e2b4439e79bc97527d75e, type: 2}
+  - {fileID: 2100000, guid: c293dff55f2901944b7938beffbf33a1, type: 2}
+  - {fileID: 2100000, guid: dc5400487a19276478f41bbfcf2fcdfb, type: 2}
+  - {fileID: 2100000, guid: 56b06eb636bc70e4ebd7cc63f5866300, type: 2}

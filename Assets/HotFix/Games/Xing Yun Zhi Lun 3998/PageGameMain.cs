@@ -973,8 +973,6 @@ namespace XingYunZhiLun_3998
                         slotMachineCtrl.SkipWinLine(false);
                     }
                 }
-                ////加钱动画
-                //MainBlackboardController.Instance.AddMyTempCredit(allWinCredit, true, isAddCreditAnim);
             }
             #endregion
 
@@ -1234,10 +1232,6 @@ namespace XingYunZhiLun_3998
                 if (winList.Count > 0)
                 {
                     yield return new WaitForSeconds(0.7f);
-
-                    //slotMachineCtrl.SendTotalWinCreditEvent(0);
-                    // 本剧同步玩家金钱
-                    //MainBlackboardController.Instance.SyncMyTempCreditToReal(false);
                 }
 
                 //显示中奖动画
@@ -1275,15 +1269,13 @@ namespace XingYunZhiLun_3998
 
                 yield return FreeSpinTrigger(() => isNext = true, errorCallback);
 
-                //积分同步和退币处理
-                //slotMachineCtrl.SendTotalWinCreditEvent(ContentModel.Instance.freeSpinTotalWinCredit);
+
+                yield return new WaitUntil(() => isNext == true);
+                isNext = false;
 
 
                 EventCenter.Instance.EventTrigger<EventData>(SlotMachineEvent.ON_WIN_EVENT,
                new EventData<long>(SlotMachineEvent.SingleWinBonus, ContentModel.Instance.freeSpinTotalWinCredit));
-
-                yield return new WaitUntil(() => isNext == true);
-                isNext = false;
             }
             #endregion
 
@@ -1552,11 +1544,6 @@ namespace XingYunZhiLun_3998
                         isNext = true;
                         isMain = true;
 
-                        ContentModel.Instance.goAnthorPanel = gOwnerPanel;
-                        MainModel.Instance.contentMD.goAnthorPanel = gOwnerPanel;
-                        EventCenter.Instance.EventTrigger<EventData>(PanelEvent.ON_PANEL_EVENT,
-                            new EventData<GComponent>(PanelEvent.AnchorPanelChange, gOwnerPanel));
-
                         ContentModel.Instance.btnSpinState = SpinButtonState.Stop;
 
                         ContentModel.Instance.btnSpinState = SpinButtonState.Spin;
@@ -1629,11 +1616,6 @@ namespace XingYunZhiLun_3998
                 {
                     DebugUtils.Log("回调执行！isNext = true"); // 加日志
                     isNext = true;
-
-                    ContentModel.Instance.goAnthorPanel = gOwnerPanel;
-                    MainModel.Instance.contentMD.goAnthorPanel = gOwnerPanel;
-                    EventCenter.Instance.EventTrigger<EventData>(PanelEvent.ON_PANEL_EVENT,
-                        new EventData<GComponent>(PanelEvent.AnchorPanelChange, gOwnerPanel));
 
                     ContentModel.Instance.btnSpinState = SpinButtonState.Stop;
 
@@ -1785,7 +1767,6 @@ namespace XingYunZhiLun_3998
         IEnumerator GameFreeSpinOnce(Action successCallback, Action<string> errorCallback)
         {
             OnGameReset();
-            //slotMachineCtrl.SendTotalWinCreditEvent(allFreeWinCredit);
             ContentModel.Instance.isSpin = true;
             LockStopButton();
 

@@ -1,4 +1,5 @@
 using CaiFuHuoChe_3996;
+using CaiFuZhiJia_3997;
 using FairyGUI;
 using GameMaker;
 using Newtonsoft.Json;
@@ -55,6 +56,7 @@ namespace HuoYanGongNiu_3995
         private MonoHelper mono;
         private FguiPoolHelper fguiPoolHelper;
         private FguiGObjectPoolHelper gObjectPoolHelper;
+        private PanelController3995 _panelCtrl;
 
         long TotalBet => (long)MainModel.Instance.contentMD.totalBet;
 
@@ -167,6 +169,11 @@ namespace HuoYanGongNiu_3995
         //private PagSlotBinding effectPag;
         //private string[] stageName = { "jp_huoshan_dabaofa_start.pag", "jp_huoshan_dabaofa_idle.pag" };
 
+        //彩金
+        MiniReelGroup uiJPMajorCtrl = new MiniReelGroup();
+        MiniReelGroup uiJPMinorCtrl = new MiniReelGroup();
+        MiniReelGroup uiJPMiniCtrl = new MiniReelGroup();
+
 
         //测试按钮
         private GButton testBtn;
@@ -212,7 +219,8 @@ namespace HuoYanGongNiu_3995
                 mono = goGameCtrl.transform.GetComponent<MonoHelper>();
 
                 fguiPoolHelper = goGameCtrl.transform.Find("Pool").GetComponent<FguiPoolHelper>();
-                gObjectPoolHelper = goGameCtrl.transform.Find("GObject Pool").GetComponent<FguiGObjectPoolHelper>();
+                gObjectPoolHelper = goGameCtrl.transform.Find("GObject Pool").GetComponent<FguiGObjectPoolHelper>(); 
+                _panelCtrl = goGameCtrl.transform.Find("Panel").GetComponent<PanelController3995>();
                 callback();
             });
 
@@ -370,6 +378,19 @@ namespace HuoYanGongNiu_3995
                     },
                 },
 
+                longClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
+                {
+                    [MachineButtonKey.BtnSpin] = (info) =>
+                    {
+                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
+                        if (!isReady) return;
+
+                        DebugUtils.LogError("游戏接受到机台长按的数据：Spin");
+                        EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, true); // isLongClick
+                        CommonPopupHandler.Instance.ClosePopup();
+                        OnClickSpinButton(res);
+                    }
+                }
             };
         }
 
@@ -380,6 +401,7 @@ namespace HuoYanGongNiu_3995
             {
                 goGameCtrl.SetActive(true);
             }
+            SlotGameEffectManager.Instance.SetEffect(SlotGameEffect.Default);
             base.OnOpen(name, data); 
             EventCenter.Instance.AddEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
             EventCenter.Instance.AddEventListener<EventData>(PanelEvent.ON_PANEL_INPUT_EVENT, OnClickSpinButton);
@@ -445,6 +467,7 @@ namespace HuoYanGongNiu_3995
                                 StopEffectAnim(Win);
                                 ContentModel.Instance.btnSpinState = SpinButtonState.Spin;
                                 ContentModel.Instance.curBtnSpinState = SpinButtonState.Spin;
+                                LockStopButton();
                                 StartWheelSpinOnce(ContentModel.Instance.wheelData[wheelSpinTimes]);
                                 return;
                             }
@@ -601,6 +624,7 @@ namespace HuoYanGongNiu_3995
 
 
             // ---------- 6.初始化FGUI组件 ----------
+
             GComponent loadWheelTip = contentPane.GetChild("wheelTip").asCom.GetChild("wheelTip").asCom;
             GComponent loadWheelTip2 = contentPane.GetChild("wheelTip").asCom.GetChild("wheelTip2").asCom;
             GComponent loadWheelTip3 = contentPane.GetChild("wheelTip").asCom.GetChild("wheelTip3").asCom;
@@ -637,6 +661,28 @@ namespace HuoYanGongNiu_3995
 
             GComponent loadAnchorJpBgEff = contentPane.GetChild("anchorJpEff").asCom;
 
+            //彩金
+            uiJPMajorCtrl.Init("Major", this.contentPane.GetChild("jackpotTip").asCom.GetChild("major").asCom.GetChild("reels").asList, "N0");
+            uiJPMinorCtrl.Init("Minor", this.contentPane.GetChild("jackpotTip").asCom.GetChild("minor").asCom.GetChild("reels").asList, "N0");
+            uiJPMiniCtrl.Init("Mini", this.contentPane.GetChild("jackpotTip").asCom.GetChild("mini").asCom.GetChild("reels").asList, "N0");
+
+            ERPushMachineDataManager02.Instance.RequestGetJpContribution((res) =>
+            {
+                JSONNode data = JSONNode.Parse((string)res);
+                Debug.Log(data);
+                int code = (int)data["code"];
+                if (0 != code)
+                {
+                    DebugUtils.LogError($"请求贡献值报错。 code: {code}");
+                    return;
+                }
+
+                uiJPMajorCtrl.SetData((int)data["major"]);
+                uiJPMinorCtrl.SetData((int)data["minor"]);
+                uiJPMiniCtrl.SetData((int)data["mini"]);
+
+            });
+
             if (!isOpen) return;
 
             // ---------- 7.预制体挂到 FGUI 锚点 ----------
@@ -649,10 +695,8 @@ namespace HuoYanGongNiu_3995
                 ComReelEffect = null;
             }
             ComReelEffect = UIPackage.CreateObject("Common", "AnchorRootDefault").asCom;
-            if(goFreeReelEffcetObj == null)
-            {
-                goFreeReelEffcetObj = GameObject.Instantiate(goFreeReelEffcetPre);
-            }
+
+            goFreeReelEffcetObj = GameObject.Instantiate(goFreeReelEffcetPre);
             GameCommon.FguiUtils.AddWrapper(ComReelEffect, goFreeReelEffcetObj);
             ComReelEffect.visible = false;
             anchorExpectation = this.contentPane.GetChild("anchorReelEffect").asCom;
@@ -681,12 +725,11 @@ namespace HuoYanGongNiu_3995
             ComRewardEffect1 = UIPackage.CreateObject("Common", "AnchorRootDefault").asCom;
             ComRewardEffect2 = UIPackage.CreateObject("Common", "AnchorRootDefault").asCom;
             ComRewardEffect3 = UIPackage.CreateObject("Common", "AnchorRootDefault").asCom;
-            if(goRewardEffectObj1 == null && goRewardEffectObj2 == null && goRewardEffectObj3 == null)
-            {
-                goRewardEffectObj1 = GameObject.Instantiate(goRewardEffectPre);
-                goRewardEffectObj2 = GameObject.Instantiate(goRewardEffectPre);
-                goRewardEffectObj3 = GameObject.Instantiate(goRewardEffectPre);
-            }
+
+
+            goRewardEffectObj1 = GameObject.Instantiate(goRewardEffectPre);
+            goRewardEffectObj2 = GameObject.Instantiate(goRewardEffectPre);
+            goRewardEffectObj3 = GameObject.Instantiate(goRewardEffectPre);
             GameCommon.FguiUtils.AddWrapper(ComRewardEffect1, goRewardEffectObj1);
             GameCommon.FguiUtils.AddWrapper(ComRewardEffect2, goRewardEffectObj2);
             GameCommon.FguiUtils.AddWrapper(ComRewardEffect3, goRewardEffectObj3);
@@ -1406,6 +1449,7 @@ namespace HuoYanGongNiu_3995
             slotMachineCtrl.SkipWinLine(false);
             slotMachineCtrl.CloseSlotCover();
 
+            
             wheelTipObj.SetActive(true);
             PlayAnim(wheelTipAnim, "Wheel_in");
 
@@ -1444,7 +1488,8 @@ namespace HuoYanGongNiu_3995
             ContentModel.Instance.isSpin = false;
             ContentModel.Instance.btnSpinState = SpinButtonState.Stop;
             ContentModel.Instance.gameState = GameState.Idle;
-            
+
+            _panelCtrl.ChangButtonNo(true);
 
             yield return new WaitUntil(() => isStartSpin == true);
 
@@ -1467,14 +1512,13 @@ namespace HuoYanGongNiu_3995
             ContentModel.Instance.isSpin = true;
             LockStopButton();
 
-
-            yield return new WaitForSeconds(0.2f);
-
             bool isNext = false;
 
-            StopEffectAnim(Win);
             freeTotalTimes.text = ContentModel.Instance.freeSpinTotalTimes.ToString();
             freeRemainTimes.text = ContentModel.Instance.freeSpinPlayTimes.ToString();
+
+            yield return new WaitForSeconds(1.5f);
+            StopEffectAnim(Win);
 
             PageManager.Instance.OpenPageAsync(PageName.HuoYanGongNiuPopupFreeSpinTrigger,
             new EventData<Dictionary<string, object>>("",
@@ -1567,14 +1611,14 @@ namespace HuoYanGongNiu_3995
 
             #endregion
 
+            slotMachineCtrl.BeginBonusFreeSpin();
+
             collectedNums.alpha = 0;
             wheelWinCredit.alpha = 0;
             PlayAnim(wheelTipAnim3, "3X_out");
             StopEffectAnim(Win);
             yield return new WaitForSeconds(0.85f);
             wheelTip3Obj.SetActive(false);
-
-            slotMachineCtrl.BeginBonusFreeSpin();
 
             yield return GameFreeSpin(null, errorCallback);
 
@@ -2397,18 +2441,30 @@ namespace HuoYanGongNiu_3995
         {
             Action successCallback = () =>
             {
-                UnlockStopButton();
-                DebugUtils.Log("游戏结束");
-                ContentModel.Instance.isSpin = false;
-                ContentModel.Instance.btnSpinState = SpinButtonState.Stop;
-                ContentModel.Instance.gameState = GameState.Idle;
-
 
                 StopEffectAnim(Idle);
                 StopEffectAnim(waitSpin);
                 PlayEffectAnim(Win);
 
                 isEndSpin = true;
+
+
+                if (wheelSpinTimes >= ContentModel.Instance.wheelData.Count)
+                {
+                    ContentModel.Instance.isSpin = true;
+                    ContentModel.Instance.btnSpinState = SpinButtonState.Spin;
+                    isWheelSpin = false;
+                    return;
+                }
+
+                UnlockStopButton();
+                DebugUtils.Log("游戏结束");
+                ContentModel.Instance.isSpin = false;
+                ContentModel.Instance.btnSpinState = SpinButtonState.Stop;
+                ContentModel.Instance.gameState = GameState.Idle;
+
+                _panelCtrl.ChangButtonNo(true);
+
 
                 if (targetIndex % 2 == 1)
                 {
@@ -2419,12 +2475,6 @@ namespace HuoYanGongNiu_3995
                 {
                     wheelWinGoldBull += wheelSpinTimes;
                     collectedNums.text = wheelWinGoldBull.ToString();
-                }
-                if (wheelSpinTimes >= ContentModel.Instance.wheelData.Count)
-                {
-                    ContentModel.Instance.isSpin = true;
-                    ContentModel.Instance.btnSpinState = SpinButtonState.Spin;
-                    isWheelSpin = false;
                 }
             };
 
@@ -2753,7 +2803,7 @@ namespace HuoYanGongNiu_3995
 
             PlayEffectAnim(smokeTrans);
 
-            yield return new WaitForSeconds(6f);
+            yield return new WaitForSeconds(5.2f);
             StopEffectAnim(smokeTrans);
 
             PageManager.Instance.OpenPageAsync(PageName.HuoYanGongNiuPopupJackpotTrigger,

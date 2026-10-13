@@ -52,7 +52,7 @@ namespace HuoYanGongNiu_3995
             };
 
             ResourceManager02.Instance.LoadAsset<GameObject>(
-                "Assets/GameRes/Games/Huo Yan Gong Niu 3995/Prefabs/PopupFreeGame/FreeGameTrigger.prefab",
+                "Assets/GameRes/Games/Huo Yan Gong Niu 3995/Prefabs/PopupFreeGame/FreeTrigger.prefab",
                 (GameObject clone) =>
                 {
                     goAnchorSpine = clone;
@@ -203,13 +203,13 @@ namespace HuoYanGongNiu_3995
             //effectPag.StopWithDefaults();
             //effectPag.Play(stageName[2], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale,new PagPlayCallbacks(stopAfterFinished: true));
 
-            AddTimer(1.4f, (object obj) =>
+            AddTimer(1.8f, (object obj) =>
             {
                 effectPag.StopWithDefaults();
                 effectPag.Play(stageName[3], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale, new PagPlayCallbacks(onFinished: () => effectPag?.StopWithDefaults(), stopAfterFinished: true));
             });
 
-            AddTimer(2.7f, (object obj) =>
+            AddTimer(2.8f, (object obj) =>
             {
                 CloseSelf(new EventData<string>("Result", "i am here 1"));
             });
