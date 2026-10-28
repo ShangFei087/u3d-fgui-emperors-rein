@@ -11,16 +11,21 @@ namespace MeiZhouHeiBao_3993
         public float symbolWidth => 200;
         public float symbolHeight => 200;
         public int symbolCount => symbolNumber.Count;
-        public List<int> specialHitSymbols => new List<int>() { };
-        public Dictionary<string, string> symbolAppearEffect => new Dictionary<string, string>() 
+        public List<int> specialHitSymbols => _specialHitSymbols;
+
+        static readonly List<int> _specialHitSymbols = new List<int>();
+
+        static readonly Dictionary<string, string> _symbolAppearEffect = new Dictionary<string, string>()
         {
             { "10", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolAppear/SymbolAppear10.prefab" },
             { "11", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolAppear/SymbolAppear11.prefab" },
             { "12", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolAppear/SymbolAppear12.prefab" },
         };
 
+        public Dictionary<string, string> symbolAppearEffect => _symbolAppearEffect;
+
         /// <summary>免费局动物转黑豹：5 蛇 / 6 鸟 / 7 猴 / 8 鳄。</summary>
-        public Dictionary<string, string> symbolFreeConvertEffect => new Dictionary<string, string>()
+        static readonly Dictionary<string, string> _symbolFreeConvertEffect = new Dictionary<string, string>()
         {
             { "5", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolFree/SymbolFree5.prefab" },
             { "6", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolFree/SymbolFree6.prefab" },
@@ -28,13 +33,17 @@ namespace MeiZhouHeiBao_3993
             { "8", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolFree/SymbolFree8.prefab" },
         };
 
+        public Dictionary<string, string> symbolFreeConvertEffect => _symbolFreeConvertEffect;
+
         public string GetFreeConvertPrefab(int symbolId)
         {
             if (symbolFreeConvertEffect.TryGetValue(symbolId.ToString(), out string path))
                 return path;
             return null;
         }
-        public Dictionary<string, string> symbolExpectationEffect => new Dictionary<string, string>() { };
+        static readonly Dictionary<string, string> _symbolExpectationEffect = new Dictionary<string, string>();
+
+        public Dictionary<string, string> symbolExpectationEffect => _symbolExpectationEffect;
         public float reelMaxOffsetY => symbolHeight * row;
 
         public string[] payTable => new[]
@@ -48,7 +57,7 @@ namespace MeiZhouHeiBao_3993
             "ui://MeiZhouHeiBao/PayTable7"
         };
 
-        public List<int> symbolNumber => new List<int>()
+        static readonly List<int> _symbolNumber = new List<int>()
         {
             0,
             1,
@@ -65,8 +74,10 @@ namespace MeiZhouHeiBao_3993
             12
         };
 
+        public List<int> symbolNumber => _symbolNumber;
+
         //图标中奖特效
-        public Dictionary<string, string> symbolHitEffect => new Dictionary<string, string>()
+        static readonly Dictionary<string, string> _symbolHitEffect = new Dictionary<string, string>()
         {
             { "0", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolHit/SymbolHit0.prefab" },
             { "1", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolHit/SymbolHit1.prefab" },
@@ -82,6 +93,8 @@ namespace MeiZhouHeiBao_3993
             { "11", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolHit/SymbolHit11.prefab" },
             { "12", "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/SymbolHit/SymbolHit12.prefab" },
         };
+
+        public Dictionary<string, string> symbolHitEffect => _symbolHitEffect;
 
         //中奖框
         public string borderEffect =>"Assets/GameRes/Games/Mei Zhou Hei Bao 3993/Prefabs/Symbols/Border/NormalBorder1.prefab";
@@ -137,8 +150,8 @@ namespace MeiZhouHeiBao_3993
             return symbolRewardJpMajorEffect;
         }
 
-        //图标UI
-        public Dictionary<string, string> symbolIcon => new Dictionary<string, string>()
+        //图标UI。滚轮每步换图都会查这张表，只建一次。
+        static readonly Dictionary<string, string> _symbolIcon = new Dictionary<string, string>()
         {
             { "0", "ui://MeiZhouHeiBao/ng_sym01_10" },
             { "1", "ui://MeiZhouHeiBao/ng_sym02_J" },
@@ -157,6 +170,36 @@ namespace MeiZhouHeiBao_3993
             { "14", "ui://MeiZhouHeiBao/ng_sym15_GoldCoin_MAJOR" },
             { "15", "ui://MeiZhouHeiBao/ng_sym16_GoldCoin_MINOR" },
         };
+
+        public Dictionary<string, string> symbolIcon => _symbolIcon;
+
+        static readonly string[] _symbolIconById =
+        {
+            "ui://MeiZhouHeiBao/ng_sym01_10",
+            "ui://MeiZhouHeiBao/ng_sym02_J",
+            "ui://MeiZhouHeiBao/ng_sym03_Q",
+            "ui://MeiZhouHeiBao/ng_sym04_K",
+            "ui://MeiZhouHeiBao/ng_sym05_A",
+            "ui://MeiZhouHeiBao/ng_sym06_Snake",
+            "ui://MeiZhouHeiBao/ng_sym07_Bird",
+            "ui://MeiZhouHeiBao/ng_sym08_Monkey",
+            "ui://MeiZhouHeiBao/ng_sym09_Crocodile",
+            "ui://MeiZhouHeiBao/ng_sym10_BlackPanther",
+            "ui://MeiZhouHeiBao/ng_sym11_WILD",
+            "ui://MeiZhouHeiBao/ng_sym12_SCATTER",
+            "ui://MeiZhouHeiBao/ng_sym13_Bonus",
+            "ui://MeiZhouHeiBao/ng_sym14_GoldCoin_MINI",
+            "ui://MeiZhouHeiBao/ng_sym15_GoldCoin_MAJOR",
+            "ui://MeiZhouHeiBao/ng_sym16_GoldCoin_MINOR",
+        };
+
+        /// <summary>按符号编号取静态图，滚动换图不再拼字符串。</summary>
+        public static string GetSymbolIconUrl(int symbolNumber)
+        {
+            if ((uint)symbolNumber < (uint)_symbolIconById.Length)
+                return _symbolIconById[symbolNumber];
+            return _symbolIconById[0];
+        }
 
         //中奖线
         public List<List<int>> payLines { get; set; } = new List<List<int>>()
@@ -396,12 +439,12 @@ namespace MeiZhouHeiBao_3993
             Make2BonusGameCount = 6, //触发大奖所需数量(Bonus图标)
         };
         //升级黑豹的图标数量
-        public Dictionary<int,int> _upPantherLv => new Dictionary<int, int>()
+        static readonly Dictionary<int, int> _upPantherLv = new Dictionary<int, int>()
         {
-            { 4 ,5},
-            { 10,6},
-            { 18,7},
-            { 28,8}
+            { 4, 5 },
+            { 10, 6 },
+            { 18, 7 },
+            { 28, 8 }
         };
 
         /// <summary>免费局已收集豹头达到阈值后，可将这些动物图标替换为黑豹。</summary>
@@ -414,6 +457,24 @@ namespace MeiZhouHeiBao_3993
                     ids.Add(kv.Value);
             }
             return ids;
+        }
+
+        /// <summary>行优先盘面：把已解锁的 5/6/7/8 原地换成黑豹。</summary>
+        public void ApplyFreePantherUpgrade(int[] rowMajor, int colCount, int collectedCount)
+        {
+            if (rowMajor == null || rowMajor.Length == 0 || colCount <= 0)
+                return;
+
+            HashSet<int> replaceIds = GetFreePantherReplaceIds(collectedCount);
+            if (replaceIds.Count == 0)
+                return;
+
+            int pantherId = symbolNumber[9];
+            for (int i = 0; i < rowMajor.Length; i++)
+            {
+                if (replaceIds.Contains(rowMajor[i]))
+                    rowMajor[i] = pantherId;
+            }
         }
 
         /// <summary>列优先盘面：把已解锁的 5/6/7/8 原地换成黑豹（不改原始 Matrix 展示）。</summary>
@@ -438,6 +499,25 @@ namespace MeiZhouHeiBao_3993
                         col[r] = pantherId;
                 }
             }
+        }
+
+        /// <summary>按当前收集档位，在行优先盘面上数变豹后的黑豹。不改原盘，也不拆字符串。</summary>
+        public int CountPanthersOnMatrix(int[] rowMajor, int collectedCount)
+        {
+            if (rowMajor == null || rowMajor.Length == 0)
+                return 0;
+
+            HashSet<int> replaceIds = GetFreePantherReplaceIds(collectedCount);
+            int pantherId = symbolNumber[9];
+            int count = 0;
+            for (int i = 0; i < rowMajor.Length; i++)
+            {
+                int id = rowMajor[i];
+                if (id == pantherId || replaceIds.Contains(id))
+                    count++;
+            }
+
+            return count;
         }
 
         /// <summary>按当前收集档位变豹后，统计盘面上的黑豹个数（本局应收数量）。</summary>

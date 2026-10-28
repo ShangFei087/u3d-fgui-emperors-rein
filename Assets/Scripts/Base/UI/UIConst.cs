@@ -204,6 +204,7 @@ public class UIConst
             [PageName.MeiZhouHeiBaoPopupSmallGameResult] = new object[] { "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/FGUIs", "MeiZhouHeiBao_3993.PopupSmallGameResult" },
             [PageName.MeiZhouHeiBaoPopupSmallGameJackpotWin] = new object[] { "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/FGUIs", "MeiZhouHeiBao_3993.PopupSmallGameJackpotWin" },
             [PageName.MeiZhouHeiBaoPopupBigWin] = new object[] { "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/FGUIs", "MeiZhouHeiBao_3993.PopupBigWin" },
+            [PageName.MeiZhouHeiBaoPopupOnlineJackpot] = new object[] { "Assets/GameRes/Games/Mei Zhou Hei Bao 3993/FGUIs", "MeiZhouHeiBao_3993.PopupOnlineJackpot" },
 
             // 非洲黑猩猩
             [PageName.FeiZhouHeiXingXingPopupGameLoading] = new object[] { "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/FGUIs", "FeiZhouHeiXingXing_3994.PopupGameLoading" },
@@ -404,7 +405,8 @@ public enum PageName
     MeiZhouHeiBaoPopupSmallGameResult,
     MeiZhouHeiBaoPopupSmallGameJackpotWin,
     MeiZhouHeiBaoPopupBigWin,
-    
+    MeiZhouHeiBaoPopupOnlineJackpot,
+
     // 非洲黑猩猩_3994
     FeiZhouHeiXingXingPopupGameLoading,
     FeiZhouHeiXingXingPageGameMain,
@@ -457,4 +459,7 @@ public enum PageName
     HuoYanGongNiuPopupJackpotResult,
     HuoYanGongNiuPopupJackpotExit,
     HuoYanGongNiuPopupBigWin,
+
+
+ 
 }
