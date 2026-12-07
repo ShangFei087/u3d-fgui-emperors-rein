@@ -85,6 +85,18 @@ namespace FeiZhouHeiXingXing_3994
 
             _isClicked = true;
 
+            // 清理可能残留的旧定时器，避免重开时旧回调重复触发
+            RemoveDesignCallBack(_delayCloseCallback);
+            RemoveDesignCallBack(_delayPlayPagCallback);
+            RemoveDesignCallBack(_changePageCallback);
+            RemoveDesignCallBack(_btnDelayCallback);
+            RemoveDesignCallBack(_autoClickCallback);
+            _delayCloseCallback = null;
+            _delayPlayPagCallback = null;
+            _changePageCallback = null;
+            _btnDelayCallback = null;
+            _autoClickCallback = null;
+
             // 获取UI组件
             _startBtn = contentPane.GetChild("startBtn").asButton;
             _fadeCom = contentPane.GetChild("anchorFadePag").asCom;
@@ -177,6 +189,9 @@ namespace FeiZhouHeiXingXing_3994
             _gameSoundController?.Dispose();
             _gameSoundController = null;
 
+            // 恢复按钮显示，确保下次打开可见
+            if (_startBtn != null) _startBtn.visible = true;
+
             // 清除Pag残留
             // _fadePag?.Dispose();
             _fadeCom = null;
@@ -214,6 +229,7 @@ namespace FeiZhouHeiXingXing_3994
 
             // 只能点击一次
             _isClicked = true;
+            _startBtn.touchable = false;
 
             // 清除回调
             RemoveDesignCallBack(_delayCloseCallback);
@@ -223,11 +239,8 @@ namespace FeiZhouHeiXingXing_3994
             _delayPlayPagCallback = null;
             _changePageCallback = null;
 
-            // 播放动画
-            _startBtn.visible = false;
-            PlayAnimationByName(_triggerAnimator, "end");
-
-            // end动画播放结束之后接着播放Pag视频
+            // 先注册后续流程回调，再隐藏按钮并播放动画，
+            // 避免动画异常时按钮已消失但切换页面/关闭界面逻辑未执行。
             _delayPlayPagCallback = CreateDelayCallback(() =>
             {
                 PlayDesignPag(_fadePag, _fade1920, 1);
@@ -245,6 +258,10 @@ namespace FeiZhouHeiXingXing_3994
                 _startBtn.visible = true;
                 _changePage = null;
             }, 4.58f);
+
+            // 播放动画
+            _startBtn.visible = false;
+            PlayAnimationByName(_triggerAnimator, "end");
         }
 
         /// <summary>播放指定Pag文件</summary>
@@ -257,6 +274,12 @@ namespace FeiZhouHeiXingXing_3994
 
         private void PlayAnimationByName(Animator animator, string aniName, Action callback = null)
         {
+            if (animator == null || animator.gameObject == null)
+            {
+                callback?.Invoke();
+                return;
+            }
+
             animator.Rebind();
             animator.Play(aniName);
             animator.Update(0f);

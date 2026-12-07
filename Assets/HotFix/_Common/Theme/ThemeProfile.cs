@@ -118,6 +118,7 @@ public sealed class ThemeProfile
     /// </summary>
     public static IReadOnlyDictionary<int, string[]> GameResFolders { get; } = new Dictionary<int, string[]>
     {
+        [3992] = new[] { "GameRes/Games/Cai Shen Fa Fa Fa 3992/", "GameRes/Panel/Panel3992/" },
         [3993] = new[] { "GameRes/Games/Mei Zhou Hei Bao 3993/", "GameRes/Panel/Panel3993/" },
         [3994] = new[] { "GameRes/Games/Fei Zhou Hei Xing Xing 3994/", "GameRes/Panel/Panel3994/" },
         [3995] = new[] { "GameRes/Games/Huo Yan Gong Niu 3995/", "GameRes/Panel/Panel3995/" },
@@ -183,9 +184,10 @@ public sealed class ThemeProfile
         ThemeKind.Test,
         PageName.TestHallMain,
         "TreasuryPageLaunch",
-        new[] { 3993, 3994, 3995, 3996, 3997, 3998, 3999, 1700 },
+        new[] {3992, 3993, 3994, 3995, 3996, 3997, 3998, 3999, 1700 },
         new Dictionary<int, PageName>
         {
+            [3992] = PageName.CaiShenFaFaFaPopupGameLoading,
             [3993] = PageName.MeiZhouHeiBaoPopupGameLoading,
             [3994] = PageName.FeiZhouHeiXingXingPopupGameLoading,
             [3995] = PageName.HuoYanGongNiuPopupGameLoading,

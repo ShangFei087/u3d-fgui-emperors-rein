@@ -5,6 +5,7 @@ using SlotMaker;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace CaiShenFaFaFa_3992
 {
@@ -153,6 +154,15 @@ namespace CaiShenFaFaFa_3992
         public bool isSmallGameTrigger;
         public bool isSmallGameSpin;
         public bool isSmallGameFinish;
+
+        /// <summary> 彩金中奖字典 </summary>
+        public Dictionary<int, int> BonusGameHitDic = new Dictionary<int, int>();
+
+        /// <summary> 彩金游戏得分列表 </summary>
+        public readonly Queue<int> CurrentBonusData = new Queue<int>();
+
+        /// <summary> SmallGame总次数 </summary>
+        public int currentSmallGameTimes;
 
         /// <summary> SmallGame总赢分 </summary>
         public long smallGameWinCredit;

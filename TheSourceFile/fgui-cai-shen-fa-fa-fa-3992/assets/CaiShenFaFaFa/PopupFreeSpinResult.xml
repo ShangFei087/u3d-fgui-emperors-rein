@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <component size="1080,1920">
   <displayList>
+    <component id="n3_gr2x" name="anchorFadePag" src="hvs07z" fileName="moudules/popupFreeSpinTrigger/anchorFadePag.xml" xy="540,960"/>
     <component id="n0_hvs0" name="anchorResult" src="hvs082" fileName="moudules/popupFreeSpinResult/anchorResult.xml" xy="540,960"/>
     <text id="n2_hvs0" name="scoreText" xy="107,815" size="878,242" font="ui://baedj8ikp6cc43" fontSize="15" align="center" vAlign="middle" letterSpacing="-60" autoSize="shrink" text="11111111"/>
     <component id="n1_hvs0" name="collectBtn" src="p6cc5x" fileName="components/common/CollectBtn.xml" xy="321,1104"/>

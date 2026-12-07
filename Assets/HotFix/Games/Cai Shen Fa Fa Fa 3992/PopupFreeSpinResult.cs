@@ -35,7 +35,7 @@ namespace CaiShenFaFaFa_3992
         private Vector3 _btnScale, _btnPos, _scoreScale, _scorePos;
         private Transform _collectBtnTran, _scoreTran, _parentTran;
 
-        private TimerCallback _delayCloseCallback, _delayChangePageCallback, _delayPlayFadeCallback, _autoClickCallback, _btnDelayCallback; // 延时关闭回调 延时切换界面 延时播放过渡动画回调
+        private TimerCallback _delayCloseCallback, _delayChangePageCallback, _delayPlayFadeCallback, _autoClickCallback, _btnDelayCallback,_delayPlayPagCallback; // 延时关闭回调 延时切换界面 延时播放过渡动画回调
 
 
         /// <summary>当前实例绑定的语言，切语言时强制重绑。</summary>
@@ -107,6 +107,8 @@ namespace CaiShenFaFaFa_3992
                 _triggerAnimator = _cloneTriggerObj.GetComponentInChildren<Animator>();
                 GameCommon.FguiUtils.AddWrapper(currentCom, _cloneTriggerObj);
             }
+
+            BindPagSlot();
             
             // 将UI挂载在Spine动画上
             GameObject fatherObj = _cloneTriggerObj.transform.GetChild(0).gameObject;
@@ -190,11 +192,28 @@ namespace CaiShenFaFaFa_3992
             RemoveDesignCallBack(_delayPlayFadeCallback);
             RemoveDesignCallBack(_autoClickCallback);
             RemoveDesignCallBack(_btnDelayCallback);
+            RemoveDesignCallBack(_delayPlayPagCallback);
             _delayCloseCallback = null;
             _delayChangePageCallback = null;
             _delayPlayFadeCallback = null;
             _autoClickCallback = null;
             _btnDelayCallback = null;
+            _delayPlayPagCallback = null;
+        }
+        
+        // Pag
+        private GComponent _fadeCom;
+        private PagSlotBinding _fadePag;
+        private readonly string _fade1920 = "Free2Normal.pag";
+        
+        /// <summary>注册并 Prepare PAG 槽位（InitParam 时调用一次即可）。</summary>
+        private void BindPagSlot()
+        {
+            // 绑定npc pag并默认播放idle动画
+            _fadeCom = contentPane.GetChild("anchorFadePag").asCom;
+            if (_fadeCom == null) return;
+            _fadePag ??= new PagSlotBinding("freeResultFade", PagPath);
+            _fadePag.EnsureSlot(_fadeCom);
         }
         
         private void OnResLoadedComplete()
@@ -210,13 +229,22 @@ namespace CaiShenFaFaFa_3992
             _isClicked = true;
             RemoveDesignCallBack(_delayCloseCallback);
             RemoveDesignCallBack(_delayChangePageCallback);
+            RemoveDesignCallBack(_delayPlayPagCallback);
             _delayCloseCallback = null;
             _delayChangePageCallback = null;
+            _delayPlayPagCallback = null;
 
             // 播放关闭动画并显示切换pag
             _scoreText.text = string.Empty;
             _collectBtn.visible = false;
             PlayAnimationByName(_triggerAnimator, "end");
+            
+            // end动画播放结束之后接着播放Pag视频
+            _delayPlayPagCallback = CreateDelayCallback(() =>
+            {
+                PlayDesignPag(_fadePag, _fade1920, 1);
+            }, 3.34f);
+
 
             // 延时播放
             _delayChangePageCallback = CreateDelayCallback(() => _changePage?.Invoke(), 1.767f);
@@ -225,7 +253,15 @@ namespace CaiShenFaFaFa_3992
                 if (isOpen) CloseSelf(null);
                 _collectBtn.visible = true;
                 _changePage = null;
-            }, 2.5f);
+            }, 3.34f);
+        }
+        
+        /// <summary>播放指定Pag文件</summary>
+        private void PlayDesignPag(PagSlotBinding pagSlot, string pagName, int loopCount = -1)
+        {
+            if (pagSlot == null) return;
+            pagSlot.StopWithDefaults();
+            pagSlot.Play(pagName, loopCount);
         }
         
         private void PlayAnimationByName(Animator animator, string aniName, Action callback = null)

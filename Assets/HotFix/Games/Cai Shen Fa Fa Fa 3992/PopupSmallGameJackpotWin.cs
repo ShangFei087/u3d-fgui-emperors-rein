@@ -28,10 +28,14 @@ namespace CaiShenFaFaFa_3992
         private Vector3 _btnScale, _btnPos, _scoreScale, _scorePos;
         private Transform _collectBtnTran, _scoreTran, _parentTran;
 
-        // private Dictionary<BonusResultType, GameObject> _jackpotResultDic;
+        private Dictionary<int, GameObject> _jackpotResultDic;
+
         //
-        // BonusResultType _resultType;
+        private int _type;
         private int _winScore;
+
+        /// <summary>当前已实例化的彩金档位，类型变化时重新创建 Spine。</summary>
+        private int _cloneType = -1;
 
         /// <summary>当前实例绑定的语言，切语言时强制重绑。</summary>
         private I18nLang _boundLang;
@@ -87,7 +91,7 @@ namespace CaiShenFaFaFa_3992
             if (!isOpen) return;
             _isClicked = true; // 重置按钮点击状态
 
-            // _jackpotResultDic = new Dictionary<BonusResultType, GameObject>() { [BonusResultType.Mini] = _miniWinObj, [BonusResultType.Minor] = _minorWinObj, [BonusResultType.Major] = _majorWinObj, };
+            _jackpotResultDic = new Dictionary<int, GameObject>() { { 2, _miniWinObj }, { 1, _minorWinObj }, { 0, _majorWinObj }, };
 
             // 获取UI组件
             _collectBtn = contentPane.GetChild("collectBtn").asButton;
@@ -107,11 +111,12 @@ namespace CaiShenFaFaFa_3992
 
             // 绑定Spine
             GComponent currentCom = contentPane.GetChild("anchorJackpot").asCom;
-            if (currentCom != _compareJackpot || _boundLang != PopupLang3992.CurrentLang)
+            if (currentCom != _compareJackpot || _cloneType != _type || _boundLang != PopupLang3992.CurrentLang)
             {
                 GameCommon.FguiUtils.DeleteWrapper(_compareJackpot);
                 _compareJackpot = currentCom;
-                // _cloneJackpotWinObj = Object.Instantiate(_jackpotResultDic[_resultType]);
+                _cloneType = _type;
+                _cloneJackpotWinObj = Object.Instantiate(_jackpotResultDic[_type]);
                 PopupLang3992.Apply(_cloneJackpotWinObj);
                 _boundLang = PopupLang3992.CurrentLang;
                 _jackpotAni = _cloneJackpotWinObj.GetComponentInChildren<Animator>();
@@ -120,7 +125,7 @@ namespace CaiShenFaFaFa_3992
 
             // 将UI挂载在Spine动画上
             GameObject fatherObj = _cloneJackpotWinObj.transform.GetChild(0).gameObject;
-            string path = "Spine Mecanim GameObject (sg_bor_congrats3)/SkeletonUtility-SkeletonRoot/root/bone/";
+            string path = "Spine Mecanim GameObject (sg_bor_congrats)/SkeletonUtility-SkeletonRoot/root/bone/";
             Transform father = fatherObj.transform.Find(path + "collect");
             _collectBtnTran.SetParent(father, false);
             _collectBtnTran.localPosition = new Vector3(-2.12f, 1.04f, 0.01f);
@@ -168,7 +173,7 @@ namespace CaiShenFaFaFa_3992
             // 获取事件信息
             if (eventData is { value: Dictionary<string, object> args })
             {
-                // _resultType = (BonusResultType)args["resultType"];
+                _type = (int)args["resultType"];
                 _winScore = (int)args["winScore"];
             }
 

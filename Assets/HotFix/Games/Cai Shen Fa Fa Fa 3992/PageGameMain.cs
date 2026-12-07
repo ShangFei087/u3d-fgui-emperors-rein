@@ -83,6 +83,9 @@ namespace CaiShenFaFaFa_3992
         /// <summary> 显示免费游戏剩余次数的Text组件 </summary>
         private GTextField _freeSpinsNumber;
 
+        /// <summary> 显示彩金戏剩余次数的Text组件 </summary>
+        private GTextField _bonusSpinsNumber;
+
         /// <summary> 资源加载路径 </summary>
         private const string PrefabPath = "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/PageGameMain/";
 
@@ -114,6 +117,13 @@ namespace CaiShenFaFaFa_3992
         private GComponent _anchorNpc;
         private GameObject _normalNpcObj, _freeNpcObj, _bonusNpcObj, _cloneNpcObj;
 
+        // private string _currentPoolKey = "";// 当前池子的key
+        private GComponent _bonusSlotMachine;
+        private readonly List<BonusGameSlot> _bonusSlotList = new List<BonusGameSlot>();
+        private GameObject _coinObj, _miniObj, _minorObj, _majorObj, _resultTailObj, _boomPointObj, _cloneBoomPointObj;
+        private GComponent _anchorTailParent, _anchorBoomPoint, _collectTailCom;
+
+
         /// <summary> 加载UIPanel，Spine预制体，Effect预制体以及注册机器按钮点击 </summary>
         protected override void OnInit()
         {
@@ -129,182 +139,6 @@ namespace CaiShenFaFaFa_3992
         {
             if (!isInit) return;
 
-            InitGameBase();
-            InitCustomObj();
-            preLoadedCallback?.Invoke();
-        }
-
-        /// <summary> 订阅事件，开启音乐，调用InitParam </summary>
-        public override void OnOpen(PageName page, EventData res)
-        {
-            if (_gameControllerObj != null && !_gameControllerObj.activeSelf) _gameControllerObj.SetActive(true); // 激活游戏控制器Object
-            // SlotGameEffectManager.Instance.SetEffect(SlotGameEffect.Default); // 设置特效类型
-
-            base.OnOpen(page, res);
-            EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
-            EventCenter.Instance.AddEventListener<EventData>(PanelEvent.ON_PANEL_INPUT_EVENT, OnClickSpinButton);
-            EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
-
-            // EventCenter.Instance.AddEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
-            // EventCenter.Instance.AddEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
-            InitParam();
-            // EventCenter.Instance.EventTrigger(SlotMachineEvent.ON_AUDIO_EVENT, new EventData(Game3992AudioEvent.BgmRegularGame)); // 播放背景音乐
-        }
-
-        /// <summary> 移除事件，关闭音乐，清理物体以及控制器 </summary>
-        public override void OnClose(EventData res = null)
-        {
-            EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
-            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_INPUT_EVENT, OnClickSpinButton);
-            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT, OnBottomPanelReadyForPreload);
-            EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
-
-            // EventCenter.Instance.RemoveEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
-            // EventCenter.Instance.RemoveEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
-            base.OnClose(res);
-
-            OnGameReset();
-            // for (int i = 0; i < _freeWildComponents.Count; i++)
-            // {
-            //     _freeWildComponents[i].Dispose();
-            //     _freeExpandComponents[i].Dispose();
-            // }
-            _freeWildComponents.Clear();
-            _freeExpandComponents.Clear();
-            _freeWildComponents = null;
-            _freeExpandComponents = null;
-            _freeSpinTimeController?.Dispose();
-            // 关闭游戏控制器Object，避免串台
-            if (_gameControllerObj != null && _gameControllerObj.activeSelf) _gameControllerObj.SetActive(false);
-        }
-
-        /// <summary> 语言切换，释放当前语言界面，重新加载 </summary>
-        protected override void OnLanguageChange(I18nLang lang)
-        {
-            FguiI18nTextAssistant.Instance.DisposeAllTranslate(contentPane);
-            contentPane.Dispose(); // 释放当前UI
-            contentPane = UIPackage.CreateObject(pkgName, resName).asCom;
-            InitParam();
-        }
-
-        #region 资源加载
-
-        /// <summary> 资源加载完成回调 </summary>
-        private void OnResLoadedComplete()
-        {
-            if (--_loadResCount != 0) return;
-            isInit = true;
-            InitParam();
-        }
-
-        /// <summary> 加载预制体模板 </summary>
-        private void LoadPrefabs()
-        {
-            _loadResCount = 7;
-            // 公共UI资源包
-            if (UIPackage.GetByName("Common") == null)
-            {
-                ResourceManager02.Instance.LoadAssetBundleAsync("Assets/GameRes/Games/Common/FGUIs", (bundle) =>
-                {
-                    _loadResCount++;
-                    OnResLoadedComplete();
-                });
-            }
-
-            // 游戏控制器
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Slot Game Main Controller.prefab",
-                (clone) =>
-                {
-                    _gameControllerObj = Object.Instantiate(clone, null);
-                    _gameControllerObj.name = "CaiShenFaFaFa_3992";
-                    _gameControllerObj.transform.SetParent(null);
-
-                    _slotMachineController = _gameControllerObj.transform.Find("Slot Machine").GetComponent<SlotMachineController3992>();
-                    _monoHelper = _gameControllerObj.transform.GetComponent<MonoHelper>();
-                    _fGuiPoolHelper = _gameControllerObj.transform.Find("Pool").GetComponent<FguiPoolHelper>();
-                    _fGuiGObjectPoolHelper = _gameControllerObj.transform.Find("GObject Pool").GetComponent<FguiGObjectPoolHelper>();
-                    _panelController = _gameControllerObj.transform.Find("Panel").GetComponent<PanelController3992>();
-                    OnResLoadedComplete();
-                });
-
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Spine_NormalNPC.prefab",
-                (clone) =>
-                {
-                    _normalNpcObj = clone;
-                    OnResLoadedComplete();
-                });
-
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Spine_FreeNpc.prefab",
-                (clone) =>
-                {
-                    _freeNpcObj = clone;
-                    OnResLoadedComplete();
-                });
-
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Spine_BonusNpc.prefab",
-                (clone) =>
-                {
-                    _bonusNpcObj = clone;
-                    OnResLoadedComplete();
-                });
-
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_BoostBox.prefab",
-                (clone) =>
-                {
-                    _boostBoxObj = clone;
-                    OnResLoadedComplete();
-                });
-
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_ExpandWILD.prefab",
-                (clone) =>
-                {
-                    _freeWildObj = clone;
-                    OnResLoadedComplete();
-                });
-
-            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_fg_GoldWaterfall_new.prefab",
-                (clone) =>
-                {
-                    _freeExpandObj = clone;
-                    OnResLoadedComplete();
-                });
-        }
-
-        /// <summary> 绑定机器按钮 </summary>
-        private void BindMachineBtn()
-        {
-            machineBtnClickHelper = new MachineButtonClickHelper()
-            {
-                shortClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
-                {
-                    [MachineButtonKey.BtnSpin] = (info) =>
-                    {
-                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
-                        if (!isReady) return;
-
-                        Debug.LogError("游戏接受到机台短按的数据：Spin");
-                        EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, false);
-                        // OnPanelInputEvent(res);
-                    },
-                },
-                longClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
-                {
-                    [MachineButtonKey.BtnSpin] = (info) =>
-                    {
-                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
-                        if (!isReady) return;
-
-                        DebugUtils.LogError("游戏接受到机台长按的数据：Spin");
-                        EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, true);
-                        // OnPanelInputEvent(res);
-                    }
-                }
-            };
-        }
-
-        /// <summary> 初始化游戏基本信息：游戏数据，说明书，资源对象池，滚轮控制器，底部Panel，彩金数据等  </summary>
-        private void InitGameBase()
-        {
             // ---------- MainModel、PayTable、本地 JSON ----------
             MainModel.Instance.lineNum = 9;
             MainModel.Instance.gameID = 3992;
@@ -337,6 +171,10 @@ namespace CaiShenFaFaFa_3992
                 _fGuiPoolHelper.Add(TagPoolObject.SymbolBorder, CustomModel.Instance.borderEffect, "border#", 5);
                 _fGuiPoolHelper.PreLoad(TagPoolObject.SymbolBorder); // 边框
                 _fGuiPoolHelper.Add(TagPoolObject.SymbolAppear, CustomModel.Instance.symbolAppearEffect.Values.ToList(), "symbol_appear#", 10);
+                _fGuiPoolHelper.Add(TagPoolObject.SymbolAppear, CustomModel.Instance.BonusGameCoinSpine, "symbol_reward_bonus#", 15);
+                _fGuiPoolHelper.Add(TagPoolObject.SymbolAppear, CustomModel.Instance.BonusGameMiniSpine, "symbol_reward_jp#", 1);
+                _fGuiPoolHelper.Add(TagPoolObject.SymbolAppear, CustomModel.Instance.BonusGameMinorSpine, "symbol_reward_jp#", 1);
+                _fGuiPoolHelper.Add(TagPoolObject.SymbolAppear, CustomModel.Instance.BonusGameMajorSpine, "symbol_reward_jp#", 1);
                 _fGuiPoolHelper.PreLoad(TagPoolObject.SymbolAppear); // 落下后图标静止动画
                 _fGuiPoolHelper.WhenIdle(() =>
                 {
@@ -394,14 +232,13 @@ namespace CaiShenFaFaFa_3992
                 _uiJpMinorCtrl.SetData((int)jsonNode["minor"]);
                 _uiJpMiniCtrl.SetData((int)jsonNode["mini"]);
             });
-        }
 
-        /// <summary> 初始化游戏特殊数据：免费游戏资源加载，彩金游戏资源加载，Spine以及特效资源的加载等  </summary>
-        private void InitCustomObj()
-        {
             _freeSpinsNumber = contentPane.GetChild("freeRemainCount").asTextField;
             _freeSpinTimeController = new FreeSpinTimeController3992();
             _freeSpinTimeController.InitParam(_freeSpinsNumber);
+            _bonusSpinsNumber = contentPane.GetChild("bonusRemainCount").asTextField;
+            _bonusSlotMachine = contentPane.GetChild("BonusSlotMachine").asCom;
+            _anchorTailParent = contentPane.GetChild("EffectPanel").asCom.GetChild("anchorBonusCollect").asCom;
 
             GComponent currentCom = contentPane.GetChild("anchorNpc").asCom;
             if (_anchorNpc != currentCom)
@@ -410,6 +247,17 @@ namespace CaiShenFaFaFa_3992
                 _anchorNpc = currentCom;
                 _cloneNpcObj = Object.Instantiate(_normalNpcObj);
                 GameCommon.FguiUtils.AddWrapper(_anchorNpc, _cloneNpcObj);
+            }
+
+            currentCom = contentPane.GetChild("EffectPanel").asCom.GetChild("anchorBonusBoomPoint").asCom;
+            if (_anchorBoomPoint != currentCom)
+            {
+                GameCommon.FguiUtils.DeleteWrapper(_anchorBoomPoint);
+                _anchorBoomPoint = currentCom;
+                _cloneBoomPointObj = Object.Instantiate(_boomPointObj);
+                _boomParticleSystem = _cloneBoomPointObj.transform.GetChild(0).GetComponent<ParticleSystem>();
+                _cloneBoomPointObj.SetActive(false);
+                GameCommon.FguiUtils.AddWrapper(_anchorBoomPoint, _cloneBoomPointObj);
             }
 
             // 普通游戏中使用加速框
@@ -450,6 +298,222 @@ namespace CaiShenFaFaFa_3992
                     _freeWildComponents.Add(com);
                 }
             }
+
+            // 彩金游戏结算收集特效
+            _collectTailCom = UIPackage.CreateObject("Common", "AnchorRootDefault").asCom;
+            GameCommon.FguiUtils.DeleteWrapper(_collectTailCom);
+            GameCommon.FguiUtils.AddWrapper(_collectTailCom, Object.Instantiate(_resultTailObj));
+            _collectTailCom.visible = false;
+            _anchorTailParent.AddChild(_collectTailCom);
+            _anchorTailParent.visible = true;
+            preLoadedCallback?.Invoke();
+        }
+
+        /// <summary> 订阅事件，开启音乐，调用InitParam </summary>
+        public override void OnOpen(PageName page, EventData res)
+        {
+            if (_gameControllerObj != null && !_gameControllerObj.activeSelf) _gameControllerObj.SetActive(true); // 激活游戏控制器Object
+            // SlotGameEffectManager.Instance.SetEffect(SlotGameEffect.Default); // 设置特效类型
+
+            base.OnOpen(page, res);
+            EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
+            EventCenter.Instance.AddEventListener<EventData>(PanelEvent.ON_PANEL_INPUT_EVENT, OnClickSpinButton);
+            EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
+
+            EventCenter.Instance.AddEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
+            // EventCenter.Instance.AddEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
+            InitParam();
+            // EventCenter.Instance.EventTrigger(SlotMachineEvent.ON_AUDIO_EVENT, new EventData(Game3992AudioEvent.BgmRegularGame)); // 播放背景音乐
+        }
+
+        /// <summary> 移除事件，关闭音乐，清理物体以及控制器 </summary>
+        public override void OnClose(EventData res = null)
+        {
+            EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
+            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_INPUT_EVENT, OnClickSpinButton);
+            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT, OnBottomPanelReadyForPreload);
+            EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
+            EventCenter.Instance.RemoveEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
+            // EventCenter.Instance.RemoveEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
+            base.OnClose(res);
+
+            OnGameReset();
+            // for (int i = 0; i < _freeWildComponents.Count; i++)
+            // {
+            //     _freeWildComponents[i].Dispose();
+            //     _freeExpandComponents[i].Dispose();
+            // }
+            _freeWildComponents.Clear();
+            _freeExpandComponents.Clear();
+            _freeWildComponents = null;
+            _freeExpandComponents = null;
+            _freeSpinTimeController?.Dispose();
+            // 关闭游戏控制器Object，避免串台
+            if (_gameControllerObj != null && _gameControllerObj.activeSelf) _gameControllerObj.SetActive(false);
+        }
+
+        /// <summary> 语言切换，释放当前语言界面，重新加载 </summary>
+        protected override void OnLanguageChange(I18nLang lang)
+        {
+            FguiI18nTextAssistant.Instance.DisposeAllTranslate(contentPane);
+            contentPane.Dispose(); // 释放当前UI
+            contentPane = UIPackage.CreateObject(pkgName, resName).asCom;
+            InitParam();
+        }
+
+        #region 资源加载
+
+        /// <summary> 资源加载完成回调 </summary>
+        private void OnResLoadedComplete()
+        {
+            if (--_loadResCount != 0) return;
+            isInit = true;
+            InitParam();
+        }
+
+        /// <summary> 加载预制体模板 </summary>
+        private void LoadPrefabs()
+        {
+            _loadResCount = 13;
+            // 公共UI资源包
+            if (UIPackage.GetByName("Common") == null)
+            {
+                ResourceManager02.Instance.LoadAssetBundleAsync("Assets/GameRes/Games/Common/FGUIs", (bundle) =>
+                {
+                    _loadResCount++;
+                    OnResLoadedComplete();
+                });
+            }
+
+            // 游戏控制器
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Slot Game Main Controller.prefab", (clone) =>
+            {
+                _gameControllerObj = Object.Instantiate(clone, null);
+                _gameControllerObj.name = "CaiShenFaFaFa_3992";
+                _gameControllerObj.transform.SetParent(null);
+
+                _slotMachineController = _gameControllerObj.transform.Find("Slot Machine").GetComponent<SlotMachineController3992>();
+                _monoHelper = _gameControllerObj.transform.GetComponent<MonoHelper>();
+                _fGuiPoolHelper = _gameControllerObj.transform.Find("Pool").GetComponent<FguiPoolHelper>();
+                _fGuiGObjectPoolHelper = _gameControllerObj.transform.Find("GObject Pool").GetComponent<FguiGObjectPoolHelper>();
+                _panelController = _gameControllerObj.transform.Find("Panel").GetComponent<PanelController3992>();
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Spine_NormalNPC.prefab", (clone) =>
+            {
+                _normalNpcObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Spine_FreeNpc.prefab", (clone) =>
+            {
+                _freeNpcObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Spine_BonusNpc.prefab",
+                (clone) =>
+                {
+                    _bonusNpcObj = clone;
+                    OnResLoadedComplete();
+                });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_BoostBox.prefab", (clone) =>
+            {
+                _boostBoxObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_ExpandWILD.prefab", (clone) =>
+            {
+                _freeWildObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_fg_GoldWaterfall_new.prefab", (clone) =>
+            {
+                _freeExpandObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_BonusResultTail.prefab", (clone) =>
+            {
+                _resultTailObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(PrefabPath + "Effect_BonusBoomPoint.prefab", (clone) =>
+            {
+                _boomPointObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(CustomModel.Instance.BonusGameCoinSpine, (clone) =>
+            {
+                _coinObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(CustomModel.Instance.BonusGameMiniSpine, (clone) =>
+            {
+                _miniObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(CustomModel.Instance.BonusGameMinorSpine, (clone) =>
+            {
+                _minorObj = clone;
+                OnResLoadedComplete();
+            });
+
+            ResourceManager02.Instance.LoadAsset<GameObject>(CustomModel.Instance.BonusGameMajorSpine, (clone) =>
+            {
+                _majorObj = clone;
+                OnResLoadedComplete();
+            });
+        }
+
+        /// <summary> 绑定机器按钮 </summary>
+        private void BindMachineBtn()
+        {
+            machineBtnClickHelper = new MachineButtonClickHelper()
+            {
+                shortClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
+                {
+                    [MachineButtonKey.BtnSpin] = (info) =>
+                    {
+                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
+                        if (!isReady) return;
+
+                        Debug.LogError("游戏接受到机台短按的数据：Spin");
+                        EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, false);
+                        // OnPanelInputEvent(res);
+                    },
+                },
+                longClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
+                {
+                    [MachineButtonKey.BtnSpin] = (info) =>
+                    {
+                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
+                        if (!isReady) return;
+
+                        DebugUtils.LogError("游戏接受到机台长按的数据：Spin");
+                        EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, true);
+                        // OnPanelInputEvent(res);
+                    }
+                }
+            };
+        }
+
+        /// <summary> 初始化游戏基本信息：游戏数据，说明书，资源对象池，滚轮控制器，底部Panel，彩金数据等  </summary>
+        private void InitGameBase()
+        {
+        }
+
+        /// <summary> 初始化游戏特殊数据：免费游戏资源加载，彩金游戏资源加载，Spine以及特效资源的加载等  </summary>
+        private void InitCustomObj()
+        {
         }
 
         // <summary>3992：底部 Panel 异步就绪后触发 PageManager 的 preLoadedCallback。</summary>
@@ -481,6 +545,11 @@ namespace CaiShenFaFaFa_3992
             if (_hasNotifiedPagePreloaded) return;
             _hasNotifiedPagePreloaded = true;
             preLoadedCallback?.Invoke();
+        }
+
+        private void OnCoinPushSpinResultParse(CoinPushSpinParseEventArgs e)
+        {
+            e.Result = MachineDataController3992.ParseCoinPushSpinPayload(e.Data, e.StartPos);
         }
 
         #endregion
@@ -949,6 +1018,7 @@ namespace CaiShenFaFaFa_3992
             // ----------------- bonus win ---------------
             if (ContentModel.Instance.isSmallGameTrigger)
             {
+                InitSmallGameView();
                 _slotMachineController.SkipWinLine(true);
                 _slotMachineController.ShowSymbolEffect(TagPoolObject.SymbolHit, new List<int>() { 11 }, true, 11, true);
                 yield return _slotMachineController.SlotWaitForSeconds(1.333f);
@@ -958,6 +1028,8 @@ namespace CaiShenFaFaFa_3992
             // ----------------- normal win ---------------
             if (winList.Count > 0)
             {
+                Animator ani = _cloneNpcObj.GetComponentInChildren<Animator>();
+                PlayAnimationByName(ani, "win");
                 totalWinLineCredit = _slotMachineController.GetTotalWinCredit(winList);
                 _slotMachineController.SendTotalWinCreditEvent(totalWinLineCredit); // 积分同步和退币处理
                 MainBlackboardController.Instance.AddMyTempCredit(totalWinLineCredit, true); // 加钱动画
@@ -975,10 +1047,17 @@ namespace CaiShenFaFaFa_3992
 
             _panelController.ChangButtonNo(false);
             DebugUtils.Log("进入空闲模式！！！");
-            long score = ContentModel.Instance.smallGameWinCredit + _allWinCredit; // 如果中彩金或者免费的时候，同时中普通奖，同步UI显示分数
+            long score = 0;
+            if (ContentModel.Instance.isSmallGameTrigger)
+                score = ContentModel.Instance.smallGameWinCredit; // 如果中彩金或者免费的时候，同时中普通奖，同步UI显示分数
+            else if (ContentModel.Instance.isFreeSpinTrigger)
+                score = _allWinCredit;
             _slotMachineController.SendTotalWinCreditEvent(score + totalWinLineCredit);
             // 本剧同步玩家金钱
             MainBlackboardController.Instance.SyncMyTempCreditToReal(true);
+
+            ContentModel.Instance.isSmallGameTrigger = false;
+            ContentModel.Instance.isFreeSpinTrigger = false;
             ContentModel.Instance.gameState = GameState.Idle;
             if (winList.Count > 0 && !ContentModel.Instance.isAuto && !ContentModel.Instance.isFreeSpinTrigger)
             {
@@ -988,7 +1067,7 @@ namespace CaiShenFaFaFa_3992
 
             _allWinCredit = 0;
             _slotMachineController.isStopImmediately = false;
-
+            
             successCallback?.Invoke();
         }
 
@@ -1048,6 +1127,7 @@ namespace CaiShenFaFaFa_3992
 
         #region 免费游戏
 
+        /// <summary> 获取第一列数据信息 </summary>
         private List<int> GetFreeMiddleData()
         {
             List<int> currentMiddleData = new List<int>();
@@ -1110,7 +1190,6 @@ namespace CaiShenFaFaFa_3992
         private IEnumerator FreeSpinTrigger(Action successCallback, Action<string> errorCallback)
         {
             _slotMachineController.BeginBonusFreeSpin(); // 关闭展会模式
-            ContentModel.Instance.isFreeSpinTrigger = false;
 
             bool isNext = false;
             InputStackContextFreeSpin((context) =>
@@ -1246,8 +1325,9 @@ namespace CaiShenFaFaFa_3992
             SetSpinButtonSpinGray();
 
             // ----------------- show wild ----------------
+            List<int> tempList = GetFreeMiddleData();
             if (_corFreeWild != null) _monoHelper.StopCoroutine(_corFreeWild);
-            _corFreeWild = _monoHelper.StartCoroutine(ShowWildSpine(GetFreeMiddleData(), () => isNext = true));
+            _corFreeWild = _monoHelper.StartCoroutine(ShowWildSpine(tempList, () => isNext = true));
             yield return new WaitUntil(() => isNext == true);
             isNext = false;
 
@@ -1256,6 +1336,8 @@ namespace CaiShenFaFaFa_3992
             long totalWinLineCredit = 0;
             if (winList.Count > 0 /* || ContentModel.Instance.BonusResult != null*/)
             {
+                Animator ani = _cloneNpcObj.GetComponentInChildren<Animator>();
+                PlayAnimationByName(ani, "win");
                 totalWinLineCredit = _slotMachineController.GetTotalWinCredit(winList);
                 _allWinCredit += totalWinLineCredit;
                 _slotMachineController.SendTotalWinCreditEvent(_allWinCredit); // 总线赢分事件
@@ -1274,7 +1356,26 @@ namespace CaiShenFaFaFa_3992
 
             _slotMachineController.isStopImmediately = false;
             ContentModel.Instance.gameState = GameState.Idle;
+            yield return new WaitForSeconds(1);
+            ResetWildExpand(tempList);
             successCallback?.Invoke();
+        }
+
+        private void ResetWildExpand(List<int> tempList)
+        {
+            if (tempList.Count > 0)
+            {
+                for (int i = 0; i < tempList.Count; i++)
+                {
+                    if (tempList[i] != 9)
+                    {
+                        continue;
+                    }
+
+                    _freeWildComponents[i].visible = false;
+                    _freeExpandComponents[i].visible = false;
+                }
+            }
         }
 
         private IEnumerator FreeGameSpin(Action successCallback, Action<string> errorCallback)
@@ -1313,113 +1414,75 @@ namespace CaiShenFaFaFa_3992
 
         #endregion
 
-        #region 断电重连
-
-        // /// <summary>断电重连恢复免费局：点击一次开始后自动跑完整段免费，并统一结算与切回普通游戏。</summary>
-        // private IEnumerator GameFreeSpinFromReconnect(Action successCallback, Action<string> errorCallback)
-        // {
-        //     yield return FreeGameSpin(null, errorCallback);
-        //     if (ContentModel.Instance.freeSpinTotalWinCoins > 0)
-        //         MainBlackboardController.Instance.AddMyTempCredit(ContentModel.Instance.freeSpinTotalWinCoins, true, IsAddCreditAnim);
-        //
-        //     PageManager.Instance.OpenPageAsync(PageName.CaiShenFaFaFaPopupFreeSpinResult,
-        //         new EventData<Dictionary<string, object>>("", new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins }, { "changeNormalPage", new Action(() => { _pageController.selectedPage = "normal"; }) }, }),
-        //         (ed) =>
-        //         {
-        //             ContentModel.Instance.freeSpinTotalWinCoins = 0;
-        //             ContentModel.Instance.FreeSpinTotalTimes = 0;
-        //             ContentModel.Instance.FreeSpinPlayTimes = 0;
-        //             ContentModel.Instance.ShowFreeSpinRemainTime = 0;
-        //             ContentModel.Instance.curReelStripsIndex = "BS";
-        //             ContentModel.Instance.nextReelStripsIndex = "BS";
-        //             ContentModel.Instance.isFreeSpinFinish = false;
-        //             ContentModel.Instance.isFreeGameAdd = false;
-        //             ContentModel.Instance.freeSpinAddNum = 0;
-        //             ContentModel.Instance.PendingFreeSpinReconnectValidation = false;
-        //             MainBlackboardController.Instance.AddMyTempCredit(_allWinCredit, true, IsAddCreditAnim); //加钱动画
-        //             MainBlackboardController.Instance.SyncMyTempCreditToReal(true);
-        //             FreeSpinSessionStoreG3992.Clear(SBoxModel.Instance.pid);
-        //
-        //             // 重新注册
-        //             ContentModel.Instance.goAnthorPanel = _gOwnerPanel;
-        //             MainModel.Instance.contentMD.goAnthorPanel = _gOwnerPanel;
-        //             TryTriggerAnchorPanelChange();
-        //         });
-        //     successCallback?.Invoke();
-        // }
-        //
-        // /// <summary> 从本地快照恢复未完成的免费局（不自动请求 Spin，由玩家点转）。 </summary>
-        // private void TryRestoreFreeSpinSession()
-        // {
-        //     if (ApplicationSettings.Instance.isMock || _slotMachineController == null) return;
-        //     if (!SQLitePlayerPrefs03.Instance.isInit) return;
-        //     if (!isOpen) return;
-        //
-        //     int pid = SBoxModel.Instance.pid;
-        //     var snap = FreeSpinSessionStoreG3992.TryLoad(pid);
-        //     if (snap == null) return;
-        //
-        //     bool sessionStillValid = snap.FreeSpinTotalTimes > 0 && (snap.FreeSpinPlayTimes < snap.FreeSpinTotalTimes || (snap.FreeSpinPlayTimes == 0 && snap.NextReelStripsIndex == "FS"));
-        //     if (!sessionStillValid)
-        //     {
-        //         FreeSpinSessionStoreG3992.Clear(pid);
-        //         return;
-        //     }
-        //
-        //     var cm = ContentModel.Instance;
-        //     cm.FreeSpinTotalTimes = snap.FreeSpinTotalTimes;
-        //     cm.FreeSpinPlayTimes = snap.FreeSpinPlayTimes;
-        //     cm.freeSpinTotalWinCoins = snap.FreeSpinTotalWinCredit;
-        //     cm.curReelStripsIndex = snap.CurReelStripsIndex;
-        //     cm.nextReelStripsIndex = snap.NextReelStripsIndex;
-        //     cm.gameNumberFreeSpinTrigger = snap.GameNumberFreeSpinTrigger;
-        //     cm.isFreeSpinTrigger = false;
-        //     cm.isFreeSpinFinish = false;
-        //     cm.isFreeGameAdd = false;
-        //     cm.freeSpinAddNum = 0;
-        //
-        //     if (snap.BetIndex >= 0 && SBoxModel.Instance.betList != null && snap.BetIndex < SBoxModel.Instance.betList.Count)
-        //     {
-        //         cm.betIndex = snap.BetIndex;
-        //         cm.totalBet = SBoxModel.Instance.betList[cm.betIndex];
-        //     }
-        //     else
-        //     {
-        //         cm.totalBet = snap.TotalBet;
-        //     }
-        //
-        //     cm.betmultiple = snap.BetMultiple;
-        //     cm.ShowFreeSpinRemainTime = cm.FreeSpinTotalTimes - cm.FreeSpinPlayTimes;
-        //     cm.gameState = GameState.Idle;
-        //     cm.PendingFreeSpinReconnectValidation = true;
-        //
-        //     if (!string.IsNullOrEmpty(snap.StrDeckRowCol))
-        //     {
-        //         cm.strDeckRowCol = snap.StrDeckRowCol;
-        //         _slotMachineController.SetReelsDeck(snap.StrDeckRowCol);
-        //     }
-        //
-        //     if (cm.curReelStripsIndex == "FS" || cm.nextReelStripsIndex == "FS")
-        //     {
-        //         // Todo：免费游戏触发逻辑
-        //         _pageController.selectedPage = "free";
-        //         _freeSpinsNumber.text = (ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes).ToString();
-        //     }
-        //
-        //     _slotMachineController.SendTotalWinCreditEvent(cm.freeSpinTotalWinCoins);
-        //     DebugUtils.Log($"[G3994] 已恢复免费局快照：剩余 {cm.ShowFreeSpinRemainTime} / 总 {cm.FreeSpinTotalTimes}，待首局 Spin 与算法校验。");
-        // }
-
-        #endregion
-
         #region 彩金游戏
+
+        private ParticleSystem _boomParticleSystem;
+
+        private void InitSmallGameView()
+        {
+            if (_bonusSlotList.Count != 0)
+            {
+                RefreshSmallGameView();
+                return;
+            }
+
+            for (int i = 0; i < _bonusSlotMachine.numChildren; i++)
+            {
+                GComponent currentCom = _bonusSlotMachine.GetChildAt(i).asCom;
+                GTextField hitScore = currentCom.GetChild("hitScore").asTextField;
+                GButton bonusClickBtn = currentCom.GetChild("bonusClickBtn").asButton;
+                GComponent anchorIdleObj = currentCom.GetChild("anchorIdleObj").asCom;
+                GameCommon.FguiUtils.DeleteWrapper(anchorIdleObj);
+                GameObject cloneCoinObj = Object.Instantiate(_coinObj);
+                Animator animator = cloneCoinObj.GetComponentInChildren<Animator>();
+                GameCommon.FguiUtils.AddWrapper(anchorIdleObj, cloneCoinObj);
+                BonusGameSlot gameSlot = new BonusGameSlot
+                {
+                    IsChange = false,
+                    AnchorObj = anchorIdleObj,
+                    HitScoreTextField = hitScore,
+                    SlotBtn = bonusClickBtn,
+                    ObjAnimator = animator,
+                    Index = i
+                };
+                _bonusSlotList.Add(gameSlot);
+            }
+        }
+
+        private void RefreshSmallGameView()
+        {
+            foreach (BonusGameSlot gameSlot in _bonusSlotList)
+            {
+                // 重置分数显示
+                gameSlot.HitScoreTextField.text = string.Empty;
+                // 重置按钮点击状态
+                gameSlot.SlotBtn.enabled = true;
+
+                // 恢复金币 Spine（上次中过彩金的格子需要还原）
+                if (gameSlot.IsChange)
+                {
+                    GameCommon.FguiUtils.DeleteWrapper(gameSlot.AnchorObj);
+                    GameObject clone = Object.Instantiate(_coinObj);
+                    GameCommon.FguiUtils.AddWrapper(gameSlot.AnchorObj, clone);
+                    gameSlot.ObjAnimator = clone.GetComponentInChildren<Animator>();
+                }
+
+                // 重置格子状态，防止第二次彩金游戏复用上一次的点击/中奖状态
+                gameSlot.IsClicked = false;
+                gameSlot.IsChange = false;
+                gameSlot.BonusType = -1;
+                gameSlot.Score = 0;
+            }
+        }
 
         private IEnumerator SmallGameTrigger()
         {
             _slotMachineController.CloseSlotCover(); // 关闭特效显示
             _slotMachineController.SkipWinLine(false); // 关闭特效显示
             _slotMachineController.BeginBonusFreeSpin(); // 关闭展会模式
-            
+
+            _bonusSpinsNumber.text = ContentModel.Instance.currentSmallGameTimes.ToString();
+
             bool isNext = false;
             PageManager.Instance.OpenPageAsync(PageName.CaiShenFaFaFaPopupSmallGameTrigger,
                 new EventData<Dictionary<string, object>>("",
@@ -1443,10 +1506,12 @@ namespace CaiShenFaFaFa_3992
                 });
             yield return new WaitUntil(() => isNext == true);
             isNext = false;
-            yield return new WaitForSeconds(1f);
 
+            yield return SmallGameClick();
             yield return new WaitUntil(() => ContentModel.Instance.isSmallGameFinish == true);
-            yield return new WaitForSeconds(1);
+            Animator ani = _cloneNpcObj.GetComponentInChildren<Animator>();
+            PlayAnimationByName(ani, "win_end");
+            yield return new WaitForSeconds(2.4f);
 
             // 打开彩金结算界面
             PageManager.Instance.OpenPageAsync(PageName.CaiShenFaFaFaPopupSmallGameResult,
@@ -1457,9 +1522,10 @@ namespace CaiShenFaFaFa_3992
                             "changeNormalPage", new Action(() =>
                             {
                                 _pageController.selectedPage = "normal";
-                                ChangeNpc(_normalNpcObj); 
+                                ChangeNpc(_normalNpcObj);
                             })
-                        }, /*{ "smallTotalScore", _currentBonusScore }*/
+                        },
+                        { "smallTotalScore", _currentBonusScore }
                     }), (ed) =>
                 {
                     ContentModel.Instance.btnSpinState = SpinButtonState.Stop;
@@ -1469,103 +1535,238 @@ namespace CaiShenFaFaFa_3992
                     isNext = true;
                 });
             yield return new WaitUntil(() => isNext == true);
+            _currentBonusScore = 0;
         }
 
         private IEnumerator SmallGameClick()
         {
-            yield return new WaitForSeconds(1f);
+            bool isNext = false;
+            foreach (BonusGameSlot gameSlot in _bonusSlotList)
+            {
+                gameSlot.SlotBtn.onClick.Clear();
+                gameSlot.SlotBtn.onClick.Add(() => BtnOnclick(gameSlot, () => isNext = true));
+            }
+
+            yield return new WaitUntil(() => isNext == true);
+            yield return new WaitForSeconds(1.7f);
+            yield return SmallGameResult();
+        }
+
+        private GameObject GetBonusObj(int type)
+        {
+            return type switch
+            {
+                1 => _minorObj,
+                2 => _miniObj,
+                _ => _majorObj
+            };
+        }
+
+        private TimerCallback _delayShowScoreCallback;
+
+        private bool _isCanClick = true;
+
+        private void BtnOnclick(BonusGameSlot gameSlot, Action callback)
+        {
+            if (!_isCanClick) return;
+            _isCanClick = false;
+            if (ContentModel.Instance.currentSmallGameTimes <= 0) return;
+            Debug.LogError("已点击");
+            RemoveDesignCallBack(_delayShowScoreCallback);
+            gameSlot.IsClicked = true;
+            ContentModel.Instance.currentSmallGameTimes--;
+            _bonusSpinsNumber.text = ContentModel.Instance.currentSmallGameTimes.ToString();
+            gameSlot.SlotBtn.enabled = false;
+            int tempScore = ContentModel.Instance.CurrentBonusData.Dequeue();
+            switch (tempScore / 10000)
+            {
+                case 1:
+                    PlayAnimationByName(gameSlot.ObjAnimator, "click");
+                    _delayShowScoreCallback = CreateDelayCallback(() =>
+                    {
+                        int multiple = tempScore % 100;
+                        gameSlot.Score = MainModel.Instance.contentMD.betmultiple * TotalBet * multiple;
+                        gameSlot.HitScoreTextField.text = gameSlot.Score.ToString();
+                        _isCanClick = true;
+                    }, 1.7f);
+                    break;
+                case 3:
+                    PlayAnimationByName(gameSlot.ObjAnimator, "click");
+                    _delayShowScoreCallback = CreateDelayCallback(() =>
+                    {
+                        gameSlot.BonusType = tempScore % 10;
+                        gameSlot.IsChange = true;
+                        GameObject obj = GetBonusObj(gameSlot.BonusType);
+                        GameCommon.FguiUtils.DeleteWrapper(gameSlot.AnchorObj);
+                        GameObject realObj = Object.Instantiate(obj);
+                        gameSlot.ObjAnimator = realObj.GetComponentInChildren<Animator>();
+                        GameCommon.FguiUtils.AddWrapper(gameSlot.AnchorObj, realObj);
+                        _isCanClick = true;
+                    }, 1.6f);
+                    break;
+            }
+
+            if (ContentModel.Instance.currentSmallGameTimes <= 0)
+            {
+                callback?.Invoke();
+            }
+        }
+
+        /// <summary> 移除指定的回调 </summary>
+        private void RemoveDesignCallBack(TimerCallback designCallback)
+        {
+            if (designCallback == null) return;
+            Timers.inst.Remove(designCallback);
+        }
+
+        /// <summary> 创建延迟回调并注册到 Timers，返回 TimerCallback 供调用方存储以便后续 Remove </summary>
+        private TimerCallback CreateDelayCallback(Action callBack, float delayTime)
+        {
+            TimerCallback callback = null;
+            callback = obj =>
+            {
+                callBack?.Invoke();
+                callback = null;
+            };
+            Timers.inst.Add(delayTime, 1, callback);
+            return callback;
+        }
+
+        private void PlayAnimationByName(Animator animator, string aniName, Action callback = null)
+        {
+            animator.Rebind();
+            animator.Play(aniName);
+            animator.Update(0f);
+            callback?.Invoke();
         }
 
         private IEnumerator SmallGameResult()
         {
-            yield return new WaitForSeconds(1f);
+            foreach (BonusGameSlot gameSlot in _bonusSlotList)
+            {
+                if (gameSlot.IsClicked)
+                {
+                    if (!gameSlot.IsChange)
+                    {
+                        (int row, int col) = GetRowColByIndex(gameSlot.Index);
+                        gameSlot.HitScoreTextField.text = "";
+                        yield return CollectScore(gameSlot, col, row);
+                    }
+                    else
+                    {
+                        (int row, int col) = GetRowColByIndex(gameSlot.Index);
+                        gameSlot.HitScoreTextField.text = "";
+                        yield return CollectScore(gameSlot, col, row);
+
+                        bool isNext = false;
+                        int tempScore = ContentModel.Instance.BonusGameHitDic[gameSlot.BonusType];
+                        PageManager.Instance.OpenPageAsync(PageName.CaiShenFaFaFaPopupSmallGameJackpotWin,
+                            new EventData<Dictionary<string, object>>("",
+                                new Dictionary<string, object>() { { "resultType", gameSlot.BonusType }, { "winScore", tempScore } }), (ed) =>
+                            {
+                                _currentBonusScore += tempScore;
+                                _slotMachineController.SendTotalWinCreditEvent(_currentBonusScore);
+                                isNext = true;
+                            });
+                        yield return new WaitUntil(() => isNext == true);
+                    }
+                }
+            }
+
+            ContentModel.Instance.isSmallGameFinish = true;
+        }
+
+        private long _currentBonusScore;
+
+        private IEnumerator CollectScore(BonusGameSlot gameSlot, int row, int col)
+        {
+            if (_collectTailCom == null)
+            {
+                yield break;
+            }
+
+            _collectTailCom.parent.RemoveChild(_collectTailCom);
+            _anchorTailParent.AddChild(_collectTailCom);
+            _collectTailCom.visible = false;
+            _collectTailCom.xy = _slotMachineController.SymbolCenterToNodeLocalPos(row, col, _anchorTailParent);
+            _collectTailCom.visible = true;
+
+            yield return MoveToZeroOverTime(_collectTailCom, _collectTailCom.xy);
+            _collectTailCom.visible = false;
+            _currentBonusScore += gameSlot.Score;
+            _slotMachineController.SendTotalWinCreditEvent(_currentBonusScore);
+            _cloneBoomPointObj.SetActive(true);
+            _boomParticleSystem.Play();
+            gameSlot.Score = 0; // 重置每个格子的得分
+        }
+
+        private IEnumerator MoveToZeroOverTime(GComponent effect, Vector2 startPosition, float duration = 1f)
+        {
+            Vector2 endPos = Vector2.zero; // (0,0) 
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+
+                // 应用OutQuad缓动（更自然）
+                float easedT = t * (2 - t);
+
+                effect.xy = Vector2.Lerp(startPosition, endPos, easedT);
+                yield return null;
+            }
+
+            // 确保最终位置准确
+            effect.xy = Vector2.zero;
+        }
+
+        /// <summary> 通过索引获取其在 3 行 5 列格子中所在的行和列；索引 0-4 为第 0 行，索引 5-9 为第 1 行，索引 10-14 为第 2 行。 </summary>
+        private (int Row, int Col) GetRowColByIndex(int index)
+        {
+            if (index < 0 || index >= 15)
+            {
+                Debug.LogError($"GetRowColByIndex: index {index} out of range [0, 14]");
+                return (-1, -1);
+            }
+
+            const int colCount = 5;
+            int row = index / colCount;
+            int col = index % colCount;
+            return (row, col);
         }
 
         #endregion
+    }
 
-        #region 联网彩金
+    /// <summary> SmallGame中的一个游戏格子 </summary>
+    class BonusGameSlot
+    {
+        /// <summary> 标记该格子是否被点击 </summary>
+        public bool IsClicked;
 
-        // private void RequestOnlineJackpotBetByCurrentBet()
-        // {
-        //     try
-        //     {
-        //         List<JackBetInfo> jackBetInfoList = new List<JackBetInfo>();
-        //
-        //         JackBetInfo betInfo = new JackBetInfo() { gameType = 300, seat = 1, bet = (int)TotalBet * 100, betPercent = 100, scoreRate = 1 * 1000, JPPercent = 1 * 1000, };
-        //         jackBetInfoList.Add(betInfo);
-        //         NetMessageController.Instance.SendJackBet(jackBetInfoList);
-        //     }
-        //     catch (Exception ex)
-        //     {
-        //         DebugUtils.LogError($"请求大厅彩金下注失败: {ex.Message}");
-        //     }
-        // }
-        //
-        // private readonly HashSet<long> _handledOnlineJackpotOrderIds = new HashSet<long>();
-        //
-        // private string GetOnlineJackpotName(int jackpotId)
-        // {
-        //     switch (jackpotId)
-        //     {
-        //         case 0: return "Grand";
-        //         case 1: return "Major";
-        //         case 2: return "Minor";
-        //         case 3: return "Mini";
-        //         default: return "Unknown";
-        //     }
-        // }
-        //
-        // //大厅彩金主机赢分数据
-        // private void OnJackpotOnLine(WinJackpotInfo winInfo)
-        // {
-        //     try
-        //     {
-        //         if (winInfo == null)
-        //             return;
-        //
-        //         // 订单去重，避免重复处理
-        //         if (_handledOnlineJackpotOrderIds.Contains(winInfo.orderId))
-        //             return;
-        //
-        //         _handledOnlineJackpotOrderIds.Add(winInfo.orderId);
-        //
-        //         // 入队给业务层后续表现/结算使用
-        //         ContentModel.Instance.JpOnlineWin.Add(winInfo);
-        //
-        //         // 彩金数据入库
-        //         int jpLevel = winInfo.jackpotId + 1;
-        //         string jpName = GetOnlineJackpotName(winInfo.jackpotId);
-        //         long winCredit = winInfo.win;
-        //         long crcreditBefore = MainBlackboardController.Instance.myRealCredit;
-        //         long creditAfter = MainBlackboardController.Instance.myRealCredit + winCredit;
-        //         string gameUID = string.IsNullOrEmpty(ContentModel.Instance.curGameGuid) ? "-1" : ContentModel.Instance.curGameGuid;
-        //         long createdAt = winInfo.time;
-        //         TableJackpotRecordAsyncManager.Instance.AddJackpotRecord(jpLevel, jpName, winCredit, crcreditBefore,
-        //             creditAfter, gameUID, createdAt);
-        //
-        //         //通知算法卡赢得联网彩金
-        //         SBoxWinNetJackpotInfo sBoxWinNetJackpotInfo = new SBoxWinNetJackpotInfo() { MachineId = int.Parse(SBoxModel.Instance.MachineId), PlayerId = SBoxModel.Instance.SboxPlayerAccount.PlayerId, JackpotType = jpLevel, JackpotWins = winCredit, };
-        //         MachineDataManager02.Instance.RequestJackpotOnline(sBoxWinNetJackpotInfo, (res) =>
-        //         {
-        //             //算法卡加分后同步分数
-        //             Debug.Log("通知算法卡赢得联网彩金");
-        //             JSONNode jsonData = JSONNode.Parse((string)res);
-        //             int jackpotWin = (int)jsonData["JackpotWin"];
-        //             PageManager.Instance.OpenPageAsync(PageName.CaiShenFaFaFaPopupSmallGameJackpotWin,
-        //                 new EventData<Dictionary<string, object>>("", new Dictionary<string, object>() { { "resultType", winInfo.jackpotId }, { "winScore", jackpotWin } }), (eventData) =>
-        //                 {
-        //                     long creditBefore = MainBlackboardController.Instance.myRealCredit;
-        //                     long creditResult = creditBefore + jackpotWin;
-        //                     MainBlackboardController.Instance.SetMyRealCredit(creditResult);
-        //                 });
-        //         }, (err) => { DebugUtils.Log(err.msg); });
-        //     }
-        //     catch (Exception ex)
-        //     {
-        //         DebugUtils.LogError($"处理大厅彩金中奖下发失败: {ex.Message}");
-        //     }
-        // }
+        /// <summary> 标记该格子是否中了彩金奖 </summary>
+        public bool IsChange;
 
-        #endregion
+        /// <summary> 格子的中奖分数 </summary>
+        public GTextField HitScoreTextField;
+
+        /// <summary> 加载中奖格子的Spine的锚点 </summary>
+        public GComponent AnchorObj;
+
+        /// <summary> Spine上的动画播放器 </summary>
+        public Animator ObjAnimator;
+
+        /// <summary> 格子中的点击按钮 </summary>
+        public GButton SlotBtn;
+
+        /// <summary> 彩金中奖类型 </summary>
+        public int BonusType = -1;
+
+        /// <summary> 彩金中奖得分 </summary>
+        public long Score;
+
+        /// <summary> 格子的索引 </summary>
+        public int Index;
     }
 }

@@ -12,7 +12,7 @@ namespace CaiShenFaFaFa_3992
     {
         public new const string pkgName = "CaiShenFaFaFa";
         public new const string resName = "PopupSmallGameResult";
-
+        private const string PagPath = "Games/Cai Shen Fa Fa Fa 3992/ArtRes/Pag/";
         private const string PrefabPath = "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/PopupSmallGameResult/";
 
         private int _totalCount;
@@ -23,12 +23,17 @@ namespace CaiShenFaFaFa_3992
 
         // Spine
         private Animator _triggerAnimator;
-        private GComponent _compareTrigger /* , _compareFade */;
+        private GComponent _compareTrigger;
 
-        private GameObject _triggerObj, _cloneTriggerObj /* , _fadeObj, _cloneFadeObj */;
+        private GameObject _triggerObj, _cloneTriggerObj;
+        
+        // Pag视频
+        private GComponent _fadeCom;
+        private PagSlotBinding _fadePag;
+        private readonly string _fade1920 = "Bonus2Normal1.pag";
 
         // 打开界面传入的数据
-        // private int _gameScore;
+        private long _gameScore;
         private Action _changePage;
 
         // 挂点记录初始数据，方便后续还原
@@ -84,7 +89,8 @@ namespace CaiShenFaFaFa_3992
             // 获取UI组件
             _collectBtn = contentPane.GetChild("collectBtn").asButton;
             _scoreText = contentPane.GetChild("scoreText").asTextField;
-            // _scoreText.text = _gameScore.ToString();
+            _scoreText.text = _gameScore.ToString();
+            _fadeCom = contentPane.GetChild("anchorFadePag").asCom;
 
             // 保存初始信息
             _parentTran = contentPane.displayObject.gameObject.transform;
@@ -109,16 +115,10 @@ namespace CaiShenFaFaFa_3992
                 _triggerAnimator = _cloneTriggerObj.GetComponentInChildren<Animator>();
                 GameCommon.FguiUtils.AddWrapper(currentCom, _cloneTriggerObj);
             }
-
-            // currentCom = contentPane.GetChild("anchorFade").asCom;
-            // if (currentCom != _compareFade)
-            // {
-            //     GameCommon.FguiUtils.DeleteWrapper(_compareFade);
-            //     _compareFade = currentCom;
-            //     _cloneFadeObj = Object.Instantiate(_fadeObj);
-            //     _cloneFadeObj.SetActive(false);
-            //     GameCommon.FguiUtils.AddWrapper(currentCom, _cloneFadeObj);
-            // }
+            
+            if (_fadeCom == null) return;
+            _fadePag ??= new PagSlotBinding("bonus2normal3992", PagPath);
+            _fadePag.EnsureSlot(_fadeCom);
 
             // 将UI挂载在Spine动画上
             GameObject fatherObj = _cloneTriggerObj.transform.GetChild(0).gameObject;
@@ -175,7 +175,7 @@ namespace CaiShenFaFaFa_3992
             if (eventData is { value: Dictionary<string, object> args })
             {
                 _changePage = args["changeNormalPage"] as Action;
-                // _gameScore = (int)args["smallTotalScore"];
+                _gameScore = (long)args["smallTotalScore"];
             }
 
             InitParam(eventData);
@@ -197,9 +197,6 @@ namespace CaiShenFaFaFa_3992
             _scoreTran.localPosition = _scorePos;
             _scoreTran.localScale = _scoreScale;
             _scoreTran.localRotation = _scoreQuaternion;
-
-            // _cloneFadeObj.SetActive(false);
-
 
             RemoveDesignCallBack(_delayCloseCallback);
             RemoveDesignCallBack(_delayChangePageCallback);
@@ -239,14 +236,14 @@ namespace CaiShenFaFaFa_3992
             PlayAnimationByName(_triggerAnimator, "end");
 
             // 延时播放
-            // _delayPlayFadeCallback = CreateDelayCallback(() => _cloneFadeObj.SetActive(true), 0.2f);
+            _delayPlayFadeCallback = CreateDelayCallback(() => PlayDesignPag(_fadePag, _fade1920, 1), 3.33f);
             _delayChangePageCallback = CreateDelayCallback(() => _changePage?.Invoke(), 0.3f);
             _delayCloseCallback = CreateDelayCallback(() =>
             {
                 if (isOpen) CloseSelf(null);
                 _collectBtn.visible = true;
                 _changePage = null;
-            }, 1.7f);
+            }, 3.33f);
         }
 
         private void PlayAnimationByName(Animator animator, string aniName, Action callback = null)
@@ -255,6 +252,15 @@ namespace CaiShenFaFaFa_3992
             animator.Play(aniName);
             animator.Update(0f);
             callback?.Invoke();
+        }
+        
+        
+        /// <summary>播放指定Pag文件</summary>
+        private void PlayDesignPag(PagSlotBinding pagSlot, string pagName, int loopCount = -1)
+        {
+            if (pagSlot == null) return;
+            pagSlot.StopWithDefaults();
+            pagSlot.Play(pagName, loopCount);
         }
 
         /// <summary> 移除指定的回调 </summary>

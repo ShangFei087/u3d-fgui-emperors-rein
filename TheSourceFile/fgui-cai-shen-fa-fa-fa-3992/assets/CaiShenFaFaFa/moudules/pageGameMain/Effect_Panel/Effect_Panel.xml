@@ -3,5 +3,7 @@
   <displayList>
     <component id="n0_p6cc" name="anchorFrame" src="p6cc61" fileName="components/common/anchorFrame.xml" xy="539,960"/>
     <component id="n1_h21v" name="anchorBoostBox" src="h21v7y" fileName="components/common/anchorBoostBox.xml" xy="538,958"/>
+    <component id="n2_fe1w" name="anchorBonusCollect" src="fe1w8b" fileName="components/common/anchorBonusCollect.xml" xy="540,837"/>
+    <component id="n3_fe1w" name="anchorBonusBoomPoint" src="fe1w8b" fileName="components/common/anchorBonusCollect.xml" xy="540,837"/>
   </displayList>
 </component>

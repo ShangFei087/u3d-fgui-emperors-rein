@@ -1,7 +1,6 @@
 using FeiZhouHeiXingXing_3994;
 using GameMaker;
 using GameUtil;
-using HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom;
 using Newtonsoft.Json;
 using SBoxApi;
 using SimpleJSON;
@@ -38,17 +37,17 @@ namespace CaiShenFaFaFa_3992
         private readonly Dictionary<SpinDataType, List<string>> _spinDataDic = new Dictionary<SpinDataType, List<string>>()
         {
             [SpinDataType.AlwaysWin] = new List<string>()
-                {
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_0.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_1.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_2.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_3.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_4.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_5.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_6.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_7.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_8.json",
-                },
+            {
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_0.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_1.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_2.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_3.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_4.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_5.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_6.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_7.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_8.json",
+            },
             [SpinDataType.FreeSpin] =
                 new List<string>()
                 {
@@ -152,9 +151,9 @@ namespace CaiShenFaFaFa_3992
                 bool expectGiveSpin = ContentModel.Instance.FreeSpinTotalTimes > 0 && ContentModel.Instance.FreeSpinPlayTimes < ContentModel.Instance.FreeSpinTotalTimes;
                 if (expectGiveSpin && openType != (int)OpenType.OT_Give)
                 {
-                    DebugUtils.LogError($"[G3994] 免费局重连校验失败：预期赠送局 OpenType={(int)OpenType.OT_Give}，实际={openType}。已清除本地快照并回退主游戏。");
-                    FreeSpinSessionStoreG3994.Clear(SBoxModel.Instance.pid);
-                    FreeSpinSessionStoreG3994.ResetContentModelFreeStateToBaseGame();
+                    DebugUtils.LogError($"[G3992] 免费局重连校验失败：预期赠送局 OpenType={(int)OpenType.OT_Give}，实际={openType}。已清除本地快照并回退主游戏。");
+                    FreeSpinSessionStoreG3992.Clear(SBoxModel.Instance.pid);
+                    FreeSpinSessionStoreG3992.ResetContentModelFreeStateToBaseGame();
                 }
             }
 
@@ -163,8 +162,10 @@ namespace CaiShenFaFaFa_3992
             int totalWin = (int)res["TotalBet"];
             int bonusBet = (int)res["BonusBet"];
             string bonusData = res["BonusData"].ToString();
-            string bonusPos = res["BonusPos"].ToString();
+            string jpBetArray = res["JPBetArray"].ToString();
+            string jpTypeArray = res["JPTypeArray"].ToString();
             int totalJackpotBet = (int)res["TotalJackpotBet"];
+            int jpCount = (int)res["JPCount"];
             int rows = CustomModel.Instance.row; // 3行
             int cols = CustomModel.Instance.column; // 5列
             int wheelChessNum = rows * cols;
@@ -321,7 +322,7 @@ namespace CaiShenFaFaFa_3992
             if (isInFreeSpin)
             {
                 // 验证OpenType是否为赠送局
-                if (openType != (int)OpenType.OT_Give)
+                if (openType != (int)OpenType.OT_Give) 
                     DebugUtils.LogError($"[G3997][CheckOpenType] 校验不一致，当前处于免费游戏但OpenType={openType}");
 
                 ContentModel.Instance.curReelStripsIndex = "FS";
@@ -331,8 +332,7 @@ namespace CaiShenFaFaFa_3992
                 // 更新剩余次数显示
                 ContentModel.Instance.ShowFreeSpinRemainTime = ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes;
                 // 判断是否是最后一局免费游戏
-                ContentModel.Instance.nextReelStripsIndex =
-                    ContentModel.Instance.FreeSpinPlayTimes == ContentModel.Instance.FreeSpinTotalTimes ? "BS" : "FS";
+                ContentModel.Instance.nextReelStripsIndex = ContentModel.Instance.FreeSpinPlayTimes == ContentModel.Instance.FreeSpinTotalTimes ? "BS" : "FS";
                 // 判断免费游戏结束
                 ContentModel.Instance.isFreeSpinFinish = ContentModel.Instance.curReelStripsIndex == "FS" && ContentModel.Instance.nextReelStripsIndex == "BS";
             }
@@ -353,8 +353,22 @@ namespace CaiShenFaFaFa_3992
                     Debug.Log(deckRowCol[i]);
                 }
 
-                if (bonusCount >= CustomModel.Instance.BonusGameConfig.Make2BonusGameCount)
-                    isBonus = true;
+                // 判断彩金游戏局数
+                switch (bonusCount)
+                {
+                    case 3:
+                        isBonus = true;
+                        ContentModel.Instance.currentSmallGameTimes = CustomModel.Instance.BonusGameConfig.BonusGameDic[bonusCount];
+                        break;
+                    case 4:
+                        isBonus = true;
+                        ContentModel.Instance.currentSmallGameTimes = CustomModel.Instance.BonusGameConfig.BonusGameDic[bonusCount];
+                        break;
+                    case 5:
+                        isBonus = true;
+                        ContentModel.Instance.currentSmallGameTimes = CustomModel.Instance.BonusGameConfig.BonusGameDic[bonusCount];
+                        break;
+                }
 
                 if ((resultType == (int)ResultType.RT_BonusWin || resultType == (int)ResultType.RT_Jackpot)) // 中彩金奖
                 {
@@ -362,6 +376,19 @@ namespace CaiShenFaFaFa_3992
                     {
                         ContentModel.Instance.isSmallGameTrigger = true;
                         ContentModel.Instance.smallGameWinCredit = bonusBet + totalJackpotBet;
+
+                        // 解析中奖列表
+                        ContentModel.Instance.CurrentBonusData.Clear();
+                        List<int> tempList = bonusData.Trim('[', ']').Split(',').Select(s => int.Parse(s.Trim())).ToList();
+                        foreach (int t in tempList) 
+                            ContentModel.Instance.CurrentBonusData.Enqueue(t);
+
+                        // 解析彩金中奖
+                        if (ContentModel.Instance.BonusGameHitDic != null)
+                            ContentModel.Instance.BonusGameHitDic.Clear();
+                        List<int> typeList = jpTypeArray.Trim('[', ']').Split(',').Select(s => int.Parse(s.Trim())).ToList();
+                        List<int> betList = jpBetArray.Trim('[', ']').Split(',').Select(s => int.Parse(s.Trim())).ToList();
+                        for (int i = 0; i < typeList.Count && i < betList.Count; i++) ContentModel.Instance.BonusGameHitDic[typeList[i]] = betList[i];
                     }
                     else
                     {
@@ -372,17 +399,17 @@ namespace CaiShenFaFaFa_3992
 
             //赢分
             long creditAfter = 0, creditBefore = MainBlackboardController.Instance.myRealCredit;
-            if (ContentModel.Instance.isSmallGameTrigger)
+            if (ContentModel.Instance.isSmallGameTrigger) 
                 creditAfter = creditBefore + ContentModel.Instance.smallGameWinCredit - totalBet + totalLineWin;
             else if (ContentModel.Instance.isFreeSpinTrigger || ContentModel.Instance.isFreeSpin)
             {
                 // 免费游戏只有第一次需要扣积分
-                if (ContentModel.Instance.FreeSpinPlayTimes == 0)
+                if (ContentModel.Instance.FreeSpinPlayTimes == 0) 
                     creditAfter = creditBefore + totalLineWin - totalBet;
-                else
+                else 
                     creditAfter = creditBefore + totalLineWin;
             }
-            else if (!ContentModel.Instance.isFreeSpinTrigger && !ContentModel.Instance.isFreeSpin)
+            else if (!ContentModel.Instance.isFreeSpinTrigger && !ContentModel.Instance.isFreeSpin) 
                 creditAfter = creditBefore - totalBet + totalLineWin;
 
             ContentModel.Instance.isReelsSlowMotion = true;
@@ -391,10 +418,8 @@ namespace CaiShenFaFaFa_3992
             Record(totalBet, res, creditBefore, creditAfter);
             MainBlackboardController.Instance.SetMyRealCredit(creditAfter);
 
-            DebugUtils.Log(
-                $"押注前分数：creditBefore = {creditBefore} 押注分数：{totalBet} 押注后分数:  afterBetCredit = {creditAfter}  totalWin={totalLineWin * MainModel.Instance.contentMD.betmultiple}    玩家真实金币={creditAfter}");
-
-            FreeSpinSessionStoreG3994.TryPersistOrClearSession();
+            DebugUtils.Log($"押注前分数：creditBefore = {creditBefore} 押注分数：{totalBet} 押注后分数:  afterBetCredit = {creditAfter}  totalWin={totalLineWin * MainModel.Instance.contentMD.betmultiple}    玩家真实金币={creditAfter}");
+            FreeSpinSessionStoreG3992.TryPersistOrClearSession();
         }
 
         private void CheckGameResult(string strDeckRowCol, int totalWin, bool isInFreeSpin)
@@ -644,67 +669,54 @@ namespace CaiShenFaFaFa_3992
                         break;
                     }
 
-                // case (int)ResultType.RT_BonusWin:
-                //     {
-                //         // C 端写入顺序：BlindSymbol(旋转次数) -> nBonusBet
-                //         int totalBonusSpinTime = data[pos++]; // = BlindSymbol
-                //         int bonusBet = data[pos++]; // = nBonusBet
-                //
-                //         result["BonusData"] = new JSONArray();
-                //         for (int i = 0; i < matrixLength; i++)
-                //         {
-                //             result["BonusData"].Add(data[pos++]);
-                //         }
-                //
-                //         // ===== BonusPos 解析开始 =====
-                //         result["BonusPos"] = ParseBonusPos(data, ref pos, matrixLength, totalBonusSpinTime);
-                //         // ===== BonusPos 解析结束 =====
-                //
-                //         result["BonusBet"] = bonusBet;
-                //         result["TotalBonusSpinTime"] = totalBonusSpinTime;
-                //         break;
-                //     }
-                //
-                // case (int)ResultType.RT_Jackpot:
-                //     {
-                //         // C 端写入顺序：BlindSymbol(旋转次数) -> nBonusBet
-                //         int totalBonusSpinTime = data[pos++]; // = BlindSymbol
-                //         int bonusBet = data[pos++]; // = nBonusBet
-                //
-                //         result["BonusBet"] = bonusBet;
-                //         result["TotalBonusSpinTime"] = totalBonusSpinTime;
-                //
-                //         result["BonusData"] = new JSONArray();
-                //         for (int i = 0; i < matrixLength; i++)
-                //         {
-                //             result["BonusData"].Add(data[pos++]);
-                //         }
-                //
-                //         // ===== BonusPos 解析开始 =====
-                //         result["BonusPos"] = ParseBonusPos(data, ref pos, matrixLength, totalBonusSpinTime);
-                //         // ===== BonusPos 解析结束 =====
-                //
-                //         int jpCount = data[pos++];
-                //         result["JPCount"] = jpCount;
-                //
-                //
-                //         result["JPTypeArray"] = new JSONArray();
-                //         for (int i = 0; i < jpCount; i++) // 按实际写入个数读取
-                //         {
-                //             result["JPTypeArray"].Add(data[pos++]);
-                //         }
-                //
-                //         result["JPBetArray"] = new JSONArray();
-                //         for (int i = 0; i < jpCount; i++) // 按实际写入个数读取
-                //         {
-                //             result["JPBetArray"].Add(data[pos++]);
-                //         }
-                //
-                //         int totalJackpotBet = data[pos++];
-                //         result["TotalJackpotBet"] = totalJackpotBet;
-                //
-                //         break;
-                //     }
+                case (int)ResultType.RT_BonusWin:
+                    {
+                        // C 端写入顺序：BlindSymbol(旋转次数) -> nBonusBet
+                        int bonusBet = data[pos++]; // = nBonusBet
+
+                        result["BonusData"] = new JSONArray();
+                        for (int i = 0; i < matrixLength; i++)
+                        {
+                            result["BonusData"].Add(data[pos++]);
+                        }
+
+                        result["BonusBet"] = bonusBet;
+                        break;
+                    }
+
+                case (int)ResultType.RT_Jackpot:
+                    {
+                        // C 端写入顺序：BlindSymbol(旋转次数) -> nBonusBet
+                        int bonusBet = data[pos++]; // = nBonusBet
+                        result["BonusBet"] = bonusBet;
+
+                        result["BonusData"] = new JSONArray();
+                        for (int i = 0; i < matrixLength; i++)
+                        {
+                            result["BonusData"].Add(data[pos++]);
+                        }
+
+                        int jpCount = data[pos++];
+                        result["JPCount"] = jpCount;
+
+
+                        result["JPTypeArray"] = new JSONArray();
+                        for (int i = 0; i < jpCount; i++) // 按实际写入个数读取
+                        {
+                            result["JPTypeArray"].Add(data[pos++]);
+                        }
+
+                        result["JPBetArray"] = new JSONArray();
+                        for (int i = 0; i < jpCount; i++) // 按实际写入个数读取
+                        {
+                            result["JPBetArray"].Add(data[pos++]);
+                        }
+
+                        int totalJackpotBet = data[pos++];
+                        result["TotalJackpotBet"] = totalJackpotBet;
+
+                        break;
+                    }
             }
 
             return result;

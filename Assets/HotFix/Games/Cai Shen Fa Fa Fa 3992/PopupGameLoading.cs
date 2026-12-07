@@ -286,8 +286,8 @@ namespace CaiShenFaFaFa_3992
 
             PageName[] pages =
             {
-                PageName.CaiShenFaFaFaPageGameMain, PageName.CaiShenFaFaFaPopupFreeSpinResult, PageName.CaiShenFaFaFaPopupFreeSpinTrigger, PageName.CaiShenFaFaFaPopupSmallGameResult, PageName.CaiShenFaFaFaPopupSmallGameTrigger,
-                // PageName.CaiShenFaFaFaPopupBigWin, PageName.CaiShenFaFaFaPopupSmallGameJackpotWin,  
+                PageName.CaiShenFaFaFaPageGameMain, PageName.CaiShenFaFaFaPopupFreeSpinResult, PageName.CaiShenFaFaFaPopupFreeSpinTrigger, PageName.CaiShenFaFaFaPopupSmallGameResult, PageName.CaiShenFaFaFaPopupSmallGameTrigger, PageName.CaiShenFaFaFaPopupSmallGameJackpotWin,  
+                // PageName.CaiShenFaFaFaPopupBigWin
             };
 
             _preloadTotal = pages.Length;

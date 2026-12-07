@@ -21,21 +21,10 @@ namespace FeiZhouHeiXingXing_3994
         private GSlider _loadingSlider;
         private GTextField _loadingText;
 
-        private GameObject _npcObj,
-            _titleObj,
-            _tailObj,
-            _leavesObj,
-            _cloneNpcObj,
-            _cloneTitleObj,
-            _cloneTailObj,
-            _cloneLeavesObj;
-
+        private GameObject _npcObj, _titleObj, _tailObj, _leavesObj, _cloneNpcObj, _cloneTitleObj, _cloneTailObj, _cloneLeavesObj;
         private GComponent _compareNpc, _compareTitle, _compareTail, _compareLeaves;
 
-        private int _preloadTotal;
-        private int _preloadCompleted;
-        private int _pagPreloadTotal;
-        private int _pagPreloadCompleted;
+        private int _preloadTotal, _preloadCompleted, _pagPreloadTotal, _pagPreloadCompleted;
         private bool _pagPreloadFinished;
 
         /// <summary>从进入并行预加载起算，界面至少展示此时长（秒）；预加载更久则按实际结束。</summary>
@@ -127,8 +116,7 @@ namespace FeiZhouHeiXingXing_3994
             }
 
             PopupLang3994.Apply(_cloneTitleObj);
-
-
+            
             currentCom = contentPane.GetChild("anchorLeaves").asCom;
             if (currentCom != _compareLeaves)
             {
@@ -148,8 +136,7 @@ namespace FeiZhouHeiXingXing_3994
             }
 
             preLoadedCallback?.Invoke();
-            if (PageManager.Instance.IndexOf(PageName.FeiZhouHeiXingXingPopupGameLoading) == 0)
-                StartPreloadGamePagesThenOpenMain();
+            if (isOpen) StartPreloadGamePagesThenOpenMain();
         }
 
         /// <summary>打开 Loading 时绑定 UI 并启动并行预加载。</summary>
@@ -220,9 +207,7 @@ namespace FeiZhouHeiXingXing_3994
 
             PageName[] pages =
             {
-                PageName.FeiZhouHeiXingXingPageGameMain, PageName.FeiZhouHeiXingXingPopupBigWin,
-                PageName.FeiZhouHeiXingXingPopupSmallGameJackpotWin, PageName.FeiZhouHeiXingXingPopupFreeSpinResult,
-                PageName.FeiZhouHeiXingXingPopupFreeSpinTrigger, PageName.FeiZhouHeiXingXingPopupSmallGameResult,
+                PageName.FeiZhouHeiXingXingPageGameMain, PageName.FeiZhouHeiXingXingPopupBigWin, PageName.FeiZhouHeiXingXingPopupSmallGameJackpotWin, PageName.FeiZhouHeiXingXingPopupFreeSpinResult, PageName.FeiZhouHeiXingXingPopupFreeSpinTrigger, PageName.FeiZhouHeiXingXingPopupSmallGameResult,
                 PageName.FeiZhouHeiXingXingPopupSmallGameTrigger,
             };
 

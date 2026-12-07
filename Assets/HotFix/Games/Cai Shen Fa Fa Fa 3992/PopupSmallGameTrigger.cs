@@ -228,7 +228,7 @@ namespace CaiShenFaFaFa_3992
             _delayPlayPagCallback = CreateDelayCallback(() =>
             {
                 PlayDesignPag(_fadePag, _fade1920, 1);
-            }, 0.5f);
+            }, 3.29f);
 
             _changePageCallback = CreateDelayCallback(() =>
             {
@@ -241,7 +241,7 @@ namespace CaiShenFaFaFa_3992
                 if (isOpen) CloseSelf(null);
                 _startBtn.visible = true;
                 _changePage = null;
-            }, 4.58f);
+            }, 3.29f);
         }
 
         /// <summary>播放指定Pag文件</summary>

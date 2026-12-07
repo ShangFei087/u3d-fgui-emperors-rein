@@ -47,9 +47,7 @@ namespace FeiZhouHeiXingXing_3994
         public new const string resName = "PageGameMain";
 
         private const string PrefabPath = "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/Prefabs/PageGameMain/";
-
-        private const string GameControllerObjPath =
-            "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/Prefabs/Game Controller/Slot Game Main Controller.prefab";
+        private const string GameControllerObjPath = "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/Prefabs/Game Controller/Slot Game Main Controller.prefab";
 
         #region 变量定义
 
@@ -78,8 +76,7 @@ namespace FeiZhouHeiXingXing_3994
         // 玩家押注
         private long TotalBet => MainModel.Instance.contentMD.totalBet;
 
-        private bool IsAddCreditAnim =>
-            !(_slotMachineController.isStopImmediately == true || SBoxModel.Instance.isCoinOutImmediately);
+        private bool IsAddCreditAnim => !(_slotMachineController.isStopImmediately == true || SBoxModel.Instance.isCoinOutImmediately);
 
         // 说明书
         private List<GComponent> _lstPayTable;
@@ -96,12 +93,7 @@ namespace FeiZhouHeiXingXing_3994
         private GComponent _compareNormalNpc, _compareFreeNpc, _compareSmallNpc;
         private Animator _normalNpcAnimator, _freeNpcAnimator, _smallNpcAnimator;
 
-        private GameObject _normalNpcObj,
-            _freeNpcObj,
-            _smallNpcObj,
-            _cloneNormalNpcObj,
-            _cloneFreeNpcObj,
-            _cloneSmallNpcObj;
+        private GameObject _normalNpcObj, _freeNpcObj, _smallNpcObj, _cloneNormalNpcObj, _cloneFreeNpcObj, _cloneSmallNpcObj;
 
         private GameObject _freeSpeedUpObj, _bonusSpeedUpObj;
         private GComponent _anchorSpeedUpParent, _freeSpeedUpCom, _bonusSpeedUpCom;
@@ -138,8 +130,7 @@ namespace FeiZhouHeiXingXing_3994
         private readonly Stack<Dictionary<string, object>> _freeSaveStack = new Stack<Dictionary<string, object>>();
 
         /// <summary> 游戏中的缓存池字典 </summary>
-        private readonly Dictionary<string, Stack<GComponent>> _isUsedPoolDic =
-            new Dictionary<string, Stack<GComponent>>() { { FreeBigWildKey, new Stack<GComponent> { } }, { FreeChangeIconKey, new Stack<GComponent> { } }, };
+        private readonly Dictionary<string, Stack<GComponent>> _isUsedPoolDic = new Dictionary<string, Stack<GComponent>>() { { FreeBigWildKey, new Stack<GComponent> { } }, { FreeChangeIconKey, new Stack<GComponent> { } }, };
 
         // --------------------------------------------- 彩金游戏 -----------------------------------------------
         // 彩金游戏进度条内容
@@ -172,6 +163,9 @@ namespace FeiZhouHeiXingXing_3994
         private int _monkeyCount; // 记录本次彩金游戏的神像出现次数，判断是否会触发彩金弹窗
 
         private bool _isStartSmallGame; // 避免多次点击触发彩金逻辑
+
+        /// <summary>没有本地档时，等 20200 带回同步游标再开转。</summary>
+        private Coroutine _corWaitFreeSync;
 
         // 本局彩金数据
         private List<BonusReelController> _currentBonusReelList = new List<BonusReelController>();
@@ -320,11 +314,12 @@ namespace FeiZhouHeiXingXing_3994
                 {
                     [MachineButtonKey.BtnSpin] = (info) =>
                     {
-                        if (PanelBaseController.ShouldBlockPhysicalSpinInput)
-                            return;
+                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
                         if (!isReady) return;
 
                         Debug.LogError("游戏接受到机台短按的数据：Spin");
+                        // 机台短按不走屏幕 Touch，需单独播短按特效。
+                        _panelController.PlaySpinShortPressEffect();
                         EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, false);
                         OnClickSpinButton(res);
                     },
@@ -333,13 +328,32 @@ namespace FeiZhouHeiXingXing_3994
                 {
                     [MachineButtonKey.BtnSpin] = (info) =>
                     {
-                        if (PanelBaseController.ShouldBlockPhysicalSpinInput)
-                            return;
+                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
                         if (!isReady) return;
 
                         DebugUtils.LogError("游戏接受到机台长按的数据：Spin");
+                        // 长按已成立，关掉按住预览，随后进入 Auto。
+                        _panelController.StopSpinLongPressEffect();
                         EventData<bool> res = new EventData<bool>(PanelEvent.SpinButtonClick, true);
                         OnClickSpinButton(res);
+                    }
+                },
+                downClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
+                {
+                    [MachineButtonKey.BtnSpin] = (info) =>
+                    {
+                        if (PanelBaseController.ShouldBlockPhysicalSpinInput) return;
+                        if (!isReady) return;
+                        // 按下后 0.4s 预览长按循环特效，与屏幕按钮一致。
+                        _panelController.NotifySpinPressBegin();
+                    }
+                },
+                upClickHandler = new Dictionary<MachineButtonKey, Action<MachineButtonInfo>>()
+                {
+                    [MachineButtonKey.BtnSpin] = (info) =>
+                    {
+                        // 抬起即关闭长按循环特效，避免特效残留。
+                        _panelController.NotifySpinPressEnd();
                     }
                 }
             };
@@ -375,11 +389,9 @@ namespace FeiZhouHeiXingXing_3994
             if (_fGuiPoolHelper != null && _isInitPool == false)
             {
                 _isInitPool = true;
-                _fGuiPoolHelper.Add(TagPoolObject.SymbolHit,
-                    CustomModel.Instance.symbolHitEffect.Values.ToList(), "symbol_hit#", 5);
+                _fGuiPoolHelper.Add(TagPoolObject.SymbolHit, CustomModel.Instance.symbolHitEffect.Values.ToList(), "symbol_hit#", 5);
                 _fGuiPoolHelper.PreLoad(TagPoolObject.SymbolHit); // 中奖动画
-                _fGuiPoolHelper.Add(TagPoolObject.SymbolBorder,
-                    CustomModel.Instance.borderEffect, "border#", 5);
+                _fGuiPoolHelper.Add(TagPoolObject.SymbolBorder, CustomModel.Instance.borderEffect, "border#", 5);
                 _fGuiPoolHelper.PreLoad(TagPoolObject.SymbolBorder); // 边框
                 // _fGuiPoolHelper.Add(TagPoolObject.SymbolAppear,
                 //     CustomModel.Instance.symbolAppearEffect.Values.ToList(), "symbol_appear#", 10);
@@ -401,15 +413,13 @@ namespace FeiZhouHeiXingXing_3994
             GComponent gSlotCover = gSlotMachine.asCom.GetChild("slotCover").asCom;
             GComponent gPlayLines = gSlotMachine.asCom.GetChild("playLines").asCom;
             GComponent gFrame = contentPane.GetChild("anchorParent").asCom.GetChild("anchorFrame").asCom;
-            _slotMachineController.Init(gSlotCover, gPlayLines, gReels, gFrame, _fGuiPoolHelper,
-                _fGuiGObjectPoolHelper);
+            _slotMachineController.Init(gSlotCover, gPlayLines, gReels, gFrame, _fGuiPoolHelper, _fGuiGObjectPoolHelper);
 
             // ---------- 4. 底部菜单 Panel ----------
             _gOwnerPanel = contentPane.GetChild("panel").asCom;
             ContentModel.Instance.goAnthorPanel = _gOwnerPanel;
             MainModel.Instance.contentMD.goAnthorPanel = _gOwnerPanel;
-            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT,
-                OnBottomPanelReadyForPreload);
+            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT, OnBottomPanelReadyForPreload);
             EventCenter.Instance.AddEventListener<EventData>(PanelEvent.ON_PANEL_EVENT, OnBottomPanelReadyForPreload);
             TryTriggerAnchorPanelChange();
             if (!isOpen) return;
@@ -546,16 +556,12 @@ namespace FeiZhouHeiXingXing_3994
 
             // 免费游戏使用缓存池特效
             CachePoolController.Instance.ClearPool();
-            _anchorFreeEffectParent =
-                contentPane.GetChild("anchorParent").asCom.GetChild("anchorFreeEffectParent").asCom;
-            for (int i = 0; i < 4; i++)
-                CachePoolController.Instance.PushCom(FreeBigWildKey, CachePoolFactory(_freeBigWildObj));
-            for (int i = 0; i < 5; i++)
-                CachePoolController.Instance.PushCom(FreeChangeIconKey, CachePoolFactory(_freeChangeIconObj));
+            _anchorFreeEffectParent = contentPane.GetChild("anchorParent").asCom.GetChild("anchorFreeEffectParent").asCom;
+            for (int i = 0; i < 4; i++) CachePoolController.Instance.PushCom(FreeBigWildKey, CachePoolFactory(_freeBigWildObj));
+            for (int i = 0; i < 5; i++) CachePoolController.Instance.PushCom(FreeChangeIconKey, CachePoolFactory(_freeChangeIconObj));
 
             // 彩金游戏使用缓存池特效
-            _anchorSmallGameEffectParent =
-                contentPane.GetChild("anchorParent").asCom.GetChild("anchorSmallGameEffectParent").asCom;
+            _anchorSmallGameEffectParent = contentPane.GetChild("anchorParent").asCom.GetChild("anchorSmallGameEffectParent").asCom;
 
             // 彩金游戏结算收集特效
             _collectTailCom = UIPackage.CreateObject("Common", "AnchorRootDefault").asCom;
@@ -570,14 +576,15 @@ namespace FeiZhouHeiXingXing_3994
             _bonusResultCom = contentPane.GetChild("anchorCollectEffectParent").asCom;
             _bonusCountText = contentPane.GetChild("smallGameOther").asCom.GetChild("smallCount").asTextField;
 
-            TryRestoreFreeSpinSession();
             isReady = true;
+            TryRestoreFreeSpinSession();
+            // FreeSpinSessionStoreG3994.FinishAndClearAll();
+            // ReconnectMaskHandler.Close();
         }
 
         public override void OnOpen(PageName currentPageName, EventData eventData)
         {
-            if (_goGameCtrl != null && !_goGameCtrl.activeSelf)
-                _goGameCtrl.SetActive(true);
+            if (_goGameCtrl != null && !_goGameCtrl.activeSelf) _goGameCtrl.SetActive(true);
             SlotGameEffectManager.Instance.SetEffect(SlotGameEffect.Default);
             base.OnOpen(currentPageName, eventData);
             EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
@@ -586,8 +593,7 @@ namespace FeiZhouHeiXingXing_3994
             EventCenter.Instance.AddEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
             EventCenter.Instance.AddEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
             InitParam(eventData);
-            EventCenter.Instance.EventTrigger(SlotMachineEvent.ON_AUDIO_EVENT,
-                new EventData(Game3994AudioEvent.BgmRegularGame));
+            EventCenter.Instance.EventTrigger(SlotMachineEvent.ON_AUDIO_EVENT, new EventData(Game3994AudioEvent.BgmRegularGame));
         }
 
         public override void OnClose(EventData eventData = null)
@@ -598,24 +604,24 @@ namespace FeiZhouHeiXingXing_3994
             EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
             EventCenter.Instance.RemoveEventListener<CoinPushSpinParseEventArgs>(SBoxEventHandle.SBOX_COIN_PUSH_SPIN_PARSE, OnCoinPushSpinResultParse);
             EventCenter.Instance.RemoveEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
-            base.OnClose(eventData);
             _freeSpinTimeController.Dispose();
             _gameSoundController?.Dispose();
             _gameSoundController = null;
-            _monoHelper.updateHandle.RemoveAllListeners();
             _lastAnchorPanelForDispatch = null;
-            OnGameReset();
-
-            if (_goGameCtrl != null && _goGameCtrl.activeSelf)
-                _goGameCtrl.SetActive(false);
+            StopAllGameCoroutines();
+            if (_slotMachineController != null) OnGameReset();
+            if (_monoHelper != null) _monoHelper.updateHandle.RemoveAllListeners();
+            if (_goGameCtrl != null && _goGameCtrl.activeSelf) _goGameCtrl.SetActive(false);
+            base.OnClose(eventData);
         }
 
         protected override void OnLanguageChange(I18nLang lang)
         {
-            FguiI18nTextAssistant.Instance.DisposeAllTranslate(contentPane);
-            contentPane.Dispose(); // 释放当前UI
-            contentPane = UIPackage.CreateObject(pkgName, resName).asCom;
+            // FguiI18nTextAssistant.Instance.DisposeAllTranslate(contentPane);
+            // contentPane.Dispose(); // 释放当前UI
+            // contentPane = UIPackage.CreateObject(pkgName, resName).asCom;
             // _currentBonusReelList = null;
+            if (!isOpen) return;
             InitParam();
         }
 
@@ -635,8 +641,7 @@ namespace FeiZhouHeiXingXing_3994
             int gameId = Convert.ToInt32(res.value);
             if (gameId != 3994) return;
 
-            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT,
-                OnBottomPanelReadyForPreload);
+            EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT, OnBottomPanelReadyForPreload);
             _isBottomPanelReady = true;
             TryNotifyPagePreloaded();
         }
@@ -648,8 +653,7 @@ namespace FeiZhouHeiXingXing_3994
             if (ReferenceEquals(_lastAnchorPanelForDispatch, _gOwnerPanel)) return;
 
             _lastAnchorPanelForDispatch = _gOwnerPanel;
-            EventCenter.Instance.EventTrigger<EventData>(PanelEvent.ON_PANEL_EVENT,
-                new EventData<GComponent>(PanelEvent.AnchorPanelChange, _gOwnerPanel));
+            EventCenter.Instance.EventTrigger<EventData>(PanelEvent.ON_PANEL_EVENT, new EventData<GComponent>(PanelEvent.AnchorPanelChange, _gOwnerPanel));
         }
 
         /// <summary>底部 Panel 与对象池均就绪后，才通知 Loading 本页预加载完成。</summary>
@@ -665,6 +669,59 @@ namespace FeiZhouHeiXingXing_3994
         private void OnCoinPushSpinResultParse(CoinPushSpinParseEventArgs e)
         {
             e.Result = MachineDataController3994.ParseCoinPushSpinPayload(e.Data, e.StartPos);
+        }
+
+        /// <summary>停止 Idle / Auto / Once / 加速框等游戏协程。</summary>
+        private void StopAllGameCoroutines()
+        {
+            if (_monoHelper == null) return;
+            if (_corGameIdle != null)
+            {
+                _monoHelper.StopCoroutine(_corGameIdle);
+                _corGameIdle = null;
+            }
+
+            if (_corGameAuto != null)
+            {
+                _monoHelper.StopCoroutine(_corGameAuto);
+                _corGameAuto = null;
+            }
+
+            if (_corGameOnce != null)
+            {
+                _monoHelper.StopCoroutine(_corGameOnce);
+                _corGameOnce = null;
+            }
+
+            if (_corReelsTurn != null)
+            {
+                _monoHelper.StopCoroutine(_corReelsTurn);
+                _corReelsTurn = null;
+            }
+
+            if (_corEffectSlowMotion != null)
+            {
+                _monoHelper.StopCoroutine(_corEffectSlowMotion);
+                _corEffectSlowMotion = null;
+            }
+
+            if (_corWaitFreeSync != null)
+            {
+                _monoHelper.StopCoroutine(_corWaitFreeSync);
+                _corWaitFreeSync = null;
+            }
+
+            if (_corFreeWild != null)
+            {
+                _monoHelper.StopCoroutine(_corFreeWild);
+                _corFreeWild = null;
+            }
+
+            if (_corChangeIcon != null)
+            {
+                _monoHelper.StopCoroutine(_corChangeIcon);
+                _corChangeIcon = null;
+            }
         }
 
         #endregion
@@ -741,6 +798,13 @@ namespace FeiZhouHeiXingXing_3994
                 _monoHelper.StartCoroutine(SmallGameSpin());
             }
         }
+        
+        /// <summary> 屏幕或机台物理键在置灰期间都应忽略。 </summary>
+        private bool IsSpinButtonLocked()
+        {
+            if (_isStopButtonLocked) return true;
+            return MainModel.Instance.panel is PanelBaseController panel && panel.IsSpinStopButtonLocked;
+        }
 
         /// <summary> 点击两次Spin按钮，按钮置灰，上锁无法点击 </summary>
         private void LockStopButton()
@@ -763,9 +827,7 @@ namespace FeiZhouHeiXingXing_3994
         /// <summary> 滚轮开始转：解锁并显示 Spin 或 Auto。 </summary>
         private void SetSpinButtonRolling()
         {
-            ContentModel.Instance.btnSpinState = ContentModel.Instance.isAuto
-                ? SpinButtonState.Auto
-                : SpinButtonState.Spin;
+            ContentModel.Instance.btnSpinState = ContentModel.Instance.isAuto ? SpinButtonState.Auto : SpinButtonState.Spin;
             UnlockStopButton();
         }
 
@@ -980,8 +1042,9 @@ namespace FeiZhouHeiXingXing_3994
             }
 
             if (ContentModel.Instance.FreeSpinTotalTimes > 0 &&
-                ContentModel.Instance.nextReelStripsIndex == "FS") // 断电重连判断
+                (ContentModel.Instance.nextReelStripsIndex == "FS" || ContentModel.Instance.PendingAlgoFreeSettle))
             {
+                Debug.LogError("进入断电重连");
                 yield return GameFreeSpinFromReconnect(successCallback, errorCallback);
                 yield break;
             }
@@ -989,7 +1052,9 @@ namespace FeiZhouHeiXingXing_3994
             if (SBoxModel.Instance.myCredit < TotalBet) // 检测玩家积分是否足够
             {
                 _tipCoinIn = true;
-                errorCallback?.Invoke(I18nMgr.language == I18nLang.cn ? "积分不足，请先充值" : "<size=15>Balance is insufficient, please recharge first</size>");
+                errorCallback?.Invoke(I18nMgr.language == I18nLang.cn
+                    ? "积分不足，请先充值"
+                    : "<size=15>Balance is insufficient, please recharge first</size>");
                 yield break;
             }
 
@@ -1134,7 +1199,8 @@ namespace FeiZhouHeiXingXing_3994
                 _notHitSpinCount = 0;
             }
 
-            _panelController.ChangButtonNo(false);
+            if (!ContentModel.Instance.isAuto)
+                _panelController.ChangButtonNo(false);
             DebugUtils.Log("进入空闲模式！！！");
             long score = ContentModel.Instance.smallGameWinCredit + _allWinCredit; // 如果中彩金或者免费的时候，同时中普通奖，同步UI显示分数
             _slotMachineController.SendTotalWinCreditEvent(score + totalWinLineCredit);
@@ -1180,13 +1246,15 @@ namespace FeiZhouHeiXingXing_3994
             if (isBreak) yield break;
             if (ContentModel.Instance.gameState != GameState.FreeSpin)
                 MainBlackboardController.Instance.MinusMyTempCredit(totalBet, true, false);
-            MachineDataController3994.Instance.ParseSlotSpin(totalBet, resNode, null);
-            successCallback?.Invoke();
+            bool parsed = MachineDataController3994.Instance.ParseSlotSpin(totalBet, resNode, null);
+            if (parsed)
+                successCallback?.Invoke();
+            else
+                errorCallback?.Invoke(null);
         }
 
         /// <summary> 请求真实算法结果 </summary>
-        private IEnumerator RequestSlotSpinFromMachine(Action successCallback = null,
-            Action<string> errorCallback = null)
+        private IEnumerator RequestSlotSpinFromMachine(Action successCallback = null, Action<string> errorCallback = null)
         {
             Debug.Log("请求算法结果");
             long totalBet = TotalBet;
@@ -1208,6 +1276,24 @@ namespace FeiZhouHeiXingXing_3994
                 Lottery = new int[3], JackpotOut = new int[3], Jackpotlottery = new int[3], JackpotOld = new int[3]
             };
 
+            var cmBet = ContentModel.Instance;
+            bool skipBetDeduct = cmBet.SpinBetDeducted || cmBet.SuppressBetDeduct;
+            // 赠送局不用扣分。同一把只扣一次，重发和未确认重连都跳过。
+            if (!skipBetDeduct && cmBet.gameState != GameState.FreeSpin)
+            {
+                MainBlackboardController.Instance.MinusMyTempCredit(totalBet, true, false);
+                cmBet.SpinBetDeducted = true;
+            }
+
+            bool parsed = MachineDataController3994.Instance.ParseSlotSpin(totalBet, resNode, sBoxJackpotData);
+            //普通局先保存免费数据
+            yield return WaitFreeReconnectPersist();
+            if (!parsed)
+            {
+                errorCallback?.Invoke(null);
+                yield break;
+            }
+
             //获取彩金贡献值
             ERPushMachineDataManager02.Instance.RequestGetJpContribution((res) =>
             {
@@ -1227,10 +1313,6 @@ namespace FeiZhouHeiXingXing_3994
                 int minorBet = (int)jsonNode["minor"];
                 int miniBet = (int)jsonNode["mini"];
 
-                Debug.Log("majorBet:" + majorBet);
-                Debug.Log("minorBet:" + minorBet);
-                Debug.Log("miniBet:" + miniBet);
-
                 sBoxJackpotData.Lottery[0] = 0;
                 sBoxJackpotData.Lottery[1] = 0;
                 sBoxJackpotData.Lottery[2] = 0;
@@ -1245,16 +1327,14 @@ namespace FeiZhouHeiXingXing_3994
             yield return new WaitUntil(() => isNext == true);
             isNext = false;
 
-            //赠送局不用扣分
-            if (ContentModel.Instance.gameState != GameState.FreeSpin)
-                MainBlackboardController.Instance.MinusMyTempCredit(totalBet, true, false);
+            // //赠送局不用扣分
+            // if (ContentModel.Instance.gameState != GameState.FreeSpin)
+            //     MainBlackboardController.Instance.MinusMyTempCredit(totalBet, true, false);
 
-            Debug.Log("解析数据");
-            MachineDataController3994.Instance.ParseSlotSpin(totalBet, resNode, sBoxJackpotData);
+            MachineDataController3994.Instance.ApplyJackpotContribution(sBoxJackpotData);
             SetUIJackpotGameReel();
-            Debug.Log("获取滚轮成功");
-
             successCallback?.Invoke();
+            Debug.Log("获取滚轮成功");
         }
 
         private IEnumerator GameIdle(List<SymbolWin> winList)
@@ -1353,6 +1433,284 @@ namespace FeiZhouHeiXingXing_3994
             outputStackCallBack?.Invoke(context);
         }
 
+        /// <summary> 是否有可恢复的未完成免费局，最终以算法为准 </summary>
+        private static bool ShouldRestoreFreeSpinSession()
+        {
+            if (ApplicationSettings.Instance.isMock) return false;
+            if (!SQLitePlayerPrefs03.Instance.isInit && !FreeSpinSessionStoreG3994.HasAlgoFreePersistSnapshot()) return false;
+            // 触发未确认：停在普通局，不切免费界面。
+            if (FreeSpinSessionStoreG3994.IsAlgoTriggerUnacked()) return false;
+            //算法带有重连,需要恢复重连
+            return FreeSpinSessionStoreG3994.HasAlgoFreePersistSnapshot();
+        }
+
+        /// <summary> 从本地恢复未完成的免费重连 </summary>
+        private void TryRestoreFreeSpinSession()
+        {
+            try
+            {
+                if (ApplicationSettings.Instance.isMock || _slotMachineController == null) return;
+                if (!isOpen) return;
+                if (ContentModel.Instance.isSpin) return;
+
+                if (FreeSpinSessionStoreG3994.IsAlgoTriggerUnacked())
+                {
+                    FreeSpinSessionStoreG3994.PrepareUnackedTriggerReplay();
+                    var replay = ContentModel.Instance;
+                    replay.gameState = GameState.Idle;
+                    replay.btnSpinState = SpinButtonState.Stop;
+                    _panelController?.ReconnectionApplyBet();
+                    _panelController?.ChangButtonNo(true);
+                    DebugUtils.Log("[G3994] 触发局未确认，停在普通局并自动请求触发盘。");
+                    BeginAutoReconnectSpin();
+                    return;
+                }
+
+                bool algoOk = FreeSpinSessionStoreG3994.HasAlgoFreePersistSnapshot();
+                var snap = FreeSpinSessionStoreG3994.TryLoad();
+                bool localOk = FreeSpinSessionStoreG3994.IsSessionStillValid(snap);
+                if (!localOk && !algoOk)
+                {
+                    if (snap != null) FreeSpinSessionStoreG3994.Clear();
+                    return;
+                }
+
+                if (algoOk && SBoxIdea.LastGameSwitchSyncedFreeIdx < 0 && _monoHelper != null)
+                {
+                    DebugUtils.Log("[G3994] 等 20200 同步游标后再决定用本地档还是算法档");
+                    if (_corWaitFreeSync != null) _monoHelper.StopCoroutine(_corWaitFreeSync);
+                    _corWaitFreeSync = _monoHelper.StartCoroutine(WaitSyncedFreeIdxThenSpin());
+                    return;
+                }
+
+                RestoreFreeSpinFromChosenSource();
+            }
+            finally
+            {
+                ReconnectMaskHandler.Close();
+            }
+        }
+
+        /// <summary>20200 没回到就一直等，不用退回前的下标开转。</summary>
+        private IEnumerator WaitSyncedFreeIdxThenSpin()
+        {
+            while (SBoxIdea.LastGameSwitchSyncedFreeIdx < 0) yield return null;
+            _corWaitFreeSync = null;
+            RestoreFreeSpinFromChosenSource();
+        }
+
+        /// <summary>
+        /// 同步游标已到：本地已玩次数没有超过游标就只用本地档；否则整份本地档不读，按算法从第一手重发。
+        /// </summary>
+        private void RestoreFreeSpinFromChosenSource()
+        {
+            bool algoOk = FreeSpinSessionStoreG3994.HasAlgoFreePersistSnapshot();
+            var snap = FreeSpinSessionStoreG3994.TryLoad();
+            bool localOk = FreeSpinSessionStoreG3994.IsSessionStillValid(snap);
+            int synced = SBoxIdea.LastGameSwitchSyncedFreeIdx;
+            bool useLocal = localOk && (!algoOk || snap.FreeSpinPlayTimes <= synced);
+            if (!useLocal && !algoOk)
+            {
+                if (snap != null) FreeSpinSessionStoreG3994.Clear();
+                return;
+            }
+
+            var cm = ContentModel.Instance;
+            if (useLocal)
+            {
+                FreeSpinSessionStoreG3994.ApplyLocalSnapshot(snap);
+                if (!string.IsNullOrEmpty(snap.StrDeckRowCol))
+                {
+                    _slotMachineController.SetReelsDeck(snap.StrDeckRowCol);
+                }
+            }
+            else
+            {
+                DebugUtils.Log("[G3994] 本地档不可用或超前于同步游标，改用算法从第一手重发");
+                FreeSpinSessionStoreG3994.ApplyAlgoProgressToContentModel();
+            }
+
+            cm.isFreeSpinTrigger = false;
+            cm.isFreeSpinFinish = false;
+            cm.isFreeGameAdd = false;
+            cm.freeSpinAddNum = 0;
+            cm.gameState = GameState.Idle;
+            cm.PendingFreeSpinReconnectValidation = cm.nextReelStripsIndex == "FS";
+
+            long winBox = cm.freeSpinTotalWinCoins + cm.triggerWinCredit;
+            _allWinCredit = winBox;
+            if (cm.curReelStripsIndex == "FS" || cm.nextReelStripsIndex == "FS" || cm.PendingAlgoFreeSettle)
+            {
+                _slotMachineController.BeginBonusFreeSpin();
+                EnterFreeSpin();
+            }
+
+            _slotMachineController.SendTotalWinCreditEvent(winBox);
+            cm.btnSpinState = SpinButtonState.Stop;
+            _panelController.ReconnectionApplyBet();
+            _panelController.ChangButtonNo(true);
+            DebugUtils.Log($"[G3994] 已恢复免费重连：剩余 {cm.ShowFreeSpinRemainTime} / 总 {cm.FreeSpinTotalTimes}，自动开始剩余赠送。");
+            BeginAutoReconnectSpin();
+        }
+
+        private void EnterFreeSpin()
+        {
+            _pageController.selectedPage = "free";
+            if (_freeSpinsNumber != null) _freeSpinsNumber.text = (ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes).ToString();
+        }
+
+        private void ExitFreeSpin()
+        {
+            _pageController.selectedPage = "normal";
+            ContentModel.Instance.FreeSpinTotalTimes = 0;
+            ContentModel.Instance.FreeSpinPlayTimes = 0;
+            ContentModel.Instance.PendingAlgoFreeSettle = false;
+            _slotMachineController.EndBonusFreeSpin();
+            OnGameReset();
+            PushIsUsedComToPool();
+            _allWinCredit = 0;
+            SetSpinButtonSpinGray();
+            FreeSpinSessionStoreG3994.FinishAndClearAll();
+        }
+
+        /// <summary>断电重连或未确认触发：进台后自动开转，不再等玩家点击。</summary>
+        private void BeginAutoReconnectSpin()
+        {
+            if (ContentModel.Instance.isSpin) return;
+            ContentModel.Instance.isSpin = true;
+            ContentModel.Instance.isAuto = false;
+            LockStopButton();
+            StartGameOnce(ContinueGameWhenCompleted, StopGameWhenError);
+        }
+
+        // /// <summary>当前是否在断电重连续跑免费。</summary>
+        // private bool _isFreeSpinReconnect;
+
+        /// <summary>断电重连恢复免费局：自动跑完整段免费，并统一结算与切回普通游戏。</summary>
+        private IEnumerator GameFreeSpinFromReconnect(Action successCallback, Action<string> errorCallback)
+        {
+            // _isFreeSpinReconnect = true;
+            _slotMachineController.BeginBonusFreeSpin();
+            ContentModel.Instance.isFreeSpinTrigger = false;
+            if (_pageController != null && _pageController.selectedPage != "free") EnterFreeSpin();
+
+            //执行免费剩余次数
+            yield return FreeGameSpin(null, errorCallback);
+            if (ContentModel.Instance.PendingAlgoFreeSettle) yield return WaitCoinPushSpinEnd();
+            if (ContentModel.Instance.FreeSpinTotalTimes <= 0)
+            {
+                ApplyPendingAlgoFreeSettleCredit();
+                ExitFreeSpin();
+                _panelController?.ChangButtonNo(false);
+                // _isFreeSpinReconnect = false;
+                successCallback?.Invoke();
+                yield break;
+            }
+
+            bool isNext = false;
+            PageManager.Instance.OpenPageAsync(PageName.FeiZhouHeiXingXingPopupFreeSpinResult,
+                new EventData<Dictionary<string, object>>("",
+                    new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins }, { "changeNormalPage", new Action(() => _pageController.selectedPage = "normal") }, }),
+                (ed) =>
+                {
+                    ContentModel.Instance.FreeSpinTotalTimes = 0;
+                    _slotMachineController.EndBonusFreeSpin();
+                    isNext = true;
+                });
+            yield return new WaitUntil(() => isNext == true);
+            yield return _slotMachineController.SlotWaitForSeconds(0.5f);
+            ApplyPendingAlgoFreeSettleCredit();
+            ExitFreeSpin();
+            yield return _slotMachineController.SlotWaitForSeconds(3.0f);
+            _panelController?.ChangButtonNo(false);
+            // _isFreeSpinReconnect = false;
+            MainBlackboardController.Instance.SyncMyTempCreditToReal(true);
+            ContentModel.Instance.gameState = GameState.Idle;
+            successCallback?.Invoke();
+        }
+
+        /// <summary>滚轮停止后发 20102。失败或超时则重发，成功前调用方不能发下一把。</summary>
+        private IEnumerator WaitCoinPushSpinEnd()
+        {
+            if (ApplicationSettings.Instance.isMock)
+                yield break;
+
+            while (true)
+            {
+                bool done = false;
+                bool ok = false;
+                ERPushMachineDataManager02.Instance.RequestCoinPushSpinEnd(res1 =>
+                {
+                    try
+                    {
+                        JSONNode data = JSONNode.Parse((string)res1);
+                        int code = (int)data["code"];
+                        ok = code == 0;
+                        if (!ok)
+                            DebugUtils.LogError($"[G3994] CoinPushSpinEnd(20102) code={code}");
+                    }
+                    catch (Exception e)
+                    {
+                        ok = false;
+                        DebugUtils.LogError($"[G3994] CoinPushSpinEnd(20102) 解析失败: {e.Message}");
+                    }
+                    finally
+                    {
+                        done = true;
+                    }
+                });
+
+                float deadline = Time.realtimeSinceStartup + 30f;
+                yield return new WaitUntil(() => done || Time.realtimeSinceStartup >= deadline);
+                if (done && ok)
+                    break;
+
+                DebugUtils.LogError("[G3994] 20102 未成功，重发确认，暂不请求下一把");
+            }
+
+            var cm = ContentModel.Instance;
+            cm.SpinBetDeducted = false;
+            cm.SuppressBetDeduct = false;
+            if (cm.PendingAlgoFreeSettle && cm.FreeSpinPlayTimes >= cm.FreeSpinTotalTimes && cm.FreeSpinTotalTimes > 0)
+            {
+                cm.PendingAlgoFreeSettle = false;
+                FreeSpinSessionStoreG3994.FinishAndClearAll(false);
+            }
+        }
+
+        /// <summary>Parse 后必须把免费档写进库，成功前不能发 20102，也不能请求下一把。</summary>
+        private IEnumerator WaitFreeReconnectPersist()
+        {
+            if (ApplicationSettings.Instance.isMock)
+                yield break;
+
+            while (true)
+            {
+                bool done = false;
+                bool saved = false;
+                FreeSpinSessionStoreG3994.TryPersistOrClearSession(ok =>
+                {
+                    saved = ok;
+                    done = true;
+                });
+                float deadline = Time.realtimeSinceStartup + 30f;
+                yield return new WaitUntil(() => done || Time.realtimeSinceStartup >= deadline);
+                if (done && saved)
+                    yield break;
+
+                DebugUtils.LogError("[G3994] 免费重连保存未成功，暂不发 20102，重试");
+                yield return new WaitForSecondsRealtime(1f);
+            }
+        }
+
+        /// <summary> 重连免费结束：屏幕分 = 进免费前的展示分 + 免费累计线奖 + 触发局线奖。 </summary>
+        private void ApplyPendingAlgoFreeSettleCredit()
+        {
+            var cm = ContentModel.Instance;
+            long total = MainBlackboardController.Instance.myTempCredit + cm.freeSpinTotalWinCoins + cm.triggerWinCredit;
+            MainBlackboardController.Instance.SetMyRealCredit(total);
+        }
+
         private IEnumerator FreeSpinTrigger(Action successCallback, Action<string> errorCallback)
         {
             _slotMachineController.BeginBonusFreeSpin(); // 关闭展会模式
@@ -1442,6 +1800,7 @@ namespace FeiZhouHeiXingXing_3994
                 yield break;
             }
 
+            if (TestManager.Instance.IsAutoModeRunning) _slotMachineController.isStopImmediately = true;
             _slotMachineController.BeginSpin();
             SetSpinButtonRolling();
 
@@ -1476,6 +1835,7 @@ namespace FeiZhouHeiXingXing_3994
             }
 
             SetSpinButtonSpinGray();
+            yield return WaitCoinPushSpinEnd();
 
             // ----------------- show wild ----------------
             if (_corFreeWild != null) _monoHelper.StopCoroutine(_corFreeWild);
@@ -1511,8 +1871,12 @@ namespace FeiZhouHeiXingXing_3994
                 _slotMachineController.SkipWinLine(false);
             }
 
+            //保存免费数据
+            FreeSpinSessionStoreG3994.TryPersistOrClearSession();
+
             _slotMachineController.isStopImmediately = false;
             ContentModel.Instance.gameState = GameState.Idle;
+            // SetSpinButtonSpinGray();
             successCallback?.Invoke();
         }
 
@@ -1758,105 +2122,6 @@ namespace FeiZhouHeiXingXing_3994
                 GComponent com = stack.Pop();
                 CachePoolController.Instance.PushCom(key, com);
             }
-        }
-
-        #endregion
-
-        #region 断电重连
-
-        /// <summary>断电重连恢复免费局：点击一次开始后自动跑完整段免费，并统一结算与切回普通游戏。</summary>
-        private IEnumerator GameFreeSpinFromReconnect(Action successCallback, Action<string> errorCallback)
-        {
-            yield return FreeGameSpin(null, errorCallback);
-            if (ContentModel.Instance.freeSpinTotalWinCoins > 0)
-                MainBlackboardController.Instance.AddMyTempCredit(ContentModel.Instance.freeSpinTotalWinCoins, true, IsAddCreditAnim);
-
-            PageManager.Instance.OpenPageAsync(PageName.FeiZhouHeiXingXingPopupFreeSpinResult,
-                new EventData<Dictionary<string, object>>("", new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins }, { "changeNormalPage", new Action(() => { _pageController.selectedPage = "normal"; }) }, }),
-                (ed) =>
-                {
-                    ContentModel.Instance.freeSpinTotalWinCoins = 0;
-                    ContentModel.Instance.FreeSpinTotalTimes = 0;
-                    ContentModel.Instance.FreeSpinPlayTimes = 0;
-                    ContentModel.Instance.ShowFreeSpinRemainTime = 0;
-                    ContentModel.Instance.curReelStripsIndex = "BS";
-                    ContentModel.Instance.nextReelStripsIndex = "BS";
-                    ContentModel.Instance.isFreeSpinFinish = false;
-                    ContentModel.Instance.isFreeGameAdd = false;
-                    ContentModel.Instance.freeSpinAddNum = 0;
-                    ContentModel.Instance.PendingFreeSpinReconnectValidation = false;
-                    MainBlackboardController.Instance.AddMyTempCredit(_allWinCredit, true, IsAddCreditAnim); //加钱动画
-                    MainBlackboardController.Instance.SyncMyTempCreditToReal(true);
-                    FreeSpinSessionStoreG3994.Clear(SBoxModel.Instance.pid);
-
-                    // 重新注册
-                    ContentModel.Instance.goAnthorPanel = _gOwnerPanel;
-                    MainModel.Instance.contentMD.goAnthorPanel = _gOwnerPanel;
-                    TryTriggerAnchorPanelChange();
-                });
-            successCallback?.Invoke();
-        }
-
-        /// <summary> 从本地快照恢复未完成的免费局（不自动请求 Spin，由玩家点转）。 </summary>
-        private void TryRestoreFreeSpinSession()
-        {
-            if (ApplicationSettings.Instance.isMock || _slotMachineController == null) return;
-            if (!SQLitePlayerPrefs03.Instance.isInit) return;
-            if (!isOpen) return;
-
-            int pid = SBoxModel.Instance.pid;
-            var snap = FreeSpinSessionStoreG3994.TryLoad(pid);
-            if (snap == null) return;
-
-            bool sessionStillValid = snap.FreeSpinTotalTimes > 0 && (snap.FreeSpinPlayTimes < snap.FreeSpinTotalTimes || (snap.FreeSpinPlayTimes == 0 && snap.NextReelStripsIndex == "FS"));
-            if (!sessionStillValid)
-            {
-                FreeSpinSessionStoreG3994.Clear(pid);
-                return;
-            }
-
-            var cm = ContentModel.Instance;
-            cm.FreeSpinTotalTimes = snap.FreeSpinTotalTimes;
-            cm.FreeSpinPlayTimes = snap.FreeSpinPlayTimes;
-            cm.freeSpinTotalWinCoins = snap.FreeSpinTotalWinCredit;
-            cm.curReelStripsIndex = snap.CurReelStripsIndex;
-            cm.nextReelStripsIndex = snap.NextReelStripsIndex;
-            cm.gameNumberFreeSpinTrigger = snap.GameNumberFreeSpinTrigger;
-            cm.isFreeSpinTrigger = false;
-            cm.isFreeSpinFinish = false;
-            cm.isFreeGameAdd = false;
-            cm.freeSpinAddNum = 0;
-
-            if (snap.BetIndex >= 0 && SBoxModel.Instance.betList != null && snap.BetIndex < SBoxModel.Instance.betList.Count)
-            {
-                cm.betIndex = snap.BetIndex;
-                cm.totalBet = SBoxModel.Instance.betList[cm.betIndex];
-            }
-            else
-            {
-                cm.totalBet = snap.TotalBet;
-            }
-
-            cm.betmultiple = snap.BetMultiple;
-            cm.ShowFreeSpinRemainTime = cm.FreeSpinTotalTimes - cm.FreeSpinPlayTimes;
-            cm.gameState = GameState.Idle;
-            cm.PendingFreeSpinReconnectValidation = true;
-
-            if (!string.IsNullOrEmpty(snap.StrDeckRowCol))
-            {
-                cm.strDeckRowCol = snap.StrDeckRowCol;
-                _slotMachineController.SetReelsDeck(snap.StrDeckRowCol);
-            }
-
-            if (cm.curReelStripsIndex == "FS" || cm.nextReelStripsIndex == "FS")
-            {
-                // Todo：免费游戏触发逻辑
-                _pageController.selectedPage = "free";
-                _freeSpinsNumber.text = (ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes).ToString();
-            }
-
-            _slotMachineController.SendTotalWinCreditEvent(cm.freeSpinTotalWinCoins);
-            DebugUtils.Log($"[G3994] 已恢复免费局快照：剩余 {cm.ShowFreeSpinRemainTime} / 总 {cm.FreeSpinTotalTimes}，待首局 Spin 与算法校验。");
         }
 
         #endregion
@@ -2123,7 +2388,15 @@ namespace FeiZhouHeiXingXing_3994
             {
                 List<JackBetInfo> jackBetInfoList = new List<JackBetInfo>();
 
-                JackBetInfo betInfo = new JackBetInfo() { gameType = 300, seat = 1, bet = (int)TotalBet * 100, betPercent = 100, scoreRate = 1 * 1000, JPPercent = 1 * 1000, };
+                JackBetInfo betInfo = new JackBetInfo()
+                {
+                    gameType = 300,
+                    seat = 1,
+                    bet = (int)TotalBet * 100,
+                    betPercent = 100,
+                    scoreRate = 1 * 1000,
+                    JPPercent = 1 * 1000,
+                };
                 jackBetInfoList.Add(betInfo);
                 NetMessageController.Instance.SendJackBet(jackBetInfoList);
             }
@@ -2176,7 +2449,10 @@ namespace FeiZhouHeiXingXing_3994
                     creditAfter, gameUID, createdAt);
 
                 //通知算法卡赢得联网彩金
-                SBoxWinNetJackpotInfo sBoxWinNetJackpotInfo = new SBoxWinNetJackpotInfo() { MachineId = int.Parse(SBoxModel.Instance.MachineId), PlayerId = SBoxModel.Instance.SboxPlayerAccount.PlayerId, JackpotType = jpLevel, JackpotWins = winCredit, };
+                SBoxWinNetJackpotInfo sBoxWinNetJackpotInfo = new SBoxWinNetJackpotInfo()
+                {
+                    MachineId = int.Parse(SBoxModel.Instance.MachineId), PlayerId = SBoxModel.Instance.SboxPlayerAccount.PlayerId, JackpotType = jpLevel, JackpotWins = winCredit,
+                };
                 MachineDataManager02.Instance.RequestJackpotOnline(sBoxWinNetJackpotInfo, (res) =>
                 {
                     //算法卡加分后同步分数

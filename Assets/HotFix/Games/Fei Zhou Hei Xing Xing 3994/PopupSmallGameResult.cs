@@ -89,6 +89,18 @@ namespace FeiZhouHeiXingXing_3994
             if (!isOpen) return;
             _isClicked = true;
 
+            // 清理可能残留的旧定时器，避免重开时旧回调重复触发
+            RemoveDesignCallBack(_delayCloseCallback);
+            RemoveDesignCallBack(_delayChangePageCallback);
+            RemoveDesignCallBack(_delayPlayFadeCallback);
+            RemoveDesignCallBack(_btnDelayCallback);
+            RemoveDesignCallBack(_autoClickCallback);
+            _delayCloseCallback = null;
+            _delayChangePageCallback = null;
+            _delayPlayFadeCallback = null;
+            _btnDelayCallback = null;
+            _autoClickCallback = null;
+
             // 获取UI组件
             _collectBtn = contentPane.GetChild("collectBtn").asButton;
             _scoreText = contentPane.GetChild("scoreText").asTextField;
@@ -197,6 +209,9 @@ namespace FeiZhouHeiXingXing_3994
             _gameSoundController?.Dispose();
             _gameSoundController = null;
 
+            // 恢复按钮显示，确保下次打开可见
+            if (_collectBtn != null) _collectBtn.visible = true;
+
             // 解除UI绑定
             _collectBtnTran.SetParent(_parentTran);
             _collectBtnTran.localPosition = _btnPos;
@@ -234,6 +249,7 @@ namespace FeiZhouHeiXingXing_3994
         {
             if (_isClicked) return;
             _isClicked = true;
+            _collectBtn.touchable = false;
 
             RemoveDesignCallBack(_delayCloseCallback);
             RemoveDesignCallBack(_delayChangePageCallback);
@@ -242,12 +258,8 @@ namespace FeiZhouHeiXingXing_3994
             _delayChangePageCallback = null;
             _delayPlayFadeCallback = null;
 
-            // 播放关闭动画并显示切换pag
-            _scoreText.text = string.Empty;
-            _collectBtn.visible = false;
-            PlayAnimationByName(_triggerAnimator, "end");
-
-            // 延时播放
+            // 先注册后续流程回调，再隐藏按钮并播放动画，
+            // 避免动画异常时按钮已消失但切换页面/关闭界面逻辑未执行。
             _delayPlayFadeCallback = CreateDelayCallback(() => _cloneFadeObj.SetActive(true), 0.2f);
             _delayChangePageCallback = CreateDelayCallback(() => _changePage?.Invoke(), 0.3f);
             _delayCloseCallback = CreateDelayCallback(() =>
@@ -256,10 +268,21 @@ namespace FeiZhouHeiXingXing_3994
                 _collectBtn.visible = true;
                 _changePage = null;
             }, 1.7f);
+
+            // 播放关闭动画并显示切换pag
+            _scoreText.text = string.Empty;
+            _collectBtn.visible = false;
+            PlayAnimationByName(_triggerAnimator, "end");
         }
 
         private void PlayAnimationByName(Animator animator, string aniName, Action callback = null)
         {
+            if (animator == null || animator.gameObject == null)
+            {
+                callback?.Invoke();
+                return;
+            }
+
             animator.Rebind();
             animator.Play(aniName);
             animator.Update(0f);

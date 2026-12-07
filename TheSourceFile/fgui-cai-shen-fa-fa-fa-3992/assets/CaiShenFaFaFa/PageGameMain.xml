@@ -12,6 +12,9 @@
     <text id="n12_hvs0" name="freeRemainCount" xy="648,1010" size="93,78" font="ui://baedj8ikp6cc3g" fontSize="10" align="center" vAlign="middle" letterSpacing="-10" autoSize="shrink" text="">
       <gearDisplay controller="gameController" pages="1"/>
     </text>
+    <text id="n15_nti3" name="bonusRemainCount" xy="737,1026" size="111,61" font="ui://baedj8ikp6cc4u" fontSize="10" align="center" vAlign="middle" letterSpacing="-5" autoSize="shrink" text="">
+      <gearDisplay controller="gameController" pages="2"/>
+    </text>
     <component id="n2_ud6t" name="Game_Major" src="ud6t2e" fileName="moudules/pageGameMain/Game_Jackpot/GameJackpotMajor.xml" xy="236,0" group="n5_ud6t"/>
     <component id="n3_ud6t" name="Game_Minor" src="ud6t2f" fileName="moudules/pageGameMain/Game_Jackpot/GameJackpotMinor.xml" xy="0,159" group="n5_ud6t"/>
     <component id="n4_ud6t" name="Game_Mini" src="ud6t2g" fileName="moudules/pageGameMain/Game_Jackpot/GameJackpotMini.xml" xy="676,160" group="n5_ud6t"/>
@@ -22,7 +25,7 @@
     <component id="n13_dnjy" name="BonusSlotMachine" src="p6cc5y" fileName="moudules/pageGameMain/Bonus_SlotMachine/Bonus_SlotMachine.xml" xy="34,1086">
       <gearDisplay controller="gameController" pages="2"/>
     </component>
-    <component id="n9_p6cc" name="EffectPanel" src="p6cc60" fileName="moudules/pageGameMain/Effect_Panel/Effect_Panel.xml" xy="0,0"/>
+    <component id="n9_p6cc" name="EffectPanel" src="p6cc60" fileName="moudules/pageGameMain/Effect_Panel/Effect_Panel.xml" xy="0,0" touchable="false"/>
     <component id="n6_p6cc" name="panel" src="p6cc2i" fileName="components/pageGameMain/anchorPanel.xml" xy="540,1815"/>
     <component id="n14_ikdh" name="anchorBonusResult" src="ikdh87" fileName="moudules/pageGameMain/Bonus_Game/anchorBonusResult.xml" xy="540,960"/>
   </displayList>

@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1080,1920"/>
+<component size="1080,1920">
+  <displayList>
+    <component id="n0_nk8l" name="anchorJackpot" src="hvs080" fileName="moudules/popupFreeSpinTrigger/anchorTrigger.xml" xy="540,960"/>
+    <component id="n1_nk8l" name="collectBtn" src="p6cc5x" fileName="components/common/CollectBtn.xml" xy="309,1407"/>
+    <text id="n3_nk8l" name="scoreText" xy="97,1194" size="876,185" font="ui://baedj8ikp6cc4u" fontSize="20" align="center" vAlign="middle" letterSpacing="-12" autoSize="none" text="0123456789"/>
+  </displayList>
+</component>

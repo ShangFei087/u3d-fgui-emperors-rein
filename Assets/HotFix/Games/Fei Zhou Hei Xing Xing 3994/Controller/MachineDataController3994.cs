@@ -46,38 +46,41 @@ namespace FeiZhouHeiXingXing_3994
         private Queue<string> _currentDataQueue = new Queue<string>();
 
         private readonly Dictionary<SpinDataType, List<string>> _spinDataDic = new Dictionary<SpinDataType, List<string>>()
-            {
-                [SpinDataType.AlwaysWin] = new List<string>()
-                    {
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_0.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_1.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_2.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_3.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_4.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_5.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_6.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_7.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_8.json",
-                    },
-                [SpinDataType.Normal] = new List<string>()
-                    {
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_0.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_1.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_2.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_3.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_4.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_5.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_6.json",
-                        "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_7.json",
-                    },
-                [SpinDataType.FreeSpin] = new List<string>()
+        {
+            [SpinDataType.AlwaysWin] =
+                new List<string>()
+                {
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_0.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_1.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_2.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_3.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_4.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_5.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_6.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_7.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__win_8.json",
+                },
+            [SpinDataType.Normal] =
+                new List<string>()
+                {
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_0.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_1.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_2.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_3.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_4.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_5.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__notWin.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_6.json",
+                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__normal_7.json",
+                },
+            [SpinDataType.FreeSpin] =
+                new List<string>()
                 {
                     "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__freeTrigger.json",
                     "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__free_0.json",
@@ -90,15 +93,15 @@ namespace FeiZhouHeiXingXing_3994
                     "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__free_7.json",
                     "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__free_8.json",
                 },
-                [SpinDataType.BonusSpin] = new List<string>() { "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__bonusTrigger.json", "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__jackpotTrigger.json", },
-                [SpinDataType.Jackpot] = new List<string>() { "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__jackpotTrigger.json", },
-                [SpinDataType.BigWin] = new List<string>()
-                {
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__bigWin.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__supperWin.json",
-                    "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__megaWin.json",
-                },
-            };
+            [SpinDataType.BonusSpin] = new List<string>() { "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__bonusTrigger.json", "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__jackpotTrigger.json", },
+            [SpinDataType.Jackpot] = new List<string>() { "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__jackpotTrigger.json", },
+            [SpinDataType.BigWin] = new List<string>()
+            {
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__bigWin.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__supperWin.json",
+                "Assets/HotFix/Games/Mock/Resources/g" + GameId + "_real/g" + GameId + "__slot_spin__megaWin.json",
+            },
+        };
 
         private void OnEnable()
         {
@@ -167,33 +170,24 @@ namespace FeiZhouHeiXingXing_3994
             });
         }
 
-        public void ParseSlotSpin(long totalBet, JSONNode res, SBoxJackpotData sBoxJackpotData)
+        public bool ParseSlotSpin(long totalBet, JSONNode res, SBoxJackpotData sBoxJackpotData, bool skipBetDeduct = false)
         {
             ContentModel.Instance.curGameCreatTimeMS = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             if (++MainModel.Instance.gameNumber < 0) MainModel.Instance.gameNumber = 1;
             ContentModel.Instance.response = res.ToString();
             ContentModel.Instance.curReelStripsIndex = "BS";
             ContentModel.Instance.nextReelStripsIndex = "BS";
+            ContentModel.Instance.isFreeSpinTrigger = false;
+            ContentModel.Instance.isSmallGameTrigger = false;
             ContentModel.Instance.baseGameWinCredit = 0;
 
+            bool isCheckGameResult; //校验算法结果是否 前后端一致
             // 判断是否处于免费游戏状态 修改代码
             bool isInFreeSpin = ContentModel.Instance.FreeSpinPlayTimes < ContentModel.Instance.FreeSpinTotalTimes;
-
             int openType = (int)res["OpenType"];
-
-            if (ContentModel.Instance.PendingFreeSpinReconnectValidation)
-            {
-                ContentModel.Instance.PendingFreeSpinReconnectValidation = false;
-                bool expectGiveSpin = ContentModel.Instance.FreeSpinTotalTimes > 0 && ContentModel.Instance.FreeSpinPlayTimes < ContentModel.Instance.FreeSpinTotalTimes;
-                if (expectGiveSpin && openType != (int)OpenType.OT_Give)
-                {
-                    DebugUtils.LogError($"[G3994] 免费局重连校验失败：预期赠送局 OpenType={(int)OpenType.OT_Give}，实际={openType}。已清除本地快照并回退主游戏。");
-                    FreeSpinSessionStoreG3994.Clear(SBoxModel.Instance.pid);
-                    FreeSpinSessionStoreG3994.ResetContentModelFreeStateToBaseGame();
-                }
-            }
-
+            bool inFreeGive = openType == (int)OpenType.OT_Give; //算法赠送局
             int resultType = (int)res["ResultType"];
+            bool isTriggerResult = openType == (int)OpenType.OT_Normal && resultType == (int)ResultType.RT_FreeWin;
             int lineNum = (int)res["lineNum"];
             int totalWin = (int)res["TotalBet"];
             int bonusBet = (int)res["BonusBet"];
@@ -207,6 +201,17 @@ namespace FeiZhouHeiXingXing_3994
             int totalLineWin = 0;
             List<SymbolWin> winList = new List<SymbolWin>();
             JackpotRes jpGameRes = new JackpotRes();
+
+            if (ContentModel.Instance.PendingFreeSpinReconnectValidation)
+            {
+                ContentModel.Instance.PendingFreeSpinReconnectValidation = false;
+                bool expectGiveSpin = ContentModel.Instance.FreeSpinTotalTimes > 0 && ContentModel.Instance.FreeSpinPlayTimes < ContentModel.Instance.FreeSpinTotalTimes;
+                if (expectGiveSpin && openType != (int)OpenType.OT_Give && !isTriggerResult)
+                {
+                    DebugUtils.LogError($"[G3994] 免费重连校验失败：预期赠送局 OpenType={(int)OpenType.OT_Give}，实际={openType}。已清除免费重连并回退主游戏。");
+                    FreeSpinSessionStoreG3994.FinishAndClearAll();
+                }
+            }
 
             //判断普通奖
             for (int row = 0; row < rows; row++)
@@ -261,116 +266,154 @@ namespace FeiZhouHeiXingXing_3994
             ContentModel.Instance.winList = winList;
             ContentModel.Instance.baseGameWinCredit = totalLineWin;
             //检查算法结果
-            CheckGameResult(strDeckRowCol, totalWin, isInFreeSpin);
+            isCheckGameResult = CheckGameResult(strDeckRowCol, totalWin, isInFreeSpin);
 
-            //判断彩金
-            bool isJackpotMajor = sBoxJackpotData == null
-                ? false
-                : (sBoxJackpotData.Lottery != null && sBoxJackpotData.Lottery.Length > 0
-                    ? sBoxJackpotData.Lottery[0] == 1
-                    : false);
-            bool isJackpotMinor = sBoxJackpotData == null
-                ? false
-                : (sBoxJackpotData.Lottery != null && sBoxJackpotData.Lottery.Length > 1
-                    ? sBoxJackpotData.Lottery[1] == 1
-                    : false);
-            bool isJackpotMini = sBoxJackpotData == null
-                ? false
-                : (sBoxJackpotData.Lottery != null && sBoxJackpotData.Lottery.Length > 2
-                    ? sBoxJackpotData.Lottery[2] == 1
-                    : false);
+            //优先以算法是否为赠送局为主
+            if (isInFreeSpin && !inFreeGive && !isTriggerResult)
+            {
+                DebugUtils.LogError($"[G3993] 算法已结束赠送 OpenType={openType}，本地剩余 {ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes}。按算法结束免费。");
+                ContentModel.Instance.curReelStripsIndex = "BS";
+                ContentModel.Instance.nextReelStripsIndex = "BS";
+                ContentModel.Instance.isFreeSpinFinish = true;
+                ContentModel.Instance.ShowFreeSpinRemainTime = 0;
+                ContentModel.Instance.PendingAlgoFreeSettle = false;
+            }
 
-            jpGameRes.curJackpotMajor = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 0
-                ? sBoxJackpotData.JackpotOut[0]
-                : 0;
-            jpGameRes.curJackpotMinior = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 1
-                ? sBoxJackpotData.JackpotOut[1]
-                : 0;
-            jpGameRes.curJackpotMini = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 2
-                ? sBoxJackpotData.JackpotOut[2]
-                : 0;
+            //获取本地彩金
+            jpGameRes.curJackpotMajor = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 0 ? sBoxJackpotData.JackpotOut[0] : 0;
+            jpGameRes.curJackpotMinior = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 1 ? sBoxJackpotData.JackpotOut[1] : 0;
+            jpGameRes.curJackpotMini = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 2 ? sBoxJackpotData.JackpotOut[2] : 0;
             ContentModel.Instance.JpGameRes = jpGameRes;
 
-            if (isJackpotMajor)
-            {
-                int winCredit = (int)res["num"];
-                jpGameRes.jpWinLst.Add(new JackpotWinInfo() { name = "major", id = 1, winCredit = sBoxJackpotData.Jackpotlottery[1], whenCredit = sBoxJackpotData.JackpotOld[1], curCredit = sBoxJackpotData.JackpotOut[1], });
-            }
+            #region 原来的彩金逻辑
 
-            if (isJackpotMinor)
-            {
-                int winCredit = (int)res["num"];
-                jpGameRes.jpWinLst.Add(new JackpotWinInfo() { name = "minor", id = 1, winCredit = sBoxJackpotData.Jackpotlottery[1], whenCredit = sBoxJackpotData.JackpotOld[1], curCredit = sBoxJackpotData.JackpotOut[1], });
-            }
+            // //判断彩金
+            // bool isJackpotMajor = sBoxJackpotData == null
+            //     ? false
+            //     : (sBoxJackpotData.Lottery != null && sBoxJackpotData.Lottery.Length > 0
+            //         ? sBoxJackpotData.Lottery[0] == 1
+            //         : false);
+            // bool isJackpotMinor = sBoxJackpotData == null
+            //     ? false
+            //     : (sBoxJackpotData.Lottery != null && sBoxJackpotData.Lottery.Length > 1
+            //         ? sBoxJackpotData.Lottery[1] == 1
+            //         : false);
+            // bool isJackpotMini = sBoxJackpotData == null
+            //     ? false
+            //     : (sBoxJackpotData.Lottery != null && sBoxJackpotData.Lottery.Length > 2
+            //         ? sBoxJackpotData.Lottery[2] == 1
+            //         : false);
+            //
+            // jpGameRes.curJackpotMajor = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 0
+            //     ? sBoxJackpotData.JackpotOut[0]
+            //     : 0;
+            // jpGameRes.curJackpotMinior = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 1
+            //     ? sBoxJackpotData.JackpotOut[1]
+            //     : 0;
+            // jpGameRes.curJackpotMini = sBoxJackpotData != null && sBoxJackpotData.JackpotOut.Length >= 2
+            //     ? sBoxJackpotData.JackpotOut[2]
+            //     : 0;
+            // ContentModel.Instance.JpGameRes = jpGameRes;
+            //
+            // if (isJackpotMajor)
+            // {
+            //     int winCredit = (int)res["num"];
+            //     jpGameRes.jpWinLst.Add(new JackpotWinInfo() { name = "major", id = 1, winCredit = sBoxJackpotData.Jackpotlottery[1], whenCredit = sBoxJackpotData.JackpotOld[1], curCredit = sBoxJackpotData.JackpotOut[1], });
+            // }
+            //
+            // if (isJackpotMinor)
+            // {
+            //     int winCredit = (int)res["num"];
+            //     jpGameRes.jpWinLst.Add(new JackpotWinInfo() { name = "minor", id = 1, winCredit = sBoxJackpotData.Jackpotlottery[1], whenCredit = sBoxJackpotData.JackpotOld[1], curCredit = sBoxJackpotData.JackpotOut[1], });
+            // }
+            //
+            // if (isJackpotMini)
+            // {
+            //     int winCredit = (int)res["num"];
+            //     jpGameRes.jpWinLst.Add(new JackpotWinInfo() { name = "mini", id = 1, winCredit = sBoxJackpotData.Jackpotlottery[2], whenCredit = sBoxJackpotData.JackpotOld[2], curCredit = sBoxJackpotData.JackpotOut[2], });
+            // }
 
-            if (isJackpotMini)
-            {
-                int winCredit = (int)res["num"];
-                jpGameRes.jpWinLst.Add(new JackpotWinInfo() { name = "mini", id = 1, winCredit = sBoxJackpotData.Jackpotlottery[2], whenCredit = sBoxJackpotData.JackpotOld[2], curCredit = sBoxJackpotData.JackpotOut[2], });
-            }
+            #endregion
 
             List<int> deckRowCol = SlotTool.GetDeckRowCol(strDeckRowCol);
-            int wild = CustomModel.Instance.symbolNumber[9];
-            int scatter = CustomModel.Instance.symbolNumber[10];
             const int bonus = 11;
 
-            //判断免费奖
-            if (CustomModel.Instance.FreeGameConfig.IsHasFreeGame && !CustomModel.Instance.FreeGameConfig.IsScatterInLine)
+            //判断赠送局：以算法 为准，不以本地剩余次数为准。
+            if (inFreeGive)
             {
-                int scatterCount = 0;
-                bool isFree = false;
-                int freeTime = 0;
-                for (int i = 0; i < wheelChessNum; ++i)
-                {
-                    if (deckRowCol[i] == scatter)
-                    {
-                        scatterCount += 1;
-                    }
-                }
-
-                for (int i = 0; i < CustomModel.Instance.FreeGameConfig.Make2FreeGameCount.Length; ++i)
-                {
-                    if (scatterCount < CustomModel.Instance.FreeGameConfig.Make2FreeGameCount[i])
-                        continue;
-
-                    isFree = true;
-                    freeTime = CustomModel.Instance.FreeGameConfig.FreeGameTime[i];
-                }
-
-                if (resultType == (int)ResultType.RT_FreeWin && isFree && (freeTime == (int)res["TotalFreeTime"]))
-                {
-                    int totalFreeTime = (int)res["TotalFreeTime"];
-                    ContentModel.Instance.curReelStripsIndex = "BS";
-                    ContentModel.Instance.nextReelStripsIndex = "FS";
-                    ContentModel.Instance.isFreeSpinTrigger = true;
-                    ContentModel.Instance.FreeSpinTotalTimes = totalFreeTime;
-                    ContentModel.Instance.FreeSpinPlayTimes = 0;
-                    ContentModel.Instance.freeSpinTotalWinCoins = 0;
-
-                    // 立即更新剩余次数显示 修改代码
-                    ContentModel.Instance.ShowFreeSpinRemainTime = totalFreeTime;
-                }
-            }
-
-            // 判断赠送局
-            if (isInFreeSpin)
-            {
-                // 验证OpenType是否为赠送局
-                if (openType != (int)OpenType.OT_Give)
-                    DebugUtils.LogError($"[G3997][CheckOpenType] 校验不一致，当前处于免费游戏但OpenType={openType}");
-
                 ContentModel.Instance.curReelStripsIndex = "FS";
                 ContentModel.Instance.FreeSpinPlayTimes += 1;
                 ContentModel.Instance.freeSpinTotalWinCoins += totalLineWin;
-
-                // 更新剩余次数显示
                 ContentModel.Instance.ShowFreeSpinRemainTime = ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes;
-                // 判断是否是最后一局免费游戏
-                ContentModel.Instance.nextReelStripsIndex =
-                    ContentModel.Instance.FreeSpinPlayTimes == ContentModel.Instance.FreeSpinTotalTimes ? "BS" : "FS";
-                // 判断免费游戏结束
+                ContentModel.Instance.PendingAlgoFreeSettle = true;
+                ContentModel.Instance.nextReelStripsIndex = ContentModel.Instance.FreeSpinTotalTimes == ContentModel.Instance.FreeSpinPlayTimes ? "BS" : "FS";
                 ContentModel.Instance.isFreeSpinFinish = ContentModel.Instance.curReelStripsIndex == "FS" && ContentModel.Instance.nextReelStripsIndex == "BS";
             }
+            else
+            {
+                int scatter = CustomModel.Instance.symbolNumber[10];
+                //判断免费奖
+                if (CustomModel.Instance.FreeGameConfig.IsHasFreeGame && !CustomModel.Instance.FreeGameConfig.IsScatterInLine)
+                {
+                    int scatterCount = 0;
+                    bool isFree = false;
+                    int freeTime = 0;
+                    for (int i = 0; i < wheelChessNum; ++i)
+                    {
+                        if (deckRowCol[i] == scatter)
+                        {
+                            scatterCount += 1;
+                        }
+                    }
+
+                    for (int i = 0; i < CustomModel.Instance.FreeGameConfig.Make2FreeGameCount.Length; ++i)
+                    {
+                        if (scatterCount < CustomModel.Instance.FreeGameConfig.Make2FreeGameCount[i])
+                            continue;
+
+                        isFree = true;
+                        freeTime = CustomModel.Instance.FreeGameConfig.FreeGameTime[i];
+                    }
+
+                    if (resultType == (int)ResultType.RT_FreeWin && isFree && (freeTime == (int)res["TotalFreeTime"]))
+                    {
+                        int totalFreeTime = (int)res["TotalFreeTime"];
+                        ContentModel.Instance.curReelStripsIndex = "BS";
+                        ContentModel.Instance.nextReelStripsIndex = "FS";
+                        ContentModel.Instance.isFreeSpinTrigger = true;
+                        ContentModel.Instance.FreeSpinTotalTimes = totalFreeTime;
+                        ContentModel.Instance.FreeSpinPlayTimes = 0;
+                        ContentModel.Instance.freeSpinTotalWinCoins = 0;
+
+                        // 立即更新剩余次数显示 修改代码
+                        ContentModel.Instance.ShowFreeSpinRemainTime = totalFreeTime;
+                    }
+                }
+            }
+
+            #region 原来的免费赠送局的逻辑
+
+            // // 判断赠送局
+            // if (isInFreeSpin)
+            // {
+            //     // 验证OpenType是否为赠送局
+            //     if (openType != (int)OpenType.OT_Give)
+            //         DebugUtils.LogError($"[G3997][CheckOpenType] 校验不一致，当前处于免费游戏但OpenType={openType}");
+            //
+            //     ContentModel.Instance.curReelStripsIndex = "FS";
+            //     ContentModel.Instance.FreeSpinPlayTimes += 1;
+            //     ContentModel.Instance.freeSpinTotalWinCoins += totalLineWin;
+            //
+            //     // 更新剩余次数显示
+            //     ContentModel.Instance.ShowFreeSpinRemainTime = ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes;
+            //     // 判断是否是最后一局免费游戏
+            //     ContentModel.Instance.nextReelStripsIndex =
+            //         ContentModel.Instance.FreeSpinPlayTimes == ContentModel.Instance.FreeSpinTotalTimes ? "BS" : "FS";
+            //     // 判断免费游戏结束
+            //     ContentModel.Instance.isFreeSpinFinish = ContentModel.Instance.curReelStripsIndex == "FS" && ContentModel.Instance.nextReelStripsIndex == "BS";
+            // }
+
+            #endregion
 
             // 判断大奖
             if (CustomModel.Instance.BonusGameConfig.IsHasBonusGame && !CustomModel.Instance.BonusGameConfig.IsBonusInLine)
@@ -424,20 +467,27 @@ namespace FeiZhouHeiXingXing_3994
 
             //赢分
             long creditAfter = 0, creditBefore = MainBlackboardController.Instance.myRealCredit;
+            // 未确认重连、本把已扣过，或免费流程里重发的触发盘，都不再减押注。
+            bool triggerAlreadyCharged = isTriggerResult && ContentModel.Instance.gameState == GameState.FreeSpin;
+            long betCost = (skipBetDeduct || triggerAlreadyCharged) ? 0 : totalBet; // 由betCost来替代后续的totalBet
             if (ContentModel.Instance.isSmallGameTrigger)
-                creditAfter = creditBefore + ContentModel.Instance.smallGameWinCredit - totalBet + totalLineWin;
+                creditAfter = creditBefore + ContentModel.Instance.smallGameWinCredit - betCost + totalLineWin;
             else if (ContentModel.Instance.isFreeSpinTrigger || ContentModel.Instance.isFreeSpin)
             {
                 // 免费游戏只有第一次需要扣积分
                 if (ContentModel.Instance.FreeSpinPlayTimes == 0)
-                    creditAfter = creditBefore + totalLineWin - totalBet;
+                    creditAfter = creditBefore + totalLineWin - betCost;
                 else
                     creditAfter = creditBefore + totalLineWin;
             }
             else if (!ContentModel.Instance.isFreeSpinTrigger && !ContentModel.Instance.isFreeSpin)
-                creditAfter = creditBefore - totalBet + totalLineWin;
+                creditAfter = creditBefore - betCost + totalLineWin;
 
             ContentModel.Instance.isReelsSlowMotion = true;
+
+            string machineId = string.IsNullOrEmpty(SBoxModel.Instance.MachineId) ? "00000000" : SBoxModel.Instance.MachineId;
+            string algorithmVer = string.IsNullOrEmpty(SBoxModel.Instance.AlgorithmVer) ? "0_0_0" : SBoxModel.Instance.AlgorithmVer.Replace(".", "_");
+            ContentModel.Instance.curGameGuid = $"{MainModel.Instance.gameID}-{ContentModel.Instance.curGameCreatTimeMS}-{machineId}-A{algorithmVer}";
 
             // 记录游戏数据到数据库（与上方分支结算的 creditBefore/creditAfter 一致）
             Record(totalBet, res, creditBefore, creditAfter);
@@ -446,10 +496,24 @@ namespace FeiZhouHeiXingXing_3994
             DebugUtils.Log(
                 $"押注前分数：creditBefore = {creditBefore} 押注分数：{totalBet} 押注后分数:  afterBetCredit = {creditAfter}  totalWin={totalLineWin * MainModel.Instance.contentMD.betmultiple}    玩家真实金币={creditAfter}");
 
-            FreeSpinSessionStoreG3994.TryPersistOrClearSession();
+            // FreeSpinSessionStoreG3994.TryPersistOrClearSession();
+            return isCheckGameResult;
         }
 
-        private void CheckGameResult(string strDeckRowCol, int totalWin, bool isInFreeSpin)
+        /// <summary> 用彩金贡献回包刷新 Major、Minor、Mini 的当前池子。 </summary>
+        public void ApplyJackpotContribution(SBoxJackpotData sboxJackpotData)
+        {
+            if (sboxJackpotData?.JackpotOut == null)
+                return;
+
+            JackpotRes jpGameRes = ContentModel.Instance.JpGameRes ?? new JackpotRes();
+            jpGameRes.curJackpotMajor = sboxJackpotData.JackpotOut.Length > 0 ? sboxJackpotData.JackpotOut[0] : 0;
+            jpGameRes.curJackpotMinior = sboxJackpotData.JackpotOut.Length > 1 ? sboxJackpotData.JackpotOut[1] : 0;
+            jpGameRes.curJackpotMini = sboxJackpotData.JackpotOut.Length > 2 ? sboxJackpotData.JackpotOut[2] : 0;
+            ContentModel.Instance.JpGameRes = jpGameRes;
+        }
+
+        private bool CheckGameResult(string strDeckRowCol, int totalWin, bool isInFreeSpin)
         {
             // 解析本局游戏
             List<List<int>> deckColRow = isInFreeSpin ? GetDeckColRow(strDeckRowCol) : SlotTool.GetDeckColRow03(strDeckRowCol);
@@ -466,7 +530,7 @@ namespace FeiZhouHeiXingXing_3994
             if (deckColRow == null || deckColRow.Count == 0 || winLinesRule == null || payTable == null)
             {
                 DebugUtils.LogError("[G3994][CheckGameResult] 数据为空，无法校验中奖结果。");
-                return;
+                return false;
             }
 
             //判断中奖线,遍历每一条支付线
@@ -527,9 +591,15 @@ namespace FeiZhouHeiXingXing_3994
 
             int diff = Math.Abs(calcTotalWin - totalWin); // 计算本地校验值与算法差值
             if (diff != 0)
+            {
                 DebugUtils.LogError($"[G3994][CheckGameResult] 中奖校验不一致，算法回包={totalWin}，本地计算={calcTotalWin}");
+                return false;
+            }
             else
+            {
                 DebugUtils.Log($"[G3994][CheckGameResult] 校验通过，TotalWin={totalWin}");
+                return true;
+            }
         }
 
         private int GetLineOdds(int symbolType, int hitCount)
@@ -568,9 +638,7 @@ namespace FeiZhouHeiXingXing_3994
             gameSceneData.reportId = MainModel.Instance.reportId;
             gameSceneData.timeS = ContentModel.Instance.curGameCreatTimeMS / 1000;
             gameSceneData.gameNumber = MainModel.Instance.gameNumber;
-            gameSceneData.gameNumberFreeSpinTrigger = ContentModel.Instance.isFreeSpin
-                ? ContentModel.Instance.gameNumberFreeSpinTrigger
-                : 0;
+            gameSceneData.gameNumberFreeSpinTrigger = ContentModel.Instance.isFreeSpin ? ContentModel.Instance.gameNumberFreeSpinTrigger : 0;
             gameSceneData.isFreeSpin = ContentModel.Instance.isFreeSpin;
             gameSceneData.freeSpinAddNum = ContentModel.Instance.freeSpinAddNum;
             gameSceneData.curStripsIndex = ContentModel.Instance.curReelStripsIndex;

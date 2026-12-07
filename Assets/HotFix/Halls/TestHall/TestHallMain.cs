@@ -19,6 +19,8 @@ namespace TestHall
 
         static readonly Dictionary<int, string> GameDisplayNames = new Dictionary<int, string>
         {
+            [3992] = "财神发发发",
+            
             [3993] = "美洲黑豹",
             [3994] = "非洲黑猩猩",
             [3995] = "火焰公牛",

@@ -273,6 +273,7 @@
     <component id="ikdh88" name="Bonus_OnceButton.xml" path="/moudules/pageGameMain/Bonus_SlotMachine/" exported="true"/>
     <component id="ikdh89" name="anchorIdleObj.xml" path="/moudules/pageGameMain/Bonus_SlotMachine/" exported="true"/>
     <component id="ikdh8a" name="bonusClickBtn.xml" path="/moudules/pageGameMain/Bonus_SlotMachine/"/>
+    <component id="fe1w8b" name="anchorBonusCollect.xml" path="/components/common/" exported="true"/>
   </resources>
   <publish name="" path="../../Assets\GameRes\Games\Cai Shen Fa Fa Fa 3992\FGUIs" packageCount="2"/>
 </packageDescription>

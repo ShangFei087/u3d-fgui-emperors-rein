@@ -19,10 +19,19 @@ namespace CaiShenFaFaFa_3992
         public string borderEffect => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/Border/JackpotFrame.prefab";
 
         public string BonusGameCoinSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
-        
-        public string BonusGameMiniSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
-        public string BonusGameMinorSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
-        public string BonusGameMajorSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/CoinSpine.prefab";
+        public string BonusGameMiniSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/MiniSpine.prefab";
+        public string BonusGameMinorSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/MinorSpine.prefab";
+        public string BonusGameMajorSpine => "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/BonusGame/MajorSpine.prefab";
+
+        public string GetJackpotPrefab(int jpType)
+        {
+            return jpType switch
+            {
+                1 => BonusGameMinorSpine,
+                2 => BonusGameMiniSpine,
+                _ => BonusGameMajorSpine
+            };
+        }
 
         public string[] payTable => new[] { "ui://CaiShenFaFaFa/payTable1", "ui://CaiShenFaFaFa/payTable2", "ui://CaiShenFaFaFa/payTable3", "ui://CaiShenFaFaFa/payTable4", "ui://CaiShenFaFaFa/payTable5" };
 
@@ -39,7 +48,7 @@ namespace CaiShenFaFaFa_3992
             { "6", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym07_lu.prefab" },
             { "7", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym08_cs.prefab" },
             { "8", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym09_yin.prefab" },
-            { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym10_jin.prefab" },// 免费游戏中拓展的Wild图标
+            { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym10_jin.prefab" }, // 免费游戏中拓展的Wild图标
             { "10", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym11_scatter.prefab" },
             { "11", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym12_bonus.prefab" },
         };
@@ -54,8 +63,8 @@ namespace CaiShenFaFaFa_3992
             { "5", "ui://CaiShenFaFaFa/ng_sym06_nv" },
             { "6", "ui://CaiShenFaFaFa/ng_sym07_lu" },
             { "7", "ui://CaiShenFaFaFa/ng_sym08_cs" },
-            { "8", "ui://CaiShenFaFaFa/ng_sym09_yin" },// 普通游戏 Wild
-            { "9", "ui://CaiShenFaFaFa/ng_sym10_jin" },// 免费游戏 Wild
+            { "8", "ui://CaiShenFaFaFa/ng_sym09_yin" }, // 普通游戏 Wild
+            { "9", "ui://CaiShenFaFaFa/ng_sym10_jin" }, // 免费游戏 Wild
             { "10", "ui://CaiShenFaFaFa/ng_sym11_scatter" },
             { "11", "ui://CaiShenFaFaFa/ng_sym12_bonus" },
         };
@@ -99,6 +108,7 @@ namespace CaiShenFaFaFa_3992
                 1, 2, 2, 2, 1
             },
         };
+
         public List<WinMultiple> winLevelMultiple { get; set; } = new List<WinMultiple>() { new WinMultiple("BIG", 5), new WinMultiple("HUGE", 10), new WinMultiple("MASSIVE", 20), };
 
         public List<PayTableSymbolInfo> payTableSymbolWin { get; set; } = new List<PayTableSymbolInfo>()
@@ -147,10 +157,10 @@ namespace CaiShenFaFaFa_3992
             {
                 symbol = 10, x5 = 0, x4 = 0, x3 = 0,
             },
-            new PayTableSymbolInfo() // Bonus
-            {
-                symbol = 11, x5 = 0, x4 = 0, x3 = 0,
-            },
+            // new PayTableSymbolInfo() // Bonus
+            // {
+            //     symbol = 11, x5 = 0, x4 = 0, x3 = 0,
+            // },
         };
 
         public FreeGameConfig FreeGameConfig { get; } = new FreeGameConfig()
