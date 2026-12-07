@@ -1,0 +1,14 @@
+info size=70 resizable=true colored=false
+char id=48 img=ojfn00 xoffset=0 yoffset=0 xadvance=70
+char id=49 img=ojfn01 xoffset=0 yoffset=0 xadvance=70
+char id=50 img=ojfn02 xoffset=0 yoffset=0 xadvance=70
+char id=51 img=ojfn03 xoffset=0 yoffset=0 xadvance=70
+char id=52 img=ojfn04 xoffset=0 yoffset=0 xadvance=70
+char id=53 img=ojfn05 xoffset=0 yoffset=0 xadvance=70
+char id=54 img=ojfn06 xoffset=0 yoffset=0 xadvance=70
+char id=55 img=ojfn07 xoffset=0 yoffset=0 xadvance=70
+char id=56 img=ojfn08 xoffset=0 yoffset=0 xadvance=70
+char id=57 img=ojfn09 xoffset=0 yoffset=0 xadvance=70
+char id=36 img=ojfndr xoffset=0 yoffset=0 xadvance=70
+char id=44 img=ojfncm xoffset=0 yoffset=0 xadvance=40
+char id=46 img=ojfndt xoffset=0 yoffset=0 xadvance=40

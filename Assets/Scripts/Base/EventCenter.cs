@@ -169,7 +169,7 @@ public class EventCenter
     public void EventTrigger02<T>(string name, T info)
     {
 
-#if UNITY_EDITOR || true
+#if UNITY_EDITOR
         try
         {
             string data = typeof(T).IsClass ? JsonConvert.SerializeObject(info) : $"{info}";
@@ -220,7 +220,7 @@ public class EventCenter
     public void EventTrigger<T>(string name, T info)
     {
 
-#if UNITY_EDITOR || true
+#if UNITY_EDITOR
         try
         {
             string data = typeof(T).IsClass ? JsonConvert.SerializeObject(info) : $"{info}";

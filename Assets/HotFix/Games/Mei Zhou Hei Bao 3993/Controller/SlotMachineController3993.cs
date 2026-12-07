@@ -30,6 +30,9 @@ namespace MeiZhouHeiBao_3993
 
             this.column = CustomModel.Instance.column;
             this.row = CustomModel.Instance.row;
+            _columnSymbols = new List<int>[this.column];
+            for (int i = 0; i < this.column; i++)
+                _columnSymbols[i] = new List<int>(this.row);
 
             Transform tfmReels = transform.Find("Reels");
             reels = new List<ReelBase>();
@@ -192,6 +195,63 @@ namespace MeiZhouHeiBao_3993
             yield return StartTurnReels();
 
             finishCallback?.Invoke();
+        }
+
+        List<int>[] _columnSymbols;
+
+        /// <summary>用已填好的行优先盘面驱动滚轮，不再把盘面字符串拆三次。</summary>
+        public IEnumerator TurnFromMatrix(bool stopImmediately, Action finishCallback = null)
+        {
+            ClearBonusScoreBinds();
+            SkipWinLine(false);
+            FillReelsFromMatrix(ContentModel.Instance.matrix);
+            if (stopImmediately)
+            {
+                yield return ReelsToStopOrTurnOnce(null);
+                finishCallback?.Invoke();
+            }
+            else
+            {
+                yield return StartTurnReels();
+                finishCallback?.Invoke();
+            }
+        }
+
+        void FillReelsFromMatrix(int[] matrix)
+        {
+            if (_columnSymbols == null || _columnSymbols.Length != this.column)
+            {
+                _columnSymbols = new List<int>[this.column];
+                for (int i = 0; i < this.column; i++)
+                    _columnSymbols[i] = new List<int>(this.row);
+            }
+
+            if (freeIconCols.Count > 0) freeIconCols.Clear();
+            if (jackpotIconCols.Count > 0) jackpotIconCols.Clear();
+
+            for (int col = 0; col < this.column; col++)
+            {
+                List<int> colLst = _columnSymbols[col];
+                colLst.Clear();
+                for (int r = 0; r < this.row; r++)
+                {
+                    int index = r * this.column + col;
+                    int syb = matrix != null && index < matrix.Length ? matrix[index] : 0;
+                    if (syb == ScatterSymbolId)
+                    {
+                        if (freeIconCols.Count == 0 || freeIconCols[freeIconCols.Count - 1] != col)
+                            freeIconCols.Add(col);
+                    }
+                    else if (syb == BonusSymbolId)
+                    {
+                        jackpotIconCols.Add(col);
+                    }
+
+                    colLst.Add(syb);
+                }
+
+                reels[col].SetResult(colLst);
+            }
         }
 
         private readonly List<int> freeIconCols = new List<int>();

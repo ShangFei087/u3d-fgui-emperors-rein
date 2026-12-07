@@ -15,7 +15,8 @@ namespace PusherEmperorsRein
         protected void Awake()
         {
             receiveOvertimeS = 30.0f;
-            isDebugLog = true;
+            // 打开后每把开奖、贡献、20102 都会把整包 JSON 序列化进日志。
+            isDebugLog = false;
             prefix = "【SBox】";
         }
 

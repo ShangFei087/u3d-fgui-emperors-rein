@@ -11,7 +11,9 @@ namespace MeiZhouHeiBao_3993
 
         public override void SetSymbolImage(int symbolNumber, bool needNativeSize = false)
         {
-            base.SetSymbolImage(symbolNumber, needNativeSize);
+            number = symbolNumber;
+            if (imgBase != null)
+                imgBase.url = CustomModel.GetSymbolIconUrl(symbolNumber);
             if (symbolNumber != WildId || imgBase == null)
                 return;
             if (!ContentModel.Instance.isFreeSpin)

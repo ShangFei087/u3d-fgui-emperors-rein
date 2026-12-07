@@ -123,12 +123,14 @@ namespace MeiZhouHeiBao_3993
             string key = BuildKey();
             var cm = ContentModel.Instance;
 
-            //判断是否保存免费奖
-            if (ShouldClearSession() || !ShouldPersistSession())
+            // 普通局没有免费档。每把都删库、打日志会把内存慢慢顶高。
+            if (!ShouldPersistSession())
             {
-                //清除免费数据
-                SQLitePlayerPrefs03.Instance.DeleteKey(key);
-                DebugUtils.Log($"[G3993] 已清除免费重连 playTimes={cm.freeSpinPlayTimes}/{cm.freeSpinTotalTimes} next={cm.nextReelStripsIndex} pendingSettle={cm.PendingAlgoFreeSettle}");
+                if (ShouldClearSession())
+                {
+                    SQLitePlayerPrefs03.Instance.DeleteKey(key);
+                    DebugUtils.Log($"[G3993] 已清除免费重连 playTimes={cm.freeSpinPlayTimes}/{cm.freeSpinTotalTimes} next={cm.nextReelStripsIndex} pendingSettle={cm.PendingAlgoFreeSettle}");
+                }
                 onComplete?.Invoke(true);
                 return;
             }
