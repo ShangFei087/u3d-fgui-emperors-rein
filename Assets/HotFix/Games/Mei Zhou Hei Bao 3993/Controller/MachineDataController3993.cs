@@ -7,6 +7,7 @@ using SlotMaker;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 
@@ -20,7 +21,9 @@ namespace MeiZhouHeiBao_3993
         BigWin,
         FreeSpin,
         BonusSpin,
-        JP1, JP2, JP3,
+        JP1,
+        JP2,
+        JP3,
     }
 
     public class MachineDataController3993 : MonoSingleton<MachineDataController3993>
@@ -43,6 +46,8 @@ namespace MeiZhouHeiBao_3993
         }
 
         private const int GameId = 3993;
+        static readonly StringBuilder _deckBuilder = new StringBuilder(48);
+        readonly int[] _checkMatrix = new int[15];
         private SpinDataType _nextSpinType = SpinDataType.None;
         private Queue<string> _currentDataQueue = new Queue<string>();
 
@@ -317,8 +322,8 @@ namespace MeiZhouHeiBao_3993
         public bool ParseSlotSpin(long totalBet, JSONNode res, SBoxJackpotData sboxJackpotData, bool skipBetDeduct = false)
         {
             ContentModel.Instance.curGameCreatTimeMS = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            ContentModel.Instance.curGameGuid = null;
             if (++MainModel.Instance.gameNumber < 0) MainModel.Instance.gameNumber = 1;
-            ContentModel.Instance.response = res.ToString();
             ContentModel.Instance.curReelStripsIndex = "BS";
             ContentModel.Instance.nextReelStripsIndex = "BS";
             ContentModel.Instance.isFreeSpinTrigger = false;
@@ -334,13 +339,18 @@ namespace MeiZhouHeiBao_3993
             int cols = CustomModel.Instance.column; // 5列
             int wheelChessNum = rows * cols; //矩阵数量
             bool isCheckGameResult; //校验算法结果是否 前后端一致
-            ContentModel.Instance.BonusData = new int[wheelChessNum]; //大奖数据
-            int[] wildData = new int[wheelChessNum]; //wild数据
-            string strDeckRowCol = "";  //矩阵数据
+            int[] bonusData = EnsureBuffer(ContentModel.Instance.BonusData, wheelChessNum);
+            ContentModel.Instance.BonusData = bonusData;
+            int[] wildData = EnsureBuffer(ContentModel.Instance.wildData, wheelChessNum);
+            ContentModel.Instance.wildData = wildData;
             int totalLineWin = 0; //线奖总赢
             int lineWin = 0; //单线总赢
-            List<SymbolWin> winList = new List<SymbolWin>(); //单线赢分数据
-            JackpotRes jpGameRes = new JackpotRes(); //本地彩金数据
+            List<SymbolWin> winList = ContentModel.Instance.winList ?? new List<SymbolWin>();
+            winList.Clear();
+            ContentModel.Instance.winList = winList;
+            JackpotRes jpGameRes = ContentModel.Instance.jpGameRes ?? new JackpotRes();
+            jpGameRes.jpWinLst?.Clear();
+            ContentModel.Instance.jpGameRes = jpGameRes;
 
             int openType = (int)res["OpenType"];
             int resultType = (int)res["ResultType"];
@@ -366,26 +376,18 @@ namespace MeiZhouHeiBao_3993
                 }
             }
 
-            //判断普通奖
+            int[] matrix = ContentModel.Instance.matrix;
+            int matrixCount = res["Matrix"] != null ? res["Matrix"].Count : 0;
             for (int row = 0; row < rows; row++)
             {
                 for (int col = 0; col < cols; col++)
                 {
                     int index = row * cols + col;
-                    strDeckRowCol += res["Matrix"][index].Value;
-
-                    if (col < cols - 1)
-                    {
-                        strDeckRowCol += ","; // 列之间用逗号分隔
-                    }
-                }
-
-                if (row < rows - 1)
-                {
-                    strDeckRowCol += "#"; // 行之间用#号分隔
+                    int id = index < matrixCount ? (int)res["Matrix"][index] : 0;
+                    if (index < matrix.Length)
+                        matrix[index] = id;
                 }
             }
-            ContentModel.Instance.strDeckRowCol = strDeckRowCol;
 
             //IDVec 
             for (int i = 0; i < lineNum; i++)
@@ -424,9 +426,6 @@ namespace MeiZhouHeiBao_3993
                 winList.Add(sw);
                 totalLineWin += lineWin;
             }
-            ContentModel.Instance.winList = winList;
-
-            List<int> deckRowCol = SlotTool.GetDeckRowCol(strDeckRowCol);
             bool inFreeGive = openType == (int)OpenType.OT_Give; //算法赠送局
             bool localStillInFree = ContentModel.Instance.freeSpinTotalTimes > 0&& ContentModel.Instance.freeSpinPlayTimes < ContentModel.Instance.freeSpinTotalTimes;//本地赠送局
 
@@ -441,11 +440,11 @@ namespace MeiZhouHeiBao_3993
                 ContentModel.Instance.PendingAlgoFreeSettle = false;
             }
 
-            if (!inFreeGive) TryApplyPantherWin(res, deckRowCol, wheelChessNum);
+            if (!inFreeGive) TryApplyPantherWin(res, matrix, wheelChessNum);
 
             ContentModel.Instance.baseGameWinCredit = totalLineWin + ContentModel.Instance.pantherBonusWin;
             //检查算法结果（免费局按变豹后盘面校验）
-            isCheckGameResult=CheckGameResult(strDeckRowCol, totalwin, inFreeGive);
+            isCheckGameResult = CheckGameResult(matrix, cols, totalwin, inFreeGive);
 
             //获取本地彩金彩金
             jpGameRes.curJackpotMajor = sboxJackpotData != null && sboxJackpotData.JackpotOut.Length >= 0 ? sboxJackpotData.JackpotOut[0] : 0;
@@ -459,7 +458,7 @@ namespace MeiZhouHeiBao_3993
             //判断赠送局：以算法 为准，不以本地剩余次数为准。
             if (inFreeGive)
             {
-                int collectAdd = CustomModel.Instance.CountPanthersAfterUpgrade(strDeckRowCol, ContentModel.Instance.totalPantherSymbolCount);
+                int collectAdd = CustomModel.Instance.CountPanthersOnMatrix(matrix, ContentModel.Instance.totalPantherSymbolCount);
                 if (collectAdd > 0)
                     ContentModel.Instance.totalPantherSymbolCount += collectAdd;
 
@@ -495,13 +494,10 @@ namespace MeiZhouHeiBao_3993
                     int scatterCount = 0;
                     bool isFree = false;
                     int customfreeTime = 0;
-                    for (int i = 0; i < wheelChessNum; ++i)
+                    for (int i = 0; i < wheelChessNum && i < matrix.Length; ++i)
                     {
-                        if (deckRowCol[i] == scatter)
-                        {
+                        if (matrix[i] == scatter)
                             scatterCount += 1;
-                        }
-
                     }
                     for (int i = 0; i < CustomModel.Instance.FreeGameConfig.Make2FreeGameCount.Length; ++i)
                     {
@@ -541,13 +537,10 @@ namespace MeiZhouHeiBao_3993
                     int bonusCount = 0;
                     bool isBonus = false;
 
-                    for (int i = 0; i < wheelChessNum; ++i)
+                    for (int i = 0; i < wheelChessNum && i < matrix.Length; ++i)
                     {
-                        if (deckRowCol[i] == bonus)
-                        {
+                        if (matrix[i] == bonus)
                             bonusCount += 1;
-                        }
-
                     }
 
                     if (bonusCount >= CustomModel.Instance.BonusGameConfig.Make2BonusGameCount)
@@ -600,15 +593,53 @@ namespace MeiZhouHeiBao_3993
                     creditAfter = creditBefore - betCost + totalLineWin + ContentModel.Instance.pantherBonusWin;
             }
 
-            string machineId = string.IsNullOrEmpty(SBoxModel.Instance.MachineId) ? "00000000" : SBoxModel.Instance.MachineId;
-            string algorithmVer = string.IsNullOrEmpty(SBoxModel.Instance.AlgorithmVer) ? "0_0_0" : SBoxModel.Instance.AlgorithmVer.Replace(".", "_");
-            ContentModel.Instance.curGameGuid = $"{MainModel.Instance.gameID}-{ContentModel.Instance.curGameCreatTimeMS}-{machineId}-A{algorithmVer}";
+            bool keepPayload = inFreeGive || ContentModel.Instance.isFreeSpinTrigger || ContentModel.Instance.isSmallGameTrigger;
+            ContentModel.Instance.response = keepPayload ? res.ToString() : null;
+            if (keepPayload)
+                ContentModel.Instance.strDeckRowCol = BuildDeckString();
 
             // 记录游戏数据到数据库
-            Record(totalBet, res);
+            //Record(totalBet, res);
             MainBlackboardController.Instance.SetMyRealCredit(creditAfter);
-            DebugUtils.Log($"押注前分数：creditBefore = {creditBefore} 押注分数：{totalBet} 押注后分数:  afterBetCredit = {creditAfter}  totalWin={totalLineWin * MainModel.Instance.contentMD.betmultiple}");
             return isCheckGameResult;
+        }
+
+        /// <summary>从当前盘面拼出一行字符串。普通局不调用。</summary>
+        string BuildDeckString()
+        {
+            int[] matrix = ContentModel.Instance.matrix;
+            int rows = CustomModel.Instance.row;
+            int cols = CustomModel.Instance.column;
+            _deckBuilder.Clear();
+            for (int row = 0; row < rows; row++)
+            {
+                for (int col = 0; col < cols; col++)
+                {
+                    int index = row * cols + col;
+                    int id = matrix != null && index < matrix.Length ? matrix[index] : 0;
+                    if (col > 0)
+                        _deckBuilder.Append(',');
+                    _deckBuilder.Append(id);
+                }
+
+                if (row < rows - 1)
+                    _deckBuilder.Append('#');
+            }
+
+            return _deckBuilder.ToString();
+        }
+
+        /// <summary>这一把的编号。只有联网彩金或免费压栈要读时才拼。</summary>
+        public string EnsureGameGuid()
+        {
+            ContentModel cm = ContentModel.Instance;
+            if (!string.IsNullOrEmpty(cm.curGameGuid))
+                return cm.curGameGuid;
+
+            string machineId = string.IsNullOrEmpty(SBoxModel.Instance.MachineId) ? "00000000" : SBoxModel.Instance.MachineId;
+            string algorithmVer = string.IsNullOrEmpty(SBoxModel.Instance.AlgorithmVer) ? "0_0_0" : SBoxModel.Instance.AlgorithmVer.Replace(".", "_");
+            cm.curGameGuid = $"{MainModel.Instance.gameID}-{cm.curGameCreatTimeMS}-{machineId}-A{algorithmVer}";
+            return cm.curGameGuid;
         }
 
         /// <summary> 用彩金贡献回包刷新 Major、Minor、Mini 的当前池子。 </summary>
@@ -696,21 +727,29 @@ namespace MeiZhouHeiBao_3993
         }
 
         /// <summary> 普通局黑豹奖。 </summary>
-        private void TryApplyPantherWin(JSONNode res, List<int> deckRowCol, int wheelChessNum)
+        static int[] EnsureBuffer(int[] buffer, int length)
         {
-            if (deckRowCol == null || deckRowCol.Count == 0)
+            if (buffer == null || buffer.Length != length)
+                return new int[length];
+            Array.Clear(buffer, 0, buffer.Length);
+            return buffer;
+        }
+
+        private void TryApplyPantherWin(JSONNode res, int[] matrix, int wheelChessNum)
+        {
+            if (matrix == null || matrix.Length == 0)
                 return;
 
             int pantherId = CustomModel.Instance.symbolNumber[9];
             int bonusId = CustomModel.Instance.symbolNumber[12];
             int pantherCount = 0; //黑豹数量
             int bonusCount = 0; //bonus数量
-            int n = Math.Min(wheelChessNum, deckRowCol.Count);
+            int n = Math.Min(wheelChessNum, matrix.Length);
             for (int i = 0; i < n; i++)
             {
-                if (deckRowCol[i] == pantherId)
+                if (matrix[i] == pantherId)
                     pantherCount++;
-                else if (deckRowCol[i] == bonusId)
+                else if (matrix[i] == bonusId)
                     bonusCount++;
             }
 
@@ -739,13 +778,14 @@ namespace MeiZhouHeiBao_3993
         /// <summary> 把回包 BonusData 抄到 ContentModel，长度按盘面格子数截断。 </summary>
         private static void CopyBonusData(JSONNode res, int wheelChessNum)
         {
-            ContentModel.Instance.BonusData = new int[wheelChessNum];
+            int[] bonusData = EnsureBuffer(ContentModel.Instance.BonusData, wheelChessNum);
+            ContentModel.Instance.BonusData = bonusData;
             if (res["BonusData"] == null)
                 return;
 
             int n = Math.Min(wheelChessNum, res["BonusData"].Count);
             for (int i = 0; i < n; i++)
-                ContentModel.Instance.BonusData[i] = (int)res["BonusData"][i];
+                bonusData[i] = (int)res["BonusData"][i];
         }
 
         /// <summary> 黑豹奖赔率合计，还没乘押注倍数。 </summary>
@@ -788,26 +828,30 @@ namespace MeiZhouHeiBao_3993
         /// <summary>
         //检查算法结果
         /// </summary>
-        private bool CheckGameResult(string strDeckRowCol, int TotalWin, bool inFreeGive)
+        private bool CheckGameResult(int[] matrix, int colCount, int TotalWin, bool inFreeGive)
         {
-            List<List<int>> deckColRow = SlotTool.GetDeckColRow03(strDeckRowCol);
             int wild = CustomModel.Instance.symbolNumber[10];
             int scatter = CustomModel.Instance.symbolNumber[11];
             int bonus = CustomModel.Instance.symbolNumber[12];
-            int colCount = CustomModel.Instance.column;
             int calcTotalWin = 0; // 本地累计的总赢分（用于和服务器回包对比）
             List<List<int>> winLinesRule = CustomModel.Instance.payLines; // 中奖线
             List<PayTableSymbolInfo> payTable = CustomModel.Instance.payTableSymbolWin; // 赔率表
 
-            if (deckColRow == null || deckColRow.Count == 0 || winLinesRule == null || payTable == null)
+            if (matrix == null || matrix.Length == 0 || winLinesRule == null || payTable == null)
             {
                 DebugUtils.LogError("[G3993][CheckGameResult] 数据为空，无法校验中奖结果。");
                 return false;
             }
 
-            // 免费局 Matrix 是变豹前盘面，校验按升级后的黑豹算
+            int[] deck = matrix;
+            // 免费局 Matrix 是变豹前盘面，校验按升级后的黑豹算。副本不改展示盘。
             if (inFreeGive)
-                CustomModel.Instance.ApplyFreePantherUpgrade(deckColRow, ContentModel.Instance.totalPantherSymbolCount);
+            {
+                int n = Math.Min(matrix.Length, _checkMatrix.Length);
+                Array.Copy(matrix, _checkMatrix, n);
+                CustomModel.Instance.ApplyFreePantherUpgrade(_checkMatrix, colCount, ContentModel.Instance.totalPantherSymbolCount);
+                deck = _checkMatrix;
+            }
 
             //判断中奖线,遍历每一条支付线
             for (int i = 0; i < MainModel.Instance.lineNum; ++i)
@@ -818,7 +862,7 @@ namespace MeiZhouHeiBao_3993
                 // 第 1 列在线上的行索引
                 int firstRow = currentLineRule[0];
                 // 线首个图标类型（作为中奖类型）
-                int firstSymbolType = deckColRow[0][firstRow];
+                int firstSymbolType = deck[firstRow * colCount];
                 // 从第 2 列开始累计“连续命中数量”（不含第 1 列）
                 int sameTypeCount = 0;
                 // 从第 2 列开始向右连续判断
@@ -827,7 +871,7 @@ namespace MeiZhouHeiBao_3993
                     // 当前列在线上的行索引
                     int curRow = currentLineRule[n];
                     // 当前列该线位置的图标类型
-                    int currentSymbolType = deckColRow[n][curRow];
+                    int currentSymbolType = deck[curRow * colCount + n];
 
                     // Wild 无法替代 Scatter 或 Bonus
                     if ((firstSymbolType == scatter || firstSymbolType == bonus) && currentSymbolType == firstSymbolType)
@@ -879,11 +923,7 @@ namespace MeiZhouHeiBao_3993
                 DebugUtils.LogError($"[G3993][CheckGameResult] 中奖校验不一致，算法回包={TotalWin}，本地计算={calcTotalWin}");
                 return false;
             }
-            else
-            {
-                DebugUtils.Log($"[G3993][CheckGameResult] 校验通过，TotalWin={TotalWin}");
-                return true;
-            }
+            return true;
         }
 
         /// <summary> 按符号和连中个数查赔率表，返回未乘押注倍数的赔率。 </summary>
@@ -984,7 +1024,7 @@ namespace MeiZhouHeiBao_3993
                 free_curtime= ContentModel.Instance.freeSpinPlayTimes,
                 free_totaltime= ContentModel.Instance.freeSpinTotalTimes,
                 game_id = 3993,
-                game_uid = ContentModel.Instance.curGameGuid,
+                game_uid = EnsureGameGuid(),
                 created_at = ContentModel.Instance.curGameCreatTimeMS,
                 total_bet = totalBet,
                 credit_before = creditBefore,

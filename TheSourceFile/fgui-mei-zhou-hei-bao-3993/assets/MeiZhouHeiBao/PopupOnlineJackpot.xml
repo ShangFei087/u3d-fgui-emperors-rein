@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <controller name="jackpotType" pages="0,grand,1,major,2,minor,3,mini" selected="0">
+    <action type="play_transition" fromPage="" toPage="0" transition=""/>
+  </controller>
+  <displayList>
+    <image id="n1_ojp" name="frameGrand" src="ojfrgr" fileName="images/onlineJackpot/frame_grand.png" xy="29,820" size="1022,280">
+      <gearDisplay controller="jackpotType" pages="0"/>
+    </image>
+    <image id="n2_ojp" name="frameMajor" src="ojfrma" fileName="images/onlineJackpot/frame_major.png" xy="132,844" size="815,232">
+      <gearDisplay controller="jackpotType" pages="1"/>
+    </image>
+    <image id="n3_ojp" name="frameMinor" src="ojfrmi" fileName="images/onlineJackpot/frame_minor.png" xy="247,866" size="585,189">
+      <gearDisplay controller="jackpotType" pages="2"/>
+    </image>
+    <image id="n4_ojp" name="frameMini" src="ojfrmn" fileName="images/onlineJackpot/frame_mini.png" xy="275,870" size="530,181">
+      <gearDisplay controller="jackpotType" pages="3"/>
+    </image>
+    <image id="n5_ojp" name="textGrand" src="ojtxgr" fileName="images/onlineJackpot/text_grand.png" xy="379,770" size="322,142">
+      <gearDisplay controller="jackpotType" pages="0"/>
+    </image>
+    <image id="n6_ojp" name="textMajor" src="ojtxma" fileName="images/onlineJackpot/text_major.png" xy="391,804" size="297,133">
+      <gearDisplay controller="jackpotType" pages="1"/>
+    </image>
+    <image id="n7_ojp" name="textMinor" src="ojtxmi" fileName="images/onlineJackpot/text_minor.png" xy="410,836" size="260,118">
+      <gearDisplay controller="jackpotType" pages="2"/>
+    </image>
+    <image id="n8_ojp" name="textMini" src="ojtxmn" fileName="images/onlineJackpot/text_mini.png" xy="384,840" size="312,112">
+      <gearDisplay controller="jackpotType" pages="3"/>
+    </image>
+    <text id="n9_ojp" name="txtWin" xy="140,951" size="800,90" font="ui://tdk27maeojpfnt" fontSize="70" align="center" vAlign="middle" autoSize="shrink" text="1,000"/>
+    <component id="n10_ojp" name="btnCollect" src="g9kd9t" fileName="components/ButtonCom.xml" xy="312,1140"/>
+  </displayList>
+</component>

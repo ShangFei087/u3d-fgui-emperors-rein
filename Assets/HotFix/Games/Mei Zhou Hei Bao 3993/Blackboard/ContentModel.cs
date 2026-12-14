@@ -38,8 +38,8 @@ namespace MeiZhouHeiBao_3993
 
         public int betIndex { get; set; } = 0;
 
-        /// <summary> 赢线 </summary>
-        public List<SymbolWin> winList;
+        /// <summary> 赢线。每把 Clear 后重填，不每把 new。 </summary>
+        public List<SymbolWin> winList = new List<SymbolWin>();
 
         public GComponent[] goPayTableLst { get; set; } = Array.Empty<GComponent>();
         public GComponent goAnthorPanel { get => _goAnchorPanel; set => _goAnchorPanel = value; }
@@ -69,6 +69,9 @@ namespace MeiZhouHeiBao_3993
 
         /// <summary> 单局结果界面 </summary>
         public string strDeckRowCol;
+
+        /// <summary> 行优先 3×5。解析时原地填写，校验和滚轮共用这一份。 </summary>
+        public readonly int[] matrix = new int[15];
 
         /// <summary> 免费游戏加速框 </summary>
         public bool isFreeSlotTip;
@@ -114,7 +117,7 @@ namespace MeiZhouHeiBao_3993
             if (mul == 2) return "ui://MeiZhouHeiBao/ng_sym07_X2";
             if (mul == 3) return "ui://MeiZhouHeiBao/ng_sym07_X3";
             if (mul == 5) return "ui://MeiZhouHeiBao/ng_sym07_X5";
-            return CustomModel.Instance.symbolIcon["10"];
+            return CustomModel.GetSymbolIconUrl(10);
         }
         public bool isFreeSpin => curReelStripsIndex == "FS";
         public int totalPantherSymbolCount { get => _totalPantherSymbolCount; set => Observer.SetProperty(ref _totalPantherSymbolCount, value); }
@@ -279,6 +282,9 @@ namespace MeiZhouHeiBao_3993
 
         /// <summary> 本局彩金结果 </summary>
         public JackpotRes jpGameRes;
+
+        /// <summary> 大厅联网彩金中奖队列。 </summary>
+        public List<WinJackpotInfo> jpOnlineWin = new List<WinJackpotInfo>();
 
         /// <summary> bonus数据 </summary>
         public Dictionary<int, JSONNode> bonusResult = new Dictionary<int, JSONNode>();
