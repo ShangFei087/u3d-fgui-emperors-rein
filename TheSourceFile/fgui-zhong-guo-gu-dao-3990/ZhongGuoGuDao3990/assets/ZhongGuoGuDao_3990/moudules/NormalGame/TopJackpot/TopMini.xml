@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="402,146">
+  <displayList>
+    <image id="n19_ki6n" name="n19" src="fw2c1a" fileName="images/GameNormal/TopJackpot/ng_bor_mini.png" xy="0,60"/>
+    <image id="n18_ki6n" name="n18" src="fw2c1d" fileName="images/GameNormal/TopJackpot/ng_txt_mini.png" xy="195,45" pivot="0.5,0.5" anchor="true"/>
+    <list id="n21_ntd7" name="reels" xy="58,79" size="416,81" scale="0.7,0.7" layout="row" overflow="scroll" defaultItem="ui://2lyry3xlntd773" align="center" vAlign="middle">
+      <item/>
+    </list>
+  </displayList>
+</component>

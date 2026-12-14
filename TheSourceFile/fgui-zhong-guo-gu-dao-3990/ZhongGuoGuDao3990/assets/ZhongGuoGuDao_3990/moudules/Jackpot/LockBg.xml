@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="866,163">
+  <displayList>
+    <graph id="n71_g9bh" name="mash" xy="0,0" size="866,163" type="rect" lineSize="0" fillColor="#99333333"/>
+    <image id="n72_g9bh" name="n72" src="g9bh4s" fileName="images/GameJackpot/SlotFrame/sg_txt_more to unlock.png" xy="542,85" pivot="0.5,0.5" anchor="true"/>
+    <image id="n73_g9bh" name="n73" src="ebpv4h" fileName="images/GameJackpot/SlotFrame/sg_img_lock.png" xy="22,7"/>
+  </displayList>
+</component>

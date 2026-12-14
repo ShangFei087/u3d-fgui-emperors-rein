@@ -21,6 +21,8 @@ namespace HuoYanGongNiu_3995
         public int GameId = 3995;
         /// <summary> 玩家 ID（用于跨账号隔离校验）。 </summary>
         public int PlayerId;
+        /// <summary> 前端已完整收到的赠送下标；-1 表示从未确认。 </summary>
+        public int LastAck = -1;
 
         /// <summary> 免费局总次数。 </summary>
         public int FreeSpinTotalTimes;
@@ -28,6 +30,10 @@ namespace HuoYanGongNiu_3995
         public int FreeSpinPlayTimes;
         /// <summary> 免费局累计赢分。 </summary>
         public long FreeSpinTotalWinCredit;
+        /// <summary> 新算法获取中免费游戏单局赢分  </summary>
+        public List<int> NewFreeOnceCredit;
+        /// <summary> 最后一手已发出、等 20102 入账清快照。 </summary>
+        public bool PendingAlgoFreeSettle;
 
         /// <summary> 当前局使用的轴带标识（BS/FS）。 </summary>
         public string CurReelStripsIndex = "BS";
@@ -60,6 +66,12 @@ namespace HuoYanGongNiu_3995
 
         ///<summary> 免费游戏应该加完之后的局数 </summary>
         public int tempFreeTotalTimes = 0;
+
+        /// <summary> 触发免费那一局的线奖，进免费后不再改。 </summary>
+        public long TriggerWinCredit;
+
+        /// <summary> 已收集公牛数量（恢复收集进度）。 </summary>
+        public int TotalPantherSymbolCount;
 
         /// <summary> 快照保存时间（UTC 毫秒时间戳）。 </summary>
         public long SavedUtcMs;

@@ -6,5 +6,6 @@
     <component id="n45_wehy" name="btnBackGame" src="wehy23" fileName="moudules/panel/Instructions/BtnBack.xml" xy="313,1741"/>
     <component id="n46_wehy" name="btnNect" src="wehy24" fileName="moudules/panel/Instructions/BtnNext.xml" xy="793,1751"/>
     <component id="n48_wehy" name="btnPrev" src="wehy25" fileName="moudules/panel/Instructions/BtnPrev.xml" xy="197,1751"/>
+    <component id="n50_bom2" name="introduce" src="bom229" fileName="moudules/panel/Instructions/PayYable.xml" xy="539,929" pivot="0.5,0.5" anchor="true"/>
   </displayList>
 </component>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1081,863">
+  <displayList>
+    <image id="n50_ebpv" name="n50" src="ebpv4b" fileName="images/GameFree/SlotFrame/fg_bor_nk.png" xy="32,211"/>
+    <image id="n31_ebpv" name="n31" src="ebpv3i" fileName="images/GameFree/SlotFrame/fg_bor_fgx.png" xy="227,217"/>
+    <image id="n35_ebpv" name="n35" src="ebpv3i" fileName="images/GameFree/SlotFrame/fg_bor_fgx.png" xy="429,217"/>
+    <image id="n36_ebpv" name="n36" src="ebpv3i" fileName="images/GameFree/SlotFrame/fg_bor_fgx.png" xy="633,218"/>
+    <image id="n37_ebpv" name="n37" src="ebpv3i" fileName="images/GameFree/SlotFrame/fg_bor_fgx.png" xy="835,218"/>
+    <image id="n38_ebpv" name="n38" src="ebpv3j" fileName="images/GameFree/SlotFrame/fg_bor_left.png" xy="1047,218"/>
+    <image id="n40_ebpv" name="n40" src="ebpv3k" fileName="images/GameFree/SlotFrame/fg_bor_right.png" xy="0,218"/>
+    <image id="n27_ebpv" name="n27" src="ebpv3h" fileName="images/GameFree/SlotFrame/fg_bor_up.png" xy="0,0"/>
+    <image id="n39_ebpv" name="n39" src="ebpv3l" fileName="images/GameFree/SlotFrame/fg_bor_down.png" xy="0,825"/>
+    <image id="n28_ebpv" name="n28" src="ebpv3p" fileName="images/GameFree/SlotFrame/fg_txt_free spins.png" xy="517,39" pivot="0,0.5" anchor="true"/>
+    <image id="n29_ebpv" name="n29" src="ebpv3n" fileName="images/GameFree/SlotFrame/fg_txt_wild wins.png" xy="541,71" pivot="0.5,0.5" anchor="true"/>
+    <image id="n41_ebpv" name="n41" src="ki6n25" fileName="images/GameNormal/Slot/ng_txt_50.png" xy="12,503"/>
+    <image id="n42_ebpv" name="n42" src="ki6n25" fileName="images/GameNormal/Slot/ng_txt_50.png" xy="1052,503"/>
+    <image id="n43_ebpv" name="n43" src="ebpv3s" fileName="images/GameFree/SlotFrame/fg_bor_bsk3.png" xy="369,123" pivot="0.5,0.5" anchor="true"/>
+    <image id="n44_ebpv" name="n44" src="ebpv3r" fileName="images/GameFree/SlotFrame/fg_bor_bsk2.png" xy="546,123" pivot="0.5,0.5" anchor="true"/>
+    <image id="n45_ebpv" name="n45" src="ebpv3q" fileName="images/GameFree/SlotFrame/fg_bor_bsk1.png" xy="723,123" pivot="0.5,0.5" anchor="true"/>
+    <text id="n46_ebpv" name="miniMult" xy="365,123" pivot="0.5,0.5" anchor="true" size="126,56" font="ui://2lyry3xlebpv4a" fontSize="10" align="center" vAlign="middle" letterSpacing="-20" text="25X"/>
+    <text id="n47_ebpv" name="minorMult" xy="543,123" pivot="0.5,0.5" anchor="true" size="92,56" font="ui://2lyry3xlebpv4a" fontSize="10" align="center" letterSpacing="-20" text="3X"/>
+    <text id="n48_ebpv" name="majorMult" xy="720,123" pivot="0.5,0.5" anchor="true" size="92,56" font="ui://2lyry3xlebpv4a" fontSize="10" align="center" letterSpacing="-20" text="5X"/>
+    <component id="n54_n8oc" name="miniGlowEffect" src="9nn08q" fileName="moudules/GameFree/AnchorWinFrame.xml" xy="366,122"/>
+    <component id="n55_n8oc" name="minorGlowEffect" src="9nn08q" fileName="moudules/GameFree/AnchorWinFrame.xml" xy="544,122"/>
+    <component id="n56_n8oc" name="majorGlowEffect" src="9nn08q" fileName="moudules/GameFree/AnchorWinFrame.xml" xy="722,122"/>
+    <component id="n51_9nn0" name="miniWinEffect" src="9nn08q" fileName="moudules/GameFree/AnchorWinFrame.xml" xy="366,122"/>
+    <component id="n52_9nn0" name="minorWinEffect" src="9nn08q" fileName="moudules/GameFree/AnchorWinFrame.xml" xy="544,122"/>
+    <component id="n53_9nn0" name="majorWinEffect" src="9nn08q" fileName="moudules/GameFree/AnchorWinFrame.xml" xy="722,122"/>
+  </displayList>
+</component>

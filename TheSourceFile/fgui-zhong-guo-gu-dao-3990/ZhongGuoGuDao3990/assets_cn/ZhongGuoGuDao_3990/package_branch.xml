@@ -6,5 +6,18 @@
     <image id="fw2c1g" name="ng_txt_major.png" path="/images/GameNormal/TopJackpot/"/>
     <image id="fw2c1h" name="ng_txt_mini.png" path="/images/GameNormal/TopJackpot/"/>
     <image id="fw2c1i" name="ng_txt_minor.png" path="/images/GameNormal/TopJackpot/"/>
+    <image id="bom234" name="1.png" path="/images/payTable/"/>
+    <image id="bom236" name="3.png" path="/images/payTable/"/>
+    <image id="bom238" name="4.png" path="/images/payTable/"/>
+    <image id="bom23c" name="2.png" path="/images/payTable/"/>
+    <image id="ebpv3m" name="fg_txt_free spins.png" path="/images/GameFree/SlotFrame/"/>
+    <image id="ebpv3o" name="fg_txt_wild wins.png" path="/images/GameFree/SlotFrame/"/>
+    <image id="ebpv49" name="fg_num_x.png" path="/Fonts/FontsImage/FreeMult/"/>
+    <image id="g9bh4v" name="sg_txt_more to unlock.png" path="/images/GameJackpot/SlotFrame/"/>
+    <image id="g9bh4w" name="sg_txt_respins left.png" path="/images/GameJackpot/SlotFrame/"/>
+    <image id="g9bh6j" name="sg_btn_collect-s.png" path="/images/GameJackpot/JackpotResult/"/>
+    <image id="ltox6l" name="5.png" path="/images/payTable/"/>
+    <image id="n6ct7d" name="COLLECT.png" path="/images/GameFree/Exit/"/>
+    <image id="k8n97w" name="sg_btn_start.png" path="/images/GameFree/Trigger/"/>
   </resources>
 </branchDescription>

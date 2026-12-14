@@ -120,10 +120,7 @@ namespace HuoYanGongNiu_3995
             preLoadedCallback?.Invoke();
             if (!isOpen) return;
 
-            if (PageManager.Instance.IndexOf(PageName.HuoYanGongNiuPopupGameLoading) == 0)
-            {
-                StartPreloadGamePagesThenLoadingAnimation();
-            }
+            StartPreloadGamePagesThenLoadingAnimation();
 
         }
 
@@ -220,7 +217,7 @@ namespace HuoYanGongNiu_3995
         /// </summary>
         private IEnumerator PagPreloadCoroutine()
         {
-            Debug.Log("[3998 Loading] PAG preload start");
+            Debug.Log("[3995 Loading] PAG preload start");
             yield return PagPathHelper.PreloadCompositionsCoroutine(
                 PagPreloadFiles,
                 GamePagFolder,
@@ -233,14 +230,14 @@ namespace HuoYanGongNiu_3995
                     string assetPath = $"Assets/GameRes/{GamePagFolder}/" + currentFile;
                     bool isExist = File.Exists(assetPath);
                     Debug.Log(
-                        $"[3998 Loading] PAG preload progress {done}/{total}, file={assetPath}, isExist={isExist}");
+                        $"[3995 Loading] PAG preload progress {done}/{total}, file={assetPath}, isExist={isExist}");
                 });
             _pagPreloadFinished = true;
             _pagPreloadCompleted = _pagPreloadTotal;
             RefreshLoadingProgressVisual();
-            Debug.Log("[3998 Loading] PAG preload finished");
+            Debug.Log("[3995 Loading] PAG preload finished");
             Debug.Log(
-                $"[3998 Loading] preload state pages={_preloadCompleted}/{_preloadTotal} pagDone={_pagPreloadFinished}");
+                $"[3995 Loading] preload state pages={_preloadCompleted}/{_preloadTotal} pagDone={_pagPreloadFinished}");
             TryFinishLoadingAfterPreloads();
             _pagPreloadCoroutine = null;
         }

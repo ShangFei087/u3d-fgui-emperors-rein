@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920" designImage="ui://2lyry3xlebpv4e">
+  <displayList>
+    <graph id="n0_g9bh" name="mask" xy="0,3" size="1080,1920" type="rect" lineSize="0" fillColor="#99333333"/>
+    <component id="n1_g9bh" name="anchorAnim" src="g9bh5n" fileName="component/JackpotResult/AnchorJacpkpotResult.xml" xy="540,848"/>
+    <text id="n2_g9bh" name="sorce" xy="530,1160" pivot="0.5,0.5" anchor="true" size="600,132" font="ui://2lyry3xlg9bh6f" fontSize="12" align="center" vAlign="middle" letterSpacing="-29" text="9999999"/>
+    <component id="n3_g9bh" name="closeBtn" src="g9bh6h" fileName="component/JackpotResult/CloseBtn.xml" xy="385,1297"/>
+  </displayList>
+</component>

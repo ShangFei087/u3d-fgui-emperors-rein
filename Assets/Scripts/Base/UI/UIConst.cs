@@ -283,6 +283,25 @@ public class UIConst
                 new object[] { "Assets/GameRes/Games/Huo Yan Gong Niu 3995/FGUIs", "HuoYanGongNiu_3995.PopupJackpotExit" },
             [PageName.HuoYanGongNiuPopupBigWin] =
                 new object[] { "Assets/GameRes/Games/Huo Yan Gong Niu 3995/FGUIs", "HuoYanGongNiu_3995.PopupBigWin" },
+
+
+            //中国古道
+            [PageName.ZhongGuoGuDaoPopupGameLoading] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupGameLoading" },
+            [PageName.ZhongGuoGuDaoPageGameMain] = 
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PageGameMain" },
+            [PageName.ZhongGuoGuDaoPopupFreeSpinExit] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupFreeSpinExit" },
+            [PageName.ZhongGuoGuDaoPopupFreeSpinTrigger] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupFreeSpinTrigger" },
+            [PageName.ZhongGuoGuDaoPopupFreeSpinTimes] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupFreeSpinTimes" },
+            [PageName.ZhongGuoGuDaoPopupJackpotResult] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupJackpotResult" },
+            [PageName.ZhongGuoGuDaoPopupJackpotTrigger] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupJackpotTrigger" },
+            [PageName.ZhongGuoGuDaoPopupJackpotExit] =
+                new object[] { "Assets/GameRes/Games/Zhong Guo Gu Dao 3990/FGUIs", "ZhongGuoGuDao_3990.PopupJackpotExit" },
         };
     }
 }
@@ -457,4 +476,15 @@ public enum PageName
     HuoYanGongNiuPopupJackpotResult,
     HuoYanGongNiuPopupJackpotExit,
     HuoYanGongNiuPopupBigWin,
+
+
+    //中国古道
+    ZhongGuoGuDaoPopupGameLoading,
+    ZhongGuoGuDaoPageGameMain,
+    ZhongGuoGuDaoPopupFreeSpinExit,
+    ZhongGuoGuDaoPopupFreeSpinTrigger,
+    ZhongGuoGuDaoPopupFreeSpinTimes,
+    ZhongGuoGuDaoPopupJackpotResult,
+    ZhongGuoGuDaoPopupJackpotTrigger,
+    ZhongGuoGuDaoPopupJackpotExit,
 }

@@ -1,0 +1,20 @@
+{
+	"game_id":3990,
+	
+	"game_name": "ZhongGuoGuDao3990",
+	
+	"display_name": "ZhongGuoGuDao_3990",
+	
+		"line_num": 50,
+	
+	"//得分规则": "得分 = 总投注 / line_num * 赔率",
+	"//总投注列表": "",
+	"bet_lst":[25,50,75,100,125,150,175,200],
+		
+	"//中奖等级": "中A等奖 ==  总赢分 >= ( 总投注 * A等奖倍率)",
+	"win_level_multiple": {
+		"BIG": 5,
+		"HUGE": 10,
+		"MASSIVE": 15,
+	},
+}

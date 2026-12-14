@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1481">
+  <displayList>
+    <image id="n70_ebpv" name="n70" src="ebpv4g" fileName="images/GameJackpot/SlotFrame/sg_bor_nk.png" xy="99,51"/>
+    <image id="n55_ebpv" name="n55" src="ebpv4k" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx2.png" xy="279,52"/>
+    <image id="n56_ebpv" name="n56" src="ebpv4k" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx2.png" xy="450,52"/>
+    <image id="n57_ebpv" name="n57" src="ebpv4k" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx2.png" xy="624,52"/>
+    <image id="n58_ebpv" name="n58" src="ebpv4k" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx2.png" xy="797,52"/>
+    <image id="n53_ebpv" name="n53" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,1249"/>
+    <image id="n60_ebpv" name="n60" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,1080"/>
+    <image id="n61_ebpv" name="n61" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,912"/>
+    <image id="n62_ebpv" name="n62" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,746"/>
+    <image id="n63_ebpv" name="n63" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,577"/>
+    <image id="n64_ebpv" name="n64" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,410"/>
+    <image id="n65_ebpv" name="n65" src="ebpv4j" fileName="images/GameJackpot/SlotFrame/sg_bor_fgx1.png" xy="104,242"/>
+    <image id="n69_ebpv" name="n69" src="ebpv4o" fileName="images/GameJackpot/SlotFrame/sg_bor_zs1.png" xy="14,57"/>
+    <image id="n66_ebpv" name="n66" src="ebpv4l" fileName="images/GameJackpot/SlotFrame/sg_bor_left.png" xy="74,64"/>
+    <image id="n67_ebpv" name="n67" src="ebpv4r" fileName="images/GameJackpot/SlotFrame/sg_bor_right.png" xy="964,64"/>
+    <image id="n79_g9bh" name="n79" src="ebpv4p" fileName="images/GameJackpot/SlotFrame/sg_bor_zs2.png" xy="31,1345"/>
+    <image id="n52_ebpv" name="n52" src="ebpv4i" fileName="images/GameJackpot/SlotFrame/sg_bor_down.png" xy="8,1392"/>
+    <image id="n68_ebpv" name="n68" src="ebpv4n" fileName="images/GameJackpot/SlotFrame/sg_bor_up.png" xy="0,0"/>
+  </displayList>
+</component>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <graph id="n0_n8oc" name="mask" xy="0,0" size="1080,1920" type="rect" lineSize="0" lineColor="#ff666666" fillColor="#99333333"/>
+    <component id="n1_n8oc" name="anchorSpine" src="n8oc8u" fileName="moudules/BigWin/AnchorSpine.xml" xy="540,960"/>
+    <text id="n2_n8oc" name="sorce" xy="540,1318" pivot="0.5,0.5" anchor="true" size="342,124" font="ui://2lyry3xlki6n2y" fontSize="24" align="center" vAlign="middle" letterSpacing="-26" text="9999"/>
+  </displayList>
+</component>

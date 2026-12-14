@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920" designImage="ui://2lyry3xln6ct7f">
+  <displayList>
+    <graph id="n4_d63l" name="mask" xy="0,0" size="1080,1920" type="rect" lineSize="0" fillColor="#99333333"/>
+    <component id="n3_n6ct" name="anchorSpine" src="n6ct7h" fileName="component/FreeSpinExit/AnchorSpine.xml" xy="540,960"/>
+    <text id="n2_n6ct" name="score" xy="541,1044" pivot="0.5,0.5" anchor="true" size="832,130" font="ui://2lyry3xlfw2c21" fontSize="26" align="center" vAlign="middle" leading="0" letterSpacing="-28" text="9999999999"/>
+    <component id="n1_n6ct" name="exitBtn" src="n6ct7g" fileName="component/FreeSpinExit/ExirButton.xml" xy="540,1297" pivot="0.5,0.5" anchor="true"/>
+  </displayList>
+</component>

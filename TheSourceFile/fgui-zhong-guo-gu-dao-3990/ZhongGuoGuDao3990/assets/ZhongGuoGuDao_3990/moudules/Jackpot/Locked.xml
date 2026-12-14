@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="866,163">
+  <displayList>
+    <component id="n71_g9bh" name="lockedBg" src="g9bh4u" fileName="moudules/Jackpot/LockBg.xml" xy="0,0"/>
+    <text id="n74_g9bh" name="lockedTimes" xy="110,84" pivot="0.5,0.5" anchor="true" size="72,84" font="ui://2lyry3xlg9bh57" fontSize="12" align="center" vAlign="middle" text="4"/>
+    <component id="n75_n8oc" name="anchorEffect" src="n8oc8v" fileName="moudules/Jackpot/AnchorLockEffect.xml" xy="109,110"/>
+  </displayList>
+</component>

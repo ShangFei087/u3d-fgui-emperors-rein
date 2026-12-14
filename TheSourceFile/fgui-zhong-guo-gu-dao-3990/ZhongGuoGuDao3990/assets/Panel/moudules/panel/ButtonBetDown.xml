@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="53,53" extention="Button">
+<component size="53,53" overflow="hidden" extention="Button">
   <controller name="button" pages="0,up,1,down,2,over,3,selectedOver" selected="0"/>
   <displayList>
-    <image id="n0_ki6n" name="n0" src="ki6ns" fileName="images/Panel/Bet/ng_btn_subtrac.png" xy="-7,-8">
+    <image id="n0_ki6n" name="n0" src="ki6nr" fileName="images/Panel/Bet/ng_btn_add.png" xy="25,26" pivot="0.5,0.5" anchor="true" scale="-1,1">
       <relation target="" sidePair="width-width,height-height"/>
     </image>
+    <graph id="n1_gjxk" name="untouch" xy="0,0" size="53,53" type="rect" lineSize="0" fillColor="#99333333"/>
   </displayList>
   <Button/>
 </component>

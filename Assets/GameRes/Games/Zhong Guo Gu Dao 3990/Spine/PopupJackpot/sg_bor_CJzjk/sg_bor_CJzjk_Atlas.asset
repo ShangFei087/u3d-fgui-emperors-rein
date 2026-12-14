@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: sg_bor_CJzjk_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: bcc0e45d062999a4081690e846642db6, type: 3}
+  materials:
+  - {fileID: 2100000, guid: ab755a22eb47ca842b8d173e66679f3c, type: 2}
+  - {fileID: 2100000, guid: c607bebad9c6b7c46b0bceb94fe65435, type: 2}
+  - {fileID: 2100000, guid: fc54d8f1f2c41e2438ecd175fe3d4d6b, type: 2}
+  - {fileID: 2100000, guid: e0473f3b54f03da4a8d3928704ab153d, type: 2}
+  - {fileID: 2100000, guid: 98fbd1ca4b7d6b44ea5aae9feb0f8174, type: 2}
+  - {fileID: 2100000, guid: 574a88b03586edd4ea02ab197dc4d763, type: 2}
+  - {fileID: 2100000, guid: 6330a58afc8e42941b97f67ec3a8a551, type: 2}

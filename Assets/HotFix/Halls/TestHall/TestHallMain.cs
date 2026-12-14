@@ -29,6 +29,7 @@ namespace TestHall
             [3999] = "财富之门",
 
             [1700] = "猪仔金币",
+            [3990] = "中国古道",
         };
 
         GList _listGames;

@@ -155,7 +155,7 @@ namespace HuoYanGongNiu_3995
 
         int curWildMult = 0;
 
-        public void ParseSlotSpin(long totalBet, JSONNode res, SBoxJackpotData sboxJackpotData)
+        public bool ParseSlotSpin(long totalBet, JSONNode res, SBoxJackpotData sboxJackpotData)
         {
             ContentModel.Instance.curGameCreatTimeMS = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
             if (++MainModel.Instance.gameNumber < 0) MainModel.Instance.gameNumber = 1;
@@ -200,8 +200,7 @@ namespace HuoYanGongNiu_3995
                 {
                     DebugUtils.LogError(
                         $"[G3995] 免费局重连校验失败：预期赠送局 OpenType={(int)OpenType.OT_Give}，实际={openType}。已清除本地快照并回退主游戏。");
-                    //FreeSpinSessionStoreG3995.Clear(SBoxModel.Instance.pid);
-                    //FreeSpinSessionStoreG3995.ResetContentModelFreeStateToBaseGame();
+                    FreeSpinSessionStoreG3995.FinishAndClearAll();
                 }
             }
 
@@ -248,6 +247,7 @@ namespace HuoYanGongNiu_3995
                     //免费游戏中判断金牛的位置
                     if (isFreeSpin && int.Parse(res["Matrix"][index].Value) == 14)
                     {
+                        ContentModel.Instance.TotalPantherSymbolCount++;
                         ContentModel.Instance.SpecialBullIcon.Add(new Cell()
                         {
                             column = col,
@@ -393,9 +393,9 @@ namespace HuoYanGongNiu_3995
                     ContentModel.Instance.isFreeSpinTrigger = true;
                     ContentModel.Instance.freeSpinTotalTimes = freeTime;
                     ContentModel.Instance.freeSpinPlayTimes = 0;
+                    ContentModel.Instance.TotalPantherSymbolCount = 0;
 
                     ContentModel.Instance.curFreeCredit = 0;
-                    ContentModel.Instance.curFreeCredit += totalLineWin;
 
                     ContentModel.Instance.freeSpinTotalWinCredit = (int)res["TotalFreeBet"] * MainModel.Instance.contentMD.betmultiple;
 
@@ -405,12 +405,17 @@ namespace HuoYanGongNiu_3995
                     for(int i = 0; i < ContentModel.Instance.wheelSpinTimes; i++)
                     {
                         int wheelIndex = (int)res["WheelData"][i];
+                        if (wheelIndex % 4 == 0)
+                        {
+                            ContentModel.Instance.TotalPantherSymbolCount += (i + 1);
+                        }
                         ContentModel.Instance.wheelData.Add(wheelIndex);
                         if(wheelIndex % 2 == 1)
                         {
                             totalLineWin += CustomModel.Instance.wheelCredit[i][wheelIndex / 2] * ContentModel.Instance.betNum;
                         }
                     }
+                    ContentModel.Instance.curFreeCredit += totalLineWin;
 
                     ContentModel.Instance.newFreeOnceCredit.Clear();
                     for (int i = 0; i < TotalFreeTime; i++)
@@ -429,7 +434,8 @@ namespace HuoYanGongNiu_3995
                 }
 
                 ContentModel.Instance.curReelStripsIndex = "FS";
-                ContentModel.Instance.freeSpinPlayTimes += 1;
+                ContentModel.Instance.freeSpinPlayTimes += 1; 
+                ContentModel.Instance.PendingAlgoFreeSettle = true;
 
                 if (ContentModel.Instance.freeSpinTotalTimes == ContentModel.Instance.freeSpinPlayTimes)
                 {
@@ -445,6 +451,7 @@ namespace HuoYanGongNiu_3995
                 if (openType == (int)OpenType.OT_Give)
                 {
                     totalLineWin = ContentModel.Instance.newFreeOnceCredit[ContentModel.Instance.freeSpinPlayTimes - 1];
+                    ContentModel.Instance.curFreeCredit += totalLineWin;
                     ContentModel.Instance.baseGameWinCredit = totalLineWin;
                 }
             }
@@ -523,7 +530,7 @@ namespace HuoYanGongNiu_3995
                 creditBefore = ContentModel.Instance.realCredit;
             }
             long creditAfter = creditBefore - totalBet + totalLineWin;
-            if (ContentModel.Instance.gameState == GameState.FreeSpin) creditAfter += totalBet;
+            if (ContentModel.Instance.gameState == GameState.FreeSpin || ContentModel.Instance.isSysCredit) creditAfter += totalBet;
 
             MainBlackboardController.Instance.SetMyRealCredit(creditAfter);
             ContentModel.Instance.realCredit = creditAfter;
@@ -532,7 +539,20 @@ namespace HuoYanGongNiu_3995
             // 记录游戏数据到数据库
             Record(totalBet, res);
 
-            FreeSpinSessionStoreG3995.TryPersistOrClearSession();
+            return true;
+        }
+
+
+        public void ApplyJackpotContribution(SBoxJackpotData sboxJackpotData)
+        {
+            if (sboxJackpotData?.JackpotOut == null)
+                return;
+
+            JackpotRes jpGameRes = ContentModel.Instance.jpGameRes ?? new JackpotRes();
+            jpGameRes.curJackpotMajor = sboxJackpotData.JackpotOut.Length > 0 ? sboxJackpotData.JackpotOut[0] : 0;
+            jpGameRes.curJackpotMinior = sboxJackpotData.JackpotOut.Length > 1 ? sboxJackpotData.JackpotOut[1] : 0;
+            jpGameRes.curJackpotMini = sboxJackpotData.JackpotOut.Length > 2 ? sboxJackpotData.JackpotOut[2] : 0;
+            ContentModel.Instance.jpGameRes = jpGameRes;
         }
 
 
@@ -947,9 +967,9 @@ namespace HuoYanGongNiu_3995
 
             gameSenceData.winFreeSpinTrigger = null;
             gameSenceData.winList = ContentModel.Instance.winList;
-            //gameSenceData.freeSpinPlayTimes = ContentModel.Instance.freeSpinPlayTimes;
-            //gameSenceData.freeSpinTotalTimes = ContentModel.Instance.freeSpinTotalTimes;
-            //gameSenceData.freeSpinTotalWinCredit = ContentModel.Instance.freeSpinTotalWinCredit;
+            gameSenceData.freeSpinPlayTimes = ContentModel.Instance.freeSpinPlayTimes;
+            gameSenceData.freeSpinTotalTimes = ContentModel.Instance.freeSpinTotalTimes;
+            gameSenceData.freeSpinTotalWinCredit = ContentModel.Instance.freeSpinTotalWinCredit;
             gameSenceData.totalBet = totalBet;
 
             // 获取游戏前后的分数

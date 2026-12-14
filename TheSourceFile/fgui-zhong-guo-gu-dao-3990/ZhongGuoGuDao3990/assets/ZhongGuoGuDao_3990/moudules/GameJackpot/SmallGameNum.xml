@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1,1">
+  <displayList>
+    <text id="n0_pgwy" name="txtScore" xy="-14,-10" pivot="0.5,0.5" anchor="true" size="330,124" font="ui://2lyry3xlpgwy8e" fontSize="24" align="center" vAlign="middle" letterSpacing="-30" text="9999"/>
+  </displayList>
+</component>

@@ -1,1 +1,13 @@
-{\"OpenType\":0,\"ResultType\":4,\"lineNum\":1,\"TotalBet\":40,\"IDVec\":[1302],\"Matrix\":[2,7,3,9,1,9,0,9,1,9,0,4,7,5,3],\"JPCount\":1,\"JPTypeArray\":[2],\"JPBetArray\":[180],\"TotalJackpotBet\":180,\"code\":3998}
+{
+	"OpenType":0,
+	"ResultType":4,
+	"lineNum":1,
+	"TotalBet":40,
+	"IDVec":[1302],
+	"Matrix":[2,7,3,9,1,9,0,9,1,9,0,4,7,5,3],
+	"JPCount":1,
+	"JPTypeArray":[2],
+	"JPBetArray":[180],
+	"TotalJackpotBet":180,
+	"code":3998
+}

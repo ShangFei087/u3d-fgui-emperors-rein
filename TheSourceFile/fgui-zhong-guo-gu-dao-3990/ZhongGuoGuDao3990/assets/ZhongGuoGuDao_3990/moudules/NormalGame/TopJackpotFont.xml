@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="50,64" overflow="hidden">
+  <displayList>
+    <text id="n0_ntd7" name="step1_0" xy="-3,0" size="52,64" font="ui://2lyry3xlki6n2y" fontSize="12" align="center" vAlign="middle" leading="0" autoSize="none" text="1"/>
+    <text id="n1_ntd7" name="step2_0" xy="-3,-32" size="52,64" visible="false" font="ui://2lyry3xlki6n2y" fontSize="12" align="center" vAlign="middle" leading="0" autoSize="none" text="1"/>
+    <text id="n5_ntd7" name="step2_1" xy="-3,64" size="52,64" visible="false" font="ui://2lyry3xlki6n2y" fontSize="12" align="center" vAlign="middle" leading="0" autoSize="none" text="2"/>
+    <text id="n3_ntd7" name="step3_0" xy="-3,-64" size="52,64" visible="false" font="ui://2lyry3xlki6n2y" fontSize="12" align="center" vAlign="middle" leading="0" autoSize="none" text="1"/>
+    <text id="n6_ntd7" name="step3_1" xy="-3,32" size="52,64" visible="false" font="ui://2lyry3xlki6n2y" fontSize="12" align="center" vAlign="middle" leading="0" autoSize="none" text="2"/>
+    <text id="n7_ntd7" name="step4_0" xy="-3,0" size="52,64" visible="false" font="ui://2lyry3xlki6n2y" fontSize="12" align="center" vAlign="middle" leading="0" autoSize="none" text="2"/>
+  </displayList>
+  <transition name="animTurn">
+    <item time="0" type="Visible" target="n0_ntd7" value="true"/>
+    <item time="0" type="Visible" target="n1_ntd7" value="false"/>
+    <item time="0" type="Visible" target="n3_ntd7" value="false"/>
+    <item time="0" type="Visible" target="n5_ntd7" value="false"/>
+    <item time="0" type="Visible" target="n6_ntd7" value="false"/>
+    <item time="0" type="Visible" target="n7_ntd7" value="false"/>
+    <item time="3" type="Visible" target="n0_ntd7" value="false"/>
+    <item time="3" type="Visible" target="n1_ntd7" value="true"/>
+    <item time="3" type="Visible" target="n3_ntd7" value="false"/>
+    <item time="3" type="Visible" target="n5_ntd7" value="true"/>
+    <item time="3" type="Visible" target="n6_ntd7" value="false"/>
+    <item time="3" type="Visible" target="n7_ntd7" value="false"/>
+    <item time="6" type="Visible" target="n0_ntd7" value="false"/>
+    <item time="6" type="Visible" target="n1_ntd7" value="false"/>
+    <item time="6" type="Visible" target="n3_ntd7" value="true"/>
+    <item time="6" type="Visible" target="n5_ntd7" value="false"/>
+    <item time="6" type="Visible" target="n6_ntd7" value="true"/>
+    <item time="6" type="Visible" target="n7_ntd7" value="false"/>
+    <item time="9" type="Visible" target="n0_ntd7" value="false"/>
+    <item time="9" type="Visible" target="n1_ntd7" value="false"/>
+    <item time="9" type="Visible" target="n3_ntd7" value="false"/>
+    <item time="9" type="Visible" target="n5_ntd7" value="false"/>
+    <item time="9" type="Visible" target="n6_ntd7" value="false"/>
+    <item time="9" type="Visible" target="n7_ntd7" value="true"/>
+  </transition>
+</component>

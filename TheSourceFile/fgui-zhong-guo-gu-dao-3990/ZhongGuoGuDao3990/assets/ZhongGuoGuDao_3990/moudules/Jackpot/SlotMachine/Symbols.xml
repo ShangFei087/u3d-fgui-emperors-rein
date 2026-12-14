@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="173,168">
+  <displayList>
+    <component id="n0_nxts" name="rollElement1" src="nxts8k" fileName="moudules/Jackpot/SlotMachine/Symbol.xml" xy="0,0"/>
+    <component id="n1_nxts" name="rollElement2" src="nxts8k" fileName="moudules/Jackpot/SlotMachine/Symbol.xml" xy="0,-300"/>
+    <component id="n2_nxts" name="rollElement3" src="nxts8k" fileName="moudules/Jackpot/SlotMachine/Symbol.xml" xy="0,-600"/>
+    <component id="n3_nxts" name="rollElement4" src="nxts8k" fileName="moudules/Jackpot/SlotMachine/Symbol.xml" xy="0,-900"/>
+  </displayList>
+</component>

@@ -160,6 +160,11 @@ namespace HuoYanGongNiu_3995
         /// <summary> 免费游戏总赢分  </summary>
         public long freeSpinTotalWinCredit;
 
+        /// <summary> 触发免费那一局的线奖，进免费后不再改。 </summary>
+        public long triggerWinCredit;
+
+        /// <summary> 等到免费结算 </summary>
+        public bool PendingAlgoFreeSettle { get; set; }
 
         /// <summary> 算法卡数据 </summary>
         public string response;
@@ -185,8 +190,17 @@ namespace HuoYanGongNiu_3995
         /// <summary> 免费游戏开始 </summary>
         public bool isFreeSpinTrigger;
 
+        /// <summary> 免费游戏结束标识 替换isFreeSpinResult  </summary>
+        public bool isFreeSpinFinish;
+
+        /// <summary> 免费游戏加局 替换isFreeSpinAdd  </summary>
+        public bool isFreeGameAdd;
+
         /// <summary> 免费游戏结束 </summary>
         public bool isFreeSpinResult;
+
+        /// <summary> 已收集公牛数量（恢复收集进度）。 </summary>
+        public int TotalPantherSymbolCount;
 
         /// <summary> 免费游戏出现特殊图标 </summary>
         public bool haveFreeSpecialIcon;
@@ -217,6 +231,12 @@ namespace HuoYanGongNiu_3995
 
         /// <summary> 免费当前分数 </summary>
         public int curFreeCredit = 0;
+
+        /// <summary> 本把展示押注已扣过。20102 成功后清除，同一把重发 20101 不再扣。 </summary>
+        public bool SpinBetDeducted { get; set; }
+
+        /// <summary> 未确认触发重连：算法已扣押注，本把不再减展示分，也不做积分不足判断。 </summary>
+        public bool SuppressBetDeduct { get; set; }
 
         public Dictionary<int, string> jackpotWin = new Dictionary<int, string>();    //第一个是中奖位置（row * 5 + col），第二个是中奖金额
 

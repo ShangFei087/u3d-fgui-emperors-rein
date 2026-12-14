@@ -81,6 +81,7 @@
     <item time="0" type="Visible" target="n96_md44" value="false"/>
   </transition>
   <transition name="FS">
+    <item time="0" type="Alpha" target="n36_j7ma" value="1"/>
     <item time="0" type="Visible" target="n106_ey3y" value="false"/>
     <item time="0" type="Visible" target="n109_ey3y" value="true"/>
     <item time="0" type="Visible" target="n117_lkob" value="true"/>

@@ -1,20 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <packageDescription id="2lyry3xl">
   <resources>
-    <image id="fw2c1" name="BIG WIN.png" path="/images/参考/"/>
-    <image id="fw2c3" name="MEGA WIN.png" path="/images/参考/"/>
-    <image id="fw2c5" name="SUPER WIN.png" path="/images/参考/"/>
-    <component id="fw2cb" name="PopupGameLoading.xml" path="/"/>
-    <image id="fw2cc" name="开机界面1.png" path="/images/参考/"/>
-    <image id="fw2cd" name="load_bg_01.png" path="/images/Loading/"/>
-    <image id="fw2ce" name="load_bg_02.png" path="/images/Loading/"/>
-    <image id="fw2cf" name="load_bg_03.png" path="/images/Loading/"/>
-    <image id="fw2cg" name="load_bg_04.png" path="/images/Loading/" scale9grid="148,0,611,49"/>
-    <image id="fw2ch" name="load_bg_05.png" path="/images/Loading/"/>
-    <image id="fw2cj" name="load_bg_logo.png" path="/images/Loading/"/>
-    <component id="fw2cl" name="Slider1_grip.xml" path="/component/Loading/"/>
-    <component id="fw2cm" name="Slider1.xml" path="/component/Loading/"/>
-    <image id="fw2cn" name="load_txt_loading.png" path="/images/Loading/"/>
+    <image id="fw2c5" name="SUPER WIN.png" path="/images/参考/" exported="true"/>
+    <component id="fw2cb" name="PopupGameLoading.xml" path="/" exported="true"/>
+    <image id="fw2cc" name="开机界面1.png" path="/images/参考/" exported="true"/>
+    <image id="fw2cd" name="load_bg_01.png" path="/images/Loading/" exported="true"/>
+    <image id="fw2ce" name="load_bg_02.png" path="/images/Loading/" exported="true"/>
+    <image id="fw2cf" name="load_bg_03.png" path="/images/Loading/" exported="true"/>
+    <image id="fw2cg" name="load_bg_04.png" path="/images/Loading/" exported="true" scale9grid="148,0,611,49"/>
+    <image id="fw2ch" name="load_bg_05.png" path="/images/Loading/" exported="true"/>
+    <image id="fw2cj" name="load_bg_logo.png" path="/images/Loading/" exported="true"/>
+    <component id="fw2cl" name="Slider1_grip.xml" path="/component/Loading/" exported="true"/>
+    <component id="fw2cm" name="Slider1.xml" path="/component/Loading/" exported="true"/>
+    <image id="fw2cn" name="load_txt_loading.png" path="/images/Loading/" exported="true"/>
     <image id="fw2cp" name="load_bg_%.png" path="/Fonts/FontsImage/Loading/" exported="true"/>
     <image id="fw2cq" name="load_bg_0.png" path="/Fonts/FontsImage/Loading/" exported="true"/>
     <image id="fw2cr" name="load_bg_1.png" path="/Fonts/FontsImage/Loading/" exported="true"/>
@@ -27,8 +25,8 @@
     <image id="fw2cy" name="load_bg_8.png" path="/Fonts/FontsImage/Loading/" exported="true"/>
     <image id="fw2cz" name="load_bg_9.png" path="/Fonts/FontsImage/Loading/" exported="true"/>
     <font id="fw2c10" name="LoadingFont.fnt" path="/Fonts/Font/" exported="true"/>
-    <component id="fw2c11" name="LoadNpc.xml" path="/moudules/Loading/"/>
-    <component id="fw2c12" name="PageGameMain.xml" path="/"/>
+    <component id="fw2c11" name="LoadNpc.xml" path="/moudules/Loading/" exported="true"/>
+    <component id="fw2c12" name="PageGameMain.xml" path="/" exported="true"/>
     <image id="fw2c14" name="ng_bor_down.png" path="/images/GameNormal/Slot/" exported="true"/>
     <image id="fw2c15" name="ng_bor_fgx.png" path="/images/GameNormal/Slot/" exported="true"/>
     <image id="fw2c16" name="ng_bor_left.png" path="/images/GameNormal/Slot/" exported="true"/>
@@ -41,58 +39,231 @@
     <image id="fw2c1d" name="ng_txt_mini.png" path="/images/GameNormal/TopJackpot/" exported="true"/>
     <image id="fw2c1e" name="ng_txt_minor.png" path="/images/GameNormal/TopJackpot/" exported="true"/>
     <image id="fw2c1f" name="ng_bor_major.png" path="/images/GameNormal/TopJackpot/" exported="true"/>
-    <image id="fw2c1j" name="ng_img_bg_01.png" path="/images/GameNormal/"/>
-    <image id="fw2c1k" name="ng_num_0.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
+    <image id="fw2c1j" name="ng_img_bg_01.png" path="/images/GameNormal/" exported="true"/>
+    <image id="fw2c1k" name="ng_num_0.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
     <image id="fw2c1l" name="ng_num_kil.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1m" name="ng_num_dot.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1n" name="ng_num_dollar.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1o" name="ng_num_com.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1p" name="ng_num_bil.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1q" name="ng_num_9.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
+    <image id="fw2c1m" name="ng_num_dot.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1n" name="ng_num_dollar.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1o" name="ng_num_com.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1p" name="ng_num_bil.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1q" name="ng_num_9.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
     <image id="fw2c1r" name="ng_num_mil.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1s" name="ng_num_8.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1t" name="ng_num_6.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1u" name="ng_num_5.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1v" name="ng_num_4.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1w" name="ng_num_3.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1x" name="ng_num_2.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1y" name="ng_num_1.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
-    <image id="fw2c1z" name="ng_num_7.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
+    <image id="fw2c1s" name="ng_num_8.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1t" name="ng_num_6.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1u" name="ng_num_5.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1v" name="ng_num_4.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1w" name="ng_num_3.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1x" name="ng_num_2.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1y" name="ng_num_1.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8"/>
+    <image id="fw2c1z" name="ng_num_7.png" path="/Fonts/FontsImage/Panel/" exported="true" atlas="8" disableTrim="true"/>
     <image id="fw2c20" name="ng_num_tril.png" path="/Fonts/FontsImage/Panel/" exported="true"/>
     <font id="fw2c21" name="PanelFont.fnt" path="/Fonts/Font/" exported="true"/>
-    <image id="ki6n22" name="普通游戏3.png" path="/images/参考/"/>
-    <component id="ki6n24" name="AnchorPanelPush.xml" path="/images/popupNormalGame/"/>
-    <image id="ki6n25" name="ng_txt_50.png" path="/images/GameNormal/Slot/"/>
-    <component id="ki6n28" name="SlotFrame.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n29" name="SlotMachine.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2a" name="SlotCover.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2b" name="SymbolAnimator.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2c" name="Symbol.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2e" name="Symbols.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2f" name="Reel.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2g" name="Reels.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2h" name="AnchorPayLines.xml" path="/moudules/SlotMachine/"/>
-    <component id="ki6n2i" name="TopMajor.xml" path="/moudules/TopJackpot/"/>
-    <component id="ki6n2j" name="TopMini.xml" path="/moudules/TopJackpot/"/>
-    <image id="ki6n2k" name="ng_num_0.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2l" name="ng_num_1.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2m" name="ng_num_2.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2n" name="ng_num_3.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2o" name="ng_num_4.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2p" name="ng_num_5.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2q" name="ng_num_6.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2r" name="ng_num_7.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2s" name="ng_num_8.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2t" name="ng_num_9.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2v" name="ng_num_com.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2w" name="ng_num_dollar.png" path="/Fonts/FontsImage/TopJackpot/"/>
-    <image id="ki6n2x" name="ng_num_dot.png" path="/Fonts/FontsImage/TopJackpot/"/>
+    <image id="ki6n22" name="普通游戏3.png" path="/images/参考/" exported="true"/>
+    <image id="ki6n25" name="ng_txt_50.png" path="/images/GameNormal/Slot/" exported="true"/>
+    <component id="ki6n28" name="SlotFrame.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n29" name="SlotMachine.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2a" name="SlotCover.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2b" name="SymbolAnimator.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2c" name="Symbol.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2e" name="Symbols.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2f" name="Reel.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2g" name="Reels.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2h" name="AnchorPayLines.xml" path="/moudules/NormalGame/SlotMachine/" exported="true"/>
+    <component id="ki6n2i" name="TopMajor.xml" path="/moudules/NormalGame/TopJackpot/" exported="true"/>
+    <component id="ki6n2j" name="TopMini.xml" path="/moudules/NormalGame/TopJackpot/" exported="true"/>
+    <image id="ki6n2k" name="ng_num_0.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2l" name="ng_num_1.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2m" name="ng_num_2.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2n" name="ng_num_3.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2o" name="ng_num_4.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2p" name="ng_num_5.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2q" name="ng_num_6.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2r" name="ng_num_7.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2s" name="ng_num_8.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2t" name="ng_num_9.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2v" name="ng_num_com.png" path="/Fonts/FontsImage/TopJackpot/" exported="true"/>
+    <image id="ki6n2w" name="ng_num_dollar.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
+    <image id="ki6n2x" name="ng_num_dot.png" path="/Fonts/FontsImage/TopJackpot/" exported="true" disableTrim="true"/>
     <font id="ki6n2y" name="TopJackpotFont.fnt" path="/Fonts/Font/" exported="true"/>
-    <component id="ki6n2z" name="TopMinor.xml" path="/moudules/TopJackpot/"/>
-    <component id="wehy30" name="TopJackpot.xml" path="/moudules/TopJackpot/"/>
+    <component id="ki6n2z" name="TopMinor.xml" path="/moudules/NormalGame/TopJackpot/" exported="true"/>
+    <component id="wehy30" name="TopJackpot.xml" path="/moudules/NormalGame/TopJackpot/" exported="true"/>
     <component id="wehy31" name="AnchorNpc.xml" path="/moudules/NormalGame/" exported="true"/>
     <component id="wehy32" name="Panel.xml" path="/moudules/NormalGame/" exported="true"/>
-    <image id="wehy22" name="1.png" path="/images/参考/"/>
+    <image id="wehy22" name="1.png" path="/images/参考/" exported="true"/>
+    <image id="bom233" name="1.png" path="/images/payTable/" exported="true"/>
+    <image id="bom235" name="3.png" path="/images/payTable/" exported="true"/>
+    <image id="bom237" name="4.png" path="/images/payTable/" exported="true"/>
+    <image id="bom23b" name="2.png" path="/images/payTable/" exported="true"/>
+    <component id="ebpv3d" name="PopupFreeSpinTrigger.xml" path="/" exported="true"/>
+    <image id="ebpv3e" name="免费游戏.png" path="/images/参考/" exported="true"/>
+    <image id="ebpv3g" name="fg_img_bg.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3h" name="fg_bor_up.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3i" name="fg_bor_fgx.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3j" name="fg_bor_left.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3k" name="fg_bor_right.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3l" name="fg_bor_down.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3n" name="fg_txt_wild wins.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3p" name="fg_txt_free spins.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3q" name="fg_bor_bsk1.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3r" name="fg_bor_bsk2.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3s" name="fg_bor_bsk3.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3t" name="fg_bor_bskmusk.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <image id="ebpv3y" name="fg_num_0.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv3z" name="fg_num_1.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv40" name="fg_num_2.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv41" name="fg_num_3.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv42" name="fg_num_4.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv43" name="fg_num_5.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv44" name="fg_num_6.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv45" name="fg_num_7.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv46" name="fg_num_8.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv47" name="fg_num_9.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <image id="ebpv48" name="fg_num_x.png" path="/Fonts/FontsImage/FreeMult/" exported="true"/>
+    <font id="ebpv4a" name="FreeMultFont.fnt" path="/Fonts/Font/" exported="true"/>
+    <image id="ebpv4b" name="fg_bor_nk.png" path="/images/GameFree/SlotFrame/" exported="true"/>
+    <component id="ebpv4c" name="FreeSlotFrame.xml" path="/moudules/FreeGame/" exported="true"/>
+    <image id="ebpv4d" name="彩金游戏.png" path="/images/参考/" exported="true"/>
+    <image id="ebpv4e" name="MINI.png" path="/images/参考/" exported="true"/>
+    <component id="ebpv4f" name="PopupJackpotResult.xml" path="/" exported="true"/>
+    <image id="ebpv4g" name="sg_bor_nk.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4h" name="sg_img_lock.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4i" name="sg_bor_down.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4j" name="sg_bor_fgx1.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4k" name="sg_bor_fgx2.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4l" name="sg_bor_left.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4m" name="sg_bor_sycz.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4n" name="sg_bor_up.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4o" name="sg_bor_zs1.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4p" name="sg_bor_zs2.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="ebpv4r" name="sg_bor_right.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="g9bh4s" name="sg_txt_more to unlock.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <image id="g9bh4t" name="sg_txt_respins left.png" path="/images/GameJackpot/SlotFrame/" exported="true"/>
+    <component id="g9bh4u" name="LockBg.xml" path="/moudules/Jackpot/" exported="true"/>
+    <image id="g9bh4x" name="sg_num_0.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh4y" name="sg_num_1.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh4z" name="sg_num_2.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh50" name="sg_num_3.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh51" name="sg_num_4.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh52" name="sg_num_5.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh53" name="sg_num_6.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh54" name="sg_num_7.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh55" name="sg_num_8.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <image id="g9bh56" name="sg_num_9.png" path="/Fonts/FontsImage/JackpotLocked/" exported="true"/>
+    <font id="g9bh57" name="JackpotLockedFont.fnt" path="/Fonts/Font/" exported="true"/>
+    <component id="g9bh58" name="Locked.xml" path="/moudules/Jackpot/" exported="true"/>
+    <component id="g9bh5a" name="JackpotSlotFrame.xml" path="/moudules/Jackpot/" exported="true"/>
+    <image id="g9bh5b" name="sg_num_0.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5c" name="sg_num_1.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5d" name="sg_num_2.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5e" name="sg_num_3.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5f" name="sg_num_4.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5g" name="sg_num_5.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5h" name="sg_num_6.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5i" name="sg_num_7.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5j" name="sg_num_8.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <image id="g9bh5k" name="sg_num_9.png" path="/Fonts/FontsImage/JackpotTimes/" exported="true"/>
+    <font id="g9bh5l" name="JackpotTimesFont.fnt" path="/Fonts/Font/" exported="true"/>
+    <component id="g9bh5m" name="JackpotTimesFrame.xml" path="/moudules/Jackpot/" exported="true"/>
+    <component id="g9bh5n" name="AnchorJacpkpotResult.xml" path="/moudules/JackpotResult/" exported="true"/>
+    <image id="g9bh5o" name="sg_num_0.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5p" name="sg_num_1.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5q" name="sg_num_2.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5r" name="sg_num_3.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5s" name="sg_num_4.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5t" name="sg_num_5.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5u" name="sg_num_6.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5v" name="sg_num_7.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5w" name="sg_num_8.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5x" name="sg_num_9.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5y" name="sg_num_dollar.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh5z" name="sg_num_dot.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh6a" name="sg_num_com.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh6b" name="sg_num_tril.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh6c" name="sg_num_bil.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh6d" name="sg_num_kil.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <image id="g9bh6e" name="sg_num_mil.png" path="/Fonts/FontsImage/PopupJackpot/" exported="true"/>
+    <font id="g9bh6f" name="PopupJackpotFont.fnt" path="/Fonts/Font/" exported="true"/>
+    <component id="g9bh6h" name="CloseBtn.xml" path="/component/JackpotResult/" exported="true"/>
+    <image id="g9bh6i" name="sg_btn_collect-s.png" path="/images/GameJackpot/JackpotResult/" exported="true"/>
+    <image id="ltox6k" name="5.png" path="/images/payTable/" exported="true"/>
+    <image id="s1vm6m" name="ng_sym_a.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6n" name="ng_sym_fz.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6o" name="ng_sym_hua.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6p" name="ng_sym_j.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6q" name="ng_sym_jb.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6r" name="ng_sym_k.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6s" name="ng_sym_major.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6t" name="ng_sym_mini.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6u" name="ng_sym_minor.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6v" name="ng_sym_nd.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6w" name="ng_sym_q.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6x" name="ng_sym_scatter.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6y" name="ng_sym_sz.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm6z" name="ng_sym_wild.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm70" name="ng_sym_yt.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm71" name="sg_img_lock.png" path="/images/GameNormal/Element/" exported="true"/>
+    <image id="s1vm72" name="sg_img_bg_01.png" path="/images/GameJackpot/" exported="true"/>
+    <component id="ntd773" name="TopJackpotFont.xml" path="/moudules/NormalGame/" exported="true"/>
+    <component id="6xxe74" name="AnchorReelFrame.xml" path="/moudules/NormalGame/"/>
+    <component id="6xxe75" name="One.xml" path="/moudules/payTable/" exported="true"/>
+    <component id="6xxe76" name="Second.xml" path="/moudules/payTable/" exported="true"/>
+    <component id="6xxe77" name="Third.xml" path="/moudules/payTable/" exported="true"/>
+    <component id="6xxe78" name="Fourth.xml" path="/moudules/payTable/" exported="true"/>
+    <component id="6xxe79" name="Fivth.xml" path="/moudules/payTable/" exported="true"/>
+    <component id="6xxe7a" name="AnchorlFrame.xml" path="/moudules/NormalGame/"/>
+    <component id="n6ct7b" name="PopupFreeSpinExit.xml" path="/" exported="true"/>
+    <image id="n6ct7c" name="COLLECT.png" path="/images/GameFree/Exit/"/>
+    <component id="n6ct7g" name="ExirButton.xml" path="/component/FreeSpinExit/"/>
+    <component id="n6ct7h" name="AnchorSpine.xml" path="/moudules/FreeSpinExit/"/>
+    <component id="k8n97i" name="PopupFreeSpinTimes.xml" path="/" exported="true"/>
+    <component id="k8n97j" name="TimesBtn.xml" path="/component/FreeSpinTimes/"/>
+    <component id="k8n97k" name="AnchorSpine.xml" path="/moudules/FreeSpinTimes/"/>
+    <component id="k8n97l" name="AnchorBtn.xml" path="/moudules/FreeSpinTimes/"/>
+    <component id="k8n97n" name="AnchorSpine.xml" path="/moudules/FreeSpinTrigger/"/>
+    <image id="k8n97o" name="【新增】获得免费游戏提示框-英文.png" path="/images/参考/"/>
+    <image id="k8n97p" name="fg_num_5.png" path="/Fonts/FontsImage/FreeTimes/" exported="true" disableTrim="true"/>
+    <image id="k8n97q" name="fg_num_7.png" path="/Fonts/FontsImage/FreeTimes/" exported="true" disableTrim="true"/>
+    <image id="k8n97r" name="fg_num_10.png" path="/Fonts/FontsImage/FreeTimes/" exported="true" disableTrim="true"/>
+    <image id="k8n97s" name="fg_num_15.png" path="/Fonts/FontsImage/FreeTimes/" exported="true" disableTrim="true"/>
+    <image id="k8n97t" name="fg_num_20.png" path="/Fonts/FontsImage/FreeTimes/" exported="true" disableTrim="true"/>
+    <font id="k8n97u" name="FreeTimesFont.fnt" path="/Fonts/Font/" exported="true"/>
+    <image id="k8n97v" name="sg_btn_start.png" path="/images/GameFree/Trigger/"/>
+    <component id="k8n97x" name="CloseBtn.xml" path="/component/FreeSpinTrigger/"/>
+    <component id="yh3o7y" name="PopupJackpotTrigger.xml" path="/" exported="true"/>
+    <image id="yh3o7z" name="获得彩金游戏结算框.png" path="/images/参考/"/>
+    <image id="yh3o80" name="获得彩金游戏提示框.png" path="/images/参考/"/>
+    <component id="yh3o81" name="AnchorSpine.xml" path="/moudules/JackpotTrigger/"/>
+    <component id="yh3o82" name="CloseBtn.xml" path="/component/PopupJackpotTrigger/"/>
+    <component id="pgwy83" name="SmallGameNum.xml" path="/moudules/GameJackpot/" exported="true"/>
+    <image id="pgwy84" name="sg_num_0.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy85" name="sg_num_1.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy86" name="sg_num_2.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy87" name="sg_num_3.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy88" name="sg_num_4.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy89" name="sg_num_5.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy8a" name="sg_num_6.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy8b" name="sg_num_7.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy8c" name="sg_num_8.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <image id="pgwy8d" name="sg_num_9.png" path="/Fonts/FontsImage/SmallGameNum/" exported="true"/>
+    <font id="pgwy8e" name="SmallGameNumFont.fnt" path="/Fonts/Font/" exported="true"/>
+    <component id="pgwy8f" name="AnchorWinBorder.xml" path="/moudules/NormalGame/"/>
+    <component id="nxts8g" name="RewardSlotMachine.xml" path="/moudules/Jackpot/SlotMachine/"/>
+    <component id="nxts8h" name="Reels.xml" path="/moudules/Jackpot/SlotMachine/"/>
+    <component id="nxts8i" name="Reel.xml" path="/moudules/Jackpot/SlotMachine/"/>
+    <component id="nxts8j" name="Symbols.xml" path="/moudules/Jackpot/SlotMachine/"/>
+    <component id="nxts8k" name="Symbol.xml" path="/moudules/Jackpot/SlotMachine/"/>
+    <component id="nxts8l" name="SymbolAnimator.xml" path="/moudules/Jackpot/SlotMachine/"/>
+    <component id="s71r8m" name="PopupJackpotExit.xml" path="/" exported="true"/>
+    <component id="s71r8n" name="AnchorSpine.xml" path="/moudules/JackpotExit/"/>
+    <component id="s71r8o" name="CloseBtn.xml" path="/component/PopupJackpotExit/"/>
+    <component id="dkcu8p" name="AnchorEffectFrame.xml" path="/moudules/GameJackpot/"/>
+    <component id="9nn08q" name="AnchorWinFrame.xml" path="/moudules/GameFree/"/>
+    <component id="n8oc8r" name="AnchorLoadEffect.xml" path="/moudules/Loading/" exported="true"/>
+    <component id="n8oc8s" name="AnchorTitle.xml" path="/moudules/Loading/" exported="true"/>
+    <component id="n8oc8t" name="PopupBigWin.xml" path="/" exported="true"/>
+    <component id="n8oc8u" name="AnchorSpine.xml" path="/moudules/BigWin/"/>
+    <component id="n8oc8v" name="AnchorLockEffect.xml" path="/moudules/Jackpot/" exported="true"/>
+    <component id="nkyz8w" name="AnchorStartGameEff.xml" path="/moudules/Jackpot/" exported="true"/>
   </resources>
   <publish name=""/>
 </packageDescription>

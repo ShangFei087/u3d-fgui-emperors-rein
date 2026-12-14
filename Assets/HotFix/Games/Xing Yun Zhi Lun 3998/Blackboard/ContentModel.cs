@@ -48,7 +48,7 @@ namespace XingYunZhiLun_3998
                 return m_Observable;
             }
         }
-        public PageName pageName => PageName.SlotZhuZaiJinBiPageGameMain;
+        public PageName pageName => PageName.XingYunZhiLunPageGameMain;
 
         #region 游戏对象节点
         public GComponent goAnthorPanel

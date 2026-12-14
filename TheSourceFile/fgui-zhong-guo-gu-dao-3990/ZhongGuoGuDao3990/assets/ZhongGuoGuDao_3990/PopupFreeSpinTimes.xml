@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <graph id="n0_k8n9" name="mask" xy="0,0" size="1080,1920" type="rect" lineSize="0" lineColor="#ff333333" fillColor="#99333333"/>
+    <component id="n1_k8n9" name="anchorSpine" src="k8n97k" fileName="component/FreeSpinTimes/AnchorSpine.xml" xy="540,960"/>
+    <component id="n2_k8n9" name="chooseBtn0" src="k8n97j" fileName="component/FreeSpinTimes/TimesBtn.xml" xy="337,994"/>
+    <component id="n3_k8n9" name="chooseBtn1" src="k8n97j" fileName="component/FreeSpinTimes/TimesBtn.xml" xy="544,994"/>
+    <component id="n4_k8n9" name="chooseBtn2" src="k8n97j" fileName="component/FreeSpinTimes/TimesBtn.xml" xy="765,994"/>
+    <component id="n5_k8n9" name="chooseBtn3" src="k8n97j" fileName="component/FreeSpinTimes/TimesBtn.xml" xy="445,1177"/>
+    <component id="n6_k8n9" name="chooseBtn4" src="k8n97j" fileName="component/FreeSpinTimes/TimesBtn.xml" xy="682,1177"/>
+  </displayList>
+</component>

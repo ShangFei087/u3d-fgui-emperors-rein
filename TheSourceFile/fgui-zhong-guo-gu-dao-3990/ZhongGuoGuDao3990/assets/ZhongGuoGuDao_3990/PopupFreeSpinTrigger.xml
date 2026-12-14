@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920" designImage="ui://2lyry3xlk8n97o">
+  <displayList>
+    <graph id="n0_ebpv" name="mask" xy="0,0" size="1080,1920" type="rect" lineSize="0" fillColor="#99333333"/>
+    <component id="n1_k8n9" name="anchorSpine" src="k8n97n" fileName="component/FreeSpinTrigger/AnchorSpine.xml" xy="570,960" pivot="0.5,0.5" anchor="true"/>
+    <text id="n2_k8n9" name="stageTimes" xy="544,937" pivot="0.5,0.5" anchor="true" size="597,442" visible="false" font="ui://2lyry3xlk8n97u" fontSize="12" align="center" vAlign="middle" text="4"/>
+    <component id="n3_k8n9" name="closeBtn" src="k8n97x" fileName="component/FreeSpinTrigger/CloseBtn.xml" xy="536,1635" visible="false"/>
+  </displayList>
+</component>

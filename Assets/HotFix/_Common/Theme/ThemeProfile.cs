@@ -125,6 +125,7 @@ public sealed class ThemeProfile
         [3997] = new[] { "GameRes/Games/Cai Fu Zhi Jia 3997/", "GameRes/Panel/Panel3997/" },
         [3998] = new[] { "GameRes/Games/Xing Yun Zhi Lun 3998/", "GameRes/Panel/Panel3998/" },
         [3999] = new[] { "GameRes/Games/Cai Fu Zhi Men 3999/" },
+        [3990] = new[] { "GameRes/Games/Zhong Guo Gu Dao 3990/" },
         [1700] = new[] { "GameRes/Games/Slot Zhu Zai Jin Bi 1700/" },
         [200] = new[] { "GameRes/Games/Emperors Rein 200/" },
     };
@@ -183,7 +184,7 @@ public sealed class ThemeProfile
         ThemeKind.Test,
         PageName.TestHallMain,
         "TreasuryPageLaunch",
-        new[] { 3993, 3994, 3995, 3996, 3997, 3998, 3999, 1700 },
+        new[] { 3993, 3994, 3995, 3996, 3997, 3998, 3999, 1700, 3990 },
         new Dictionary<int, PageName>
         {
             [3993] = PageName.MeiZhouHeiBaoPopupGameLoading,
@@ -194,6 +195,7 @@ public sealed class ThemeProfile
             [3998] = PageName.XingYunZhiLunPopupGameLoading,
             [3999] = PageName.CaiFuZhiMenPopupGameLoading,
             [1700] = PageName.SlotZhuZaiJinBiPopupGameLoading,
+            [3990] = PageName.ZhongGuoGuDaoPopupGameLoading,
         },
         PageName.TestHallMain,
         "GameRes/Halls/TestHall/");

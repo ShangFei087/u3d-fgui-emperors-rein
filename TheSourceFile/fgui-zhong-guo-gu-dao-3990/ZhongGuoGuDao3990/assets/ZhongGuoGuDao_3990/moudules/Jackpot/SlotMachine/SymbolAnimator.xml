@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="173,168">
+  <displayList>
+    <loader id="n0_nxts" name="image" xy="86,84" pivot="0.5,0.5" anchor="true" size="173,168" align="center" vAlign="middle" autoSize="true"/>
+  </displayList>
+</component>

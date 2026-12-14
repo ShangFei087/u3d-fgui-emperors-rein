@@ -1,3 +1,4 @@
+using HuoYanGongNiu_3995;
 using MeiZhouHeiBao_3993;
 
 /// <summary>
@@ -12,6 +13,8 @@ public static class FreeSpinLastAckBootstrap
         {
             case FreeSpinSessionStoreG3993.GameId:
                 return FreeSpinSessionStoreG3993.GetLastAckOrUnconfirmed(playerId);
+            case FreeSpinSessionStoreG3995.GameId:
+                return FreeSpinSessionStoreG3995.GetLastAckOrUnconfirmed(playerId);
             default:
                 return -1;
         }

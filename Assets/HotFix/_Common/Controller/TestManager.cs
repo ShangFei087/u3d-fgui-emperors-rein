@@ -214,6 +214,16 @@ public class TestManager : Singleton<TestManager>
             PageName.SlotZhuZaiJinBiPopupGameLoading,
             PageName.SlotZhuZaiJinBiPopupFreeSpinTrigger,
 
+            //3990
+            PageName.ZhongGuoGuDaoPopupGameLoading,
+            PageName.ZhongGuoGuDaoPageGameMain,
+            PageName.ZhongGuoGuDaoPopupFreeSpinExit,
+            PageName.ZhongGuoGuDaoPopupFreeSpinTrigger,
+            PageName.ZhongGuoGuDaoPopupFreeSpinTimes,
+            PageName.ZhongGuoGuDaoPopupJackpotResult,
+            PageName.ZhongGuoGuDaoPopupJackpotTrigger,
+            PageName.ZhongGuoGuDaoPopupJackpotExit,
+
             // 3993
             PageName.MeiZhouHeiBaoPopupGameLoading,
             PageName.MeiZhouHeiBaoPageGameMain,

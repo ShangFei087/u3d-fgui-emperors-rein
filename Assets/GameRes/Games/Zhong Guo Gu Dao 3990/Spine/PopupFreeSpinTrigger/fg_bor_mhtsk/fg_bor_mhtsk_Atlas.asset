@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: fg_bor_mhtsk_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: 7b536235cb127a640b5b9391b103f149, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 9aec2447fb6079245a7638ada7fb00fd, type: 2}
+  - {fileID: 2100000, guid: fd7682ca5e4ad754c9b48e78c52c984c, type: 2}
+  - {fileID: 2100000, guid: af4d7f156d2875046862f7d56887ed78, type: 2}
+  - {fileID: 2100000, guid: fc80d3f7292e8cb4fb3301b35c200186, type: 2}
+  - {fileID: 2100000, guid: 65208e80a4eb1274db0ca8356ec06b48, type: 2}
+  - {fileID: 2100000, guid: 8df9ad0abb70f1847a6d0373457f9e98, type: 2}
+  - {fileID: 2100000, guid: 6a0f28bfc5cc4c44ab3e61a2094382ec, type: 2}
+  - {fileID: 2100000, guid: 2ba78cd4649e3e649b0f6b44882f788a, type: 2}

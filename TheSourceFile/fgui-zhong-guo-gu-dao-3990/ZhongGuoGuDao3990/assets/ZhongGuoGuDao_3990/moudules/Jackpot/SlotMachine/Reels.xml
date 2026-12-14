@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="865,1344">
+  <displayList>
+    <component id="n1_nxts" name="reel1" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,0"/>
+    <component id="n2_nxts" name="reel2" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,0"/>
+    <component id="n3_nxts" name="reel3" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,0"/>
+    <component id="n4_nxts" name="reel4" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,0"/>
+    <component id="n5_nxts" name="reel5" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,0"/>
+    <component id="n6_nxts" name="reel6" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,168"/>
+    <component id="n7_nxts" name="reel7" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,168"/>
+    <component id="n8_nxts" name="reel8" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,168"/>
+    <component id="n9_nxts" name="reel9" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,168"/>
+    <component id="n10_nxts" name="reel10" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,168"/>
+    <component id="n11_nxts" name="reel11" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,336"/>
+    <component id="n12_nxts" name="reel12" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,336"/>
+    <component id="n13_nxts" name="reel13" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,336"/>
+    <component id="n14_nxts" name="reel14" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,336"/>
+    <component id="n15_nxts" name="reel15" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,336"/>
+    <component id="n16_nxts" name="reel16" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,504"/>
+    <component id="n17_nxts" name="reel17" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,504"/>
+    <component id="n18_nxts" name="reel18" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,504"/>
+    <component id="n19_nxts" name="reel19" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,504"/>
+    <component id="n20_nxts" name="reel20" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,504"/>
+    <component id="n21_nxts" name="reel21" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,672"/>
+    <component id="n22_nxts" name="reel22" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,672"/>
+    <component id="n23_nxts" name="reel23" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,672"/>
+    <component id="n24_nxts" name="reel24" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,672"/>
+    <component id="n25_nxts" name="reel25" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,672"/>
+    <component id="n27_nxts" name="reel26" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,840"/>
+    <component id="n28_nxts" name="reel27" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,840"/>
+    <component id="n29_nxts" name="reel28" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,840"/>
+    <component id="n31_nxts" name="reel29" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,840"/>
+    <component id="n32_nxts" name="reel30" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,840"/>
+    <component id="n33_nxts" name="reel31" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,1008"/>
+    <component id="n34_nxts" name="reel32" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,1008"/>
+    <component id="n35_nxts" name="reel33" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,1008"/>
+    <component id="n36_nxts" name="reel34" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,1008"/>
+    <component id="n37_nxts" name="reel35" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,1008"/>
+    <component id="n38_nxts" name="reel36" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="0,1176"/>
+    <component id="n39_nxts" name="reel37" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="173,1176"/>
+    <component id="n40_nxts" name="reel38" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="346,1176"/>
+    <component id="n41_nxts" name="reel39" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="519,1176"/>
+    <component id="n42_nxts" name="reel40" src="nxts8i" fileName="moudules/Jackpot/SlotMachine/Reel.xml" xy="692,1176"/>
+  </displayList>
+</component>

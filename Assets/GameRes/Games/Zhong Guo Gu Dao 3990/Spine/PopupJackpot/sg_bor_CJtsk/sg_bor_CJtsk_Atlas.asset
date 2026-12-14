@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: sg_bor_CJtsk_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: 626f9c291a2d1574cb11d927e0411265, type: 3}
+  materials:
+  - {fileID: 2100000, guid: f7a8a80e80590e042a6d59c07388010b, type: 2}
+  - {fileID: 2100000, guid: a03549c3c6e364c449a57d3770b76c23, type: 2}
+  - {fileID: 2100000, guid: b0b3b8acfdb62b640820ff28b6005708, type: 2}

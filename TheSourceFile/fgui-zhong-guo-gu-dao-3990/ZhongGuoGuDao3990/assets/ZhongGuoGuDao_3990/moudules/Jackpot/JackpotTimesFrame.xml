@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="688,87">
+  <displayList>
+    <image id="n80_g9bh" name="n80" src="ebpv4m" fileName="images/GameJackpot/SlotFrame/sg_bor_sycz.png" xy="0,0"/>
+    <image id="n81_g9bh" name="n81" src="g9bh4t" fileName="images/GameJackpot/SlotFrame/sg_txt_respins left.png" xy="373,48" pivot="0.5,0.5" anchor="true"/>
+  </displayList>
+</component>

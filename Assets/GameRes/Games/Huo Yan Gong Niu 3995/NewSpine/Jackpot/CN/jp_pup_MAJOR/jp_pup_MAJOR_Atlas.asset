@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: jp_pup_MAJOR_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: e6eaea143989bf742807e3d1d657446b, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 2c4ae71322731ba4da416bc8251bc897, type: 2}
+  - {fileID: 2100000, guid: 7e3ab9ae62c3c5346a71436f22a2d566, type: 2}
+  - {fileID: 2100000, guid: 52bf0f243ba79fa4793e26d5c07a91f9, type: 2}

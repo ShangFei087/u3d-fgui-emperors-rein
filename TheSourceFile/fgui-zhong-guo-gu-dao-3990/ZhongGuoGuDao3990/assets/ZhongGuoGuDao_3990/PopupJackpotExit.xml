@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920" designImage="ui://2lyry3xlyh3o80">
+  <displayList>
+    <graph id="n0_yh3o" name="mask" xy="0,0" size="1080,1920" type="rect" lineSize="0" fillColor="#99333333"/>
+    <component id="n1_yh3o" name="anchorSpine" src="s71r8n" fileName="component/PopupJackpotExit/AnchorSpine.xml" xy="564,1011"/>
+    <text id="n3_s71r" name="socre" xy="540,1180" pivot="0.5,0.5" anchor="true" size="878,225" font="ui://2lyry3xlg9bh6f" fontSize="12" align="center" vAlign="middle" letterSpacing="-25" autoSize="none" text="99999"/>
+    <component id="n2_yh3o" name="closeBtn" src="s71r8o" fileName="component/PopupJackpotExit/CloseBtn.xml" xy="540,1468"/>
+  </displayList>
+</component>

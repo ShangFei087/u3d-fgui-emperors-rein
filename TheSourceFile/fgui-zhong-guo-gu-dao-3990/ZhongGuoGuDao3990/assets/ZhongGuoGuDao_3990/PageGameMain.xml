@@ -1,12 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-<component size="1080,1920" designImage="ui://2lyry3xlki6n22">
+<component size="1080,1920" designImage="ui://2lyry3xlebpv4d">
+  <controller name="c1" pages="0,BS,1,FS,2,JS" selected="0">
+    <action type="play_transition" fromPage="" toPage="0" transition="BS"/>
+    <action type="play_transition" fromPage="" toPage="1" transition="FS"/>
+    <action type="play_transition" fromPage="" toPage="2" transition="JS"/>
+  </controller>
   <displayList>
     <image id="n1_fw2c" name="n1" src="fw2c1j" fileName="images/GameNormal/ng_img_bg_01.png" xy="0,0"/>
-    <component id="n24_wehy" name="anchorNpc" src="wehy31" fileName="moudules/NormalGame/AnchorNpc.xml" xy="540,828"/>
-    <component id="n13_ki6n" name="slotFrame" src="ki6n28" fileName="moudules/SlotMachine/SlotFrame.xml" xy="-11,1026" group="n15_ki6n"/>
-    <component id="n14_ki6n" name="slotMachine" src="ki6n29" fileName="moudules/SlotMachine/SlotMachine.xml" xy="33,1099" size="1015,603" group="n15_ki6n"/>
-    <group id="n15_ki6n" name="slot" xy="-11,1026" size="1107,729"/>
-    <component id="n16_ki6n" name="topJackpot" src="wehy30" fileName="moudules/TopJackpot/TopJackpot.xml" xy="1,8"/>
+    <image id="n26_ebpv" name="n26" src="ebpv3g" fileName="images/GameFree/SlotFrame/fg_img_bg.png" xy="0,0"/>
+    <image id="n83_s1vm" name="n83" src="s1vm72" fileName="images/GameJackpot/sg_img_bg_01.png" xy="0,0"/>
+    <component id="n24_wehy" name="anchorNorNpc" src="wehy31" fileName="moudules/NormalGame/AnchorNpc.xml" xy="540,828"/>
+    <component id="n86_k8n9" name="anchorFreeNpc" src="wehy31" fileName="moudules/NormalGame/AnchorNpc.xml" xy="540,828" pivot="0.5,0.5" anchor="true"/>
+    <component id="n13_ki6n" name="slotFrame" src="ki6n28" fileName="moudules/NormalGame/SlotMachine/SlotFrame.xml" xy="-10,1026" group="n15_ki6n"/>
+    <component id="n50_ebpv" name="freeSlotFrame" src="ebpv4c" fileName="moudules/FreeGame/FreeSlotFrame.xml" xy="1,886" group="n15_ki6n"/>
+    <component id="n70_ebpv" name="jackpotSlotFrame" src="g9bh5a" fileName="moudules/Jackpot/JackpotSlotFrame.xml" xy="0,256" group="n15_ki6n"/>
+    <component id="n14_ki6n" name="slotMachine" src="ki6n29" fileName="moudules/NormalGame/SlotMachine/SlotMachine.xml" xy="34,1099" size="1015,603" group="n15_ki6n"/>
+    <component id="n88_nxts" name="rewardSlotMachine" src="nxts8g" fileName="moudules/Jackpot/SlotMachine/RewardSlotMachine.xml" xy="108,333" group="n15_ki6n"/>
+    <component id="n89_nxts" name="Locked0" src="g9bh58" fileName="moudules/Jackpot/Locked.xml" xy="106,1004" group="n94_nxts"/>
+    <component id="n90_nxts" name="Locked1" src="g9bh58" fileName="moudules/Jackpot/Locked.xml" xy="106,837" group="n94_nxts"/>
+    <component id="n91_nxts" name="Locked2" src="g9bh58" fileName="moudules/Jackpot/Locked.xml" xy="106,669" group="n94_nxts"/>
+    <component id="n92_nxts" name="Locked3" src="g9bh58" fileName="moudules/Jackpot/Locked.xml" xy="106,502" group="n94_nxts"/>
+    <component id="n93_nxts" name="Locked4" src="g9bh58" fileName="moudules/Jackpot/Locked.xml" xy="106,334" group="n94_nxts"/>
+    <group id="n94_nxts" name="lock" xy="106,334" size="866,833" group="n15_ki6n"/>
+    <group id="n15_ki6n" name="slot" xy="-10,256" size="1107,1499"/>
+    <component id="n85_6xxe" name="anchorFrame" src="6xxe7a" fileName="moudules/NormalGame/AnchorlFrame.xml" xy="540,1409"/>
+    <component id="n96_n8oc" name="anchorReelEffect" src="6xxe74" fileName="moudules/NormalGame/AnchorReelFrame.xml" xy="0,0"/>
+    <component id="n84_6xxe" name="anchorReelFrame" src="6xxe74" fileName="moudules/NormalGame/AnchorReelFrame.xml" xy="507,1390"/>
+    <component id="n80_g9bh" name="jackpotTimesFrame" src="g9bh5m" fileName="moudules/Jackpot/JackpotTimesFrame.xml" xy="196,1657"/>
+    <component id="n95_dkcu" name="anchorEffectFrame" src="dkcu8p" fileName="moudules/GameJackpot/AnchorEffectFrame.xml" xy="540,1773"/>
+    <graph id="n98_t0uz" name="jackpotMask" xy="0,0" size="1080,1920" type="rect" lineSize="0" fillColor="#99333333"/>
+    <component id="n97_nkyz" name="anchorJackpotStartEff" src="nkyz8w" fileName="moudules/Jackpot/AnchorStartGameEff.xml" xy="540,960"/>
+    <text id="n82_g9bh" name="jackpotTimes" xy="383,1705" pivot="0.5,0.5" anchor="true" size="48,56" font="ui://2lyry3xlg9bh5l" fontSize="12" align="center" vAlign="middle" text="3"/>
+    <text id="n30_ebpv" name="freeTimes" xy="487,924" pivot="0.5,0.5" anchor="true" size="81,46" font="ui://2lyry3xlebpv4a" fontSize="8" align="center" vAlign="middle" letterSpacing="-9" text="20"/>
+    <component id="n16_ki6n" name="topJackpot" src="wehy30" fileName="moudules/NormalGame/TopJackpot/TopJackpot.xml" xy="1,8"/>
     <component id="n25_wehy" name="panel" src="wehy32" fileName="moudules/NormalGame/Panel.xml" xy="0,0"/>
   </displayList>
+  <transition name="BS">
+    <item time="0" type="Visible" target="n13_ki6n" value="true"/>
+    <item time="0" type="Visible" target="n14_ki6n" value="true"/>
+    <item time="0" type="Visible" target="n16_ki6n" value="true"/>
+    <item time="0" type="Visible" target="n1_fw2c" value="true"/>
+    <item time="0" type="Visible" target="n24_wehy" value="true"/>
+    <item time="0" type="Visible" target="n26_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n30_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n50_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n70_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n80_g9bh" value="false"/>
+    <item time="0" type="Visible" target="n82_g9bh" value="false"/>
+    <item time="0" type="Visible" target="n83_s1vm" value="false"/>
+    <item time="0" type="Visible" target="n86_k8n9" value="false"/>
+    <item time="0" type="Visible" target="n88_nxts" value="false"/>
+    <item time="0" type="Visible" target="n89_nxts" value="false"/>
+    <item time="0" type="Visible" target="n90_nxts" value="false"/>
+    <item time="0" type="Visible" target="n91_nxts" value="false"/>
+    <item time="0" type="Visible" target="n92_nxts" value="false"/>
+    <item time="0" type="Visible" target="n93_nxts" value="false"/>
+    <item time="0" type="Visible" target="n97_nkyz" value="false"/>
+    <item time="0" type="Visible" target="n98_t0uz" value="false"/>
+  </transition>
+  <transition name="FS">
+    <item time="0" type="Visible" target="n13_ki6n" value="false"/>
+    <item time="0" type="Visible" target="n14_ki6n" value="true"/>
+    <item time="0" type="Visible" target="n1_fw2c" value="false"/>
+    <item time="0" type="Visible" target="n24_wehy" value="false"/>
+    <item time="0" type="Visible" target="n26_ebpv" value="true"/>
+    <item time="0" type="Visible" target="n30_ebpv" value="true"/>
+    <item time="0" type="Visible" target="n50_ebpv" value="true"/>
+    <item time="0" type="Visible" target="n70_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n80_g9bh" value="false"/>
+    <item time="0" type="Visible" target="n82_g9bh" value="false"/>
+    <item time="0" type="Visible" target="n83_s1vm" value="false"/>
+    <item time="0" type="Visible" target="n86_k8n9" value="true"/>
+    <item time="0" type="Visible" target="n88_nxts" value="false"/>
+    <item time="0" type="Visible" target="n89_nxts" value="false"/>
+    <item time="0" type="Visible" target="n90_nxts" value="false"/>
+    <item time="0" type="Visible" target="n91_nxts" value="false"/>
+    <item time="0" type="Visible" target="n92_nxts" value="false"/>
+    <item time="0" type="Visible" target="n93_nxts" value="false"/>
+    <item time="0" type="Visible" target="n97_nkyz" value="false"/>
+    <item time="0" type="Visible" target="n98_t0uz" value="false"/>
+  </transition>
+  <transition name="JS">
+    <item time="0" type="Visible" target="n13_ki6n" value="false"/>
+    <item time="0" type="Visible" target="n14_ki6n" value="false"/>
+    <item time="0" type="Visible" target="n1_fw2c" value="false"/>
+    <item time="0" type="Visible" target="n24_wehy" value="false"/>
+    <item time="0" type="Visible" target="n26_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n30_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n50_ebpv" value="false"/>
+    <item time="0" type="Visible" target="n70_ebpv" value="true"/>
+    <item time="0" type="Visible" target="n80_g9bh" value="true"/>
+    <item time="0" type="Visible" target="n82_g9bh" value="true"/>
+    <item time="0" type="Visible" target="n83_s1vm" value="true"/>
+    <item time="0" type="Visible" target="n86_k8n9" value="false"/>
+    <item time="0" type="Visible" target="n88_nxts" value="true"/>
+    <item time="0" type="Visible" target="n89_nxts" value="true"/>
+    <item time="0" type="Visible" target="n90_nxts" value="true"/>
+    <item time="0" type="Visible" target="n91_nxts" value="true"/>
+    <item time="0" type="Visible" target="n92_nxts" value="true"/>
+    <item time="0" type="Visible" target="n93_nxts" value="true"/>
+    <item time="0" type="Visible" target="n97_nkyz" value="true"/>
+    <item time="0" type="Visible" target="n98_t0uz" value="true"/>
+  </transition>
 </component>
