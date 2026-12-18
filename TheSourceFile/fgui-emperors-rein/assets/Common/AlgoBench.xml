@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <graph id="n0_abch" name="bg" xy="0,0" size="1080,1920" type="rect" lineSize="0" fillColor="#f0161515">
+      <relation target="" sidePair="width-width,height-height"/>
+    </graph>
+    <text id="n1_abch" name="title" xy="280,16" size="340,48" fontSize="34" color="#ffffff" vAlign="middle" autoSize="none" text="算法跑局"/>
+    <text id="n2_abch" name="txtGameId" xy="280,70" size="340,40" fontSize="28" color="#ffffff" vAlign="middle" autoSize="none" text="游戏: --"/>
+    <text id="n3_abch" name="txtProgress" xy="280,114" size="340,40" fontSize="28" color="#66ff66" vAlign="middle" autoSize="none" text="0/100000"/>
+    <graph id="n9_abch" name="inputBg" xy="640,24" size="200,48" type="rect" lineSize="0" fillColor="#ff333333"/>
+    <text id="n4_abch" name="inputRounds" xy="640,24" size="200,48" fontSize="28" color="#ffffff" align="center" vAlign="middle" autoSize="none" text="100000" input="true"/>
+    <component id="n5_abch" name="btnSpin" src="gh8wny" fileName="components/ButtonTestItem.xml" xy="860,20" size="200,48">
+      <Button title="Spin"/>
+    </component>
+    <component id="n6_abch" name="btnClose" src="gh8wny" fileName="components/ButtonTestItem.xml" xy="860,78" size="200,48">
+      <Button title="关闭"/>
+    </component>
+    <text id="n7_abch" name="txtTip" xy="280,160" size="780,36" fontSize="24" color="#ffcc66" autoSize="none" text=""/>
+    <list id="n8_abch" name="listGame" xy="16,16" size="248,1888" overflow="scroll" defaultItem="ui://9ffscgs4rl7yk" autoClearItems="true">
+      <relation target="" sidePair="height-height"/>
+    </list>
+    <component id="n10_abch" name="TotalPlayTime" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,210" size="390,48">
+      <property target="key" propertyId="0" value="总局数:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n11_abch" name="PlayScore" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,262" size="390,48">
+      <property target="key" propertyId="0" value="总玩分:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n12_abch" name="WinScore" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,314" size="390,48">
+      <property target="key" propertyId="0" value="总赢分:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n13_abch" name="paidBase" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,366" size="390,48">
+      <property target="key" propertyId="0" value="基础奖赢分:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n14_abch" name="paidFree" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,418" size="390,48">
+      <property target="key" propertyId="0" value="免费奖赢分:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n15_abch" name="paidBonus" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,470" size="390,48">
+      <property target="key" propertyId="0" value="大奖赢分:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n16_abch" name="paidJackpot" src="t3gynr" fileName="components/ItemTitleName.xml" xy="280,522" size="390,48">
+      <property target="key" propertyId="0" value="本地彩金赢分:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n17_abch" name="TotalRTP" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,210" size="380,48">
+      <property target="key" propertyId="0" value="总RTP:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n18_abch" name="BaseRTP" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,262" size="380,48">
+      <property target="key" propertyId="0" value="基础RTP:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n19_abch" name="FreeRTP" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,314" size="380,48">
+      <property target="key" propertyId="0" value="免费RTP:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n20_abch" name="BounsRTP" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,366" size="380,48">
+      <property target="key" propertyId="0" value="大奖RTP:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n21_abch" name="LoseProb" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,418" size="380,48">
+      <property target="key" propertyId="0" value="输概率:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n22_abch" name="WinProb" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,470" size="380,48">
+      <property target="key" propertyId="0" value="赢概率:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n23_abch" name="FreeGameProb" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,522" size="380,48">
+      <property target="key" propertyId="0" value="免费概率:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <component id="n24_abch" name="BonusGamesProb" src="t3gynr" fileName="components/ItemTitleName.xml" xy="680,574" size="380,48">
+      <property target="key" propertyId="0" value="大奖概率:"/>
+      <property target="value" propertyId="0" value="0"/>
+    </component>
+    <text id="n25_abch" name="txtRoundTitle" xy="280,640" size="400,36" fontSize="26" color="#ffffff" vAlign="middle" autoSize="none" text="最近200局"/>
+    <component id="n26_abch" name="roundBox" src="abch04" fileName="moudules/AlgoRoundBox.xml" xy="280,680" size="780,620"/>
+    <text id="n27_abch" name="txtRoundDetail" xy="280,1310" size="780,520" fontSize="22" color="#d9e6d9" autoSize="none" text=""/>
+  </displayList>
+</component>

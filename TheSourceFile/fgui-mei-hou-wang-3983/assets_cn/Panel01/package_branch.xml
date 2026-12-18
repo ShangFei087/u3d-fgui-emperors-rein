@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<branchDescription>
+  <resources>
+    <image id="x1z51t" name="ng_txt_win2.png" path="/images/btn/"/>
+    <image id="x1z51v" name="ng_txt_ts2.png" path="/images/btn/"/>
+    <image id="x1z51x" name="ng_txt_credits2.png" path="/images/btn/"/>
+    <image id="x1z51z" name="ng_txt_bet2.png" path="/images/btn/"/>
+    <image id="x1z536" name="ng_btn_stop2.png" path="/images/btn/"/>
+    <image id="x1z544" name="ng_btn_stop2-1.png" path="/images/btn/"/>
+    <image id="x1z547" name="ng_btn_spin2.png" path="/images/btn/"/>
+    <image id="x1z548" name="ng_btn_spin2-1.png" path="/images/btn/"/>
+    <image id="x1z54c" name="ng_btn_help2.png" path="/images/btn/"/>
+    <image id="x1z54h" name="ng_btn_auto2.png" path="/images/btn/"/>
+    <image id="x1z54j" name="ng_btn_auto2-1.png" path="/images/btn/"/>
+    <image id="x1z5m" name="txt_close.png" path="/images/exhibition/"/>
+    <image id="x1z5n" name="txt_open.png" path="/images/exhibition/"/>
+  </resources>
+</branchDescription>

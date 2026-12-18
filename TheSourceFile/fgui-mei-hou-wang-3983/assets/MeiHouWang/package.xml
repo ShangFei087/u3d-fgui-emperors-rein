@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="fi64ihvq">
+  <resources>
+    <component id="di9h0" name="PopupGameLoading.xml" path="/" exported="true"/>
+    <image id="x1z51" name="load_bg_01.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z52" name="load_bg_02.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z53" name="load_bg_03.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z54" name="load_bg_04.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z55" name="load_bg_05.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z56" name="load_bg_logo_K.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z57" name="load_bg_logo_K2.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z59" name="load_bg_txt.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z5a" name="load_img_ty.png" path="/images/popupGameLoading/" exported="true"/>
+    <image id="x1z5d" name="《美猴王》开机界面.png" path="/images/Rendering/"/>
+    <image id="x1z5e" name="普通游戏2.png" path="/images/Rendering/"/>
+    <image id="x1z5f" name="普通游戏.png" path="/images/Rendering/"/>
+    <image id="x1z5g" name="免费游戏提示框.png" path="/images/Rendering/"/>
+    <image id="x1z5h" name="免费游戏结算框.png" path="/images/Rendering/"/>
+    <image id="x1z5i" name="免费游戏.png" path="/images/Rendering/"/>
+    <image id="x1z5j" name="大厅卡牌.png" path="/images/Rendering/"/>
+    <image id="x1z5k" name="彩金游戏提示框.png" path="/images/Rendering/"/>
+    <image id="x1z5l" name="彩金游戏结算框.png" path="/images/Rendering/"/>
+    <image id="x1z5m" name="彩金游戏.png" path="/images/Rendering/"/>
+    <image id="x1z5n" name="SUPER.png" path="/images/Rendering/"/>
+    <image id="x1z5o" name="MINOR.png" path="/images/Rendering/"/>
+    <image id="x1z5p" name="MINI.png" path="/images/Rendering/"/>
+    <image id="x1z5q" name="MEGA.png" path="/images/Rendering/"/>
+    <image id="x1z5r" name="MAJOR.png" path="/images/Rendering/"/>
+    <image id="x1z5s" name="BIG.png" path="/images/Rendering/"/>
+    <image id="x1z5t" name="普通游戏3.png" path="/images/Rendering/"/>
+    <image id="x1z5u" name="普通游戏4.png" path="/images/Rendering/"/>
+    <component id="x1z5v" name="ProgressBG.xml" path="/components/gameMain/popupGameLoading/" exported="true"/>
+    <component id="x1z5w" name="bar.xml" path="/components/gameMain/popupGameLoading/" exported="true"/>
+    <component id="x1z5x" name="ProgressBar1.xml" path="/components/gameMain/popupGameLoading/" exported="true"/>
+    <image id="x1z5y" name="load_bg_%.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z5z" name="load_bg_0.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z510" name="load_bg_1.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z511" name="load_bg_2.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z512" name="load_bg_3.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z513" name="load_bg_4.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z514" name="load_bg_5.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z515" name="load_bg_6.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z516" name="load_bg_7.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z517" name="load_bg_8.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z518" name="load_bg_9.png" path="/images/popupGameLoading/进度条数字/" exported="true"/>
+    <image id="x1z519" name="load_txt_loading.png" path="/images/popupGameLoading/" exported="true"/>
+    <font id="x1z51b" name="FontLoading.fnt" path="/Font/" exported="true"/>
+    <image id="x1z51c" name="ng_num_0.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z528" name="ng_bor_down.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z529" name="ng_bor_left.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z52a" name="ng_num_mil.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52b" name="ng_num_kil.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52c" name="ng_num_dot.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52d" name="ng_num_dollar.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52e" name="ng_num_com.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52f" name="ng_num_bil.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52g" name="ng_num_9.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52h" name="ng_num_9-2.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52i" name="ng_num_8.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52j" name="ng_num_7.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52k" name="ng_num_6.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52l" name="ng_num_5.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52m" name="ng_num_4.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52n" name="ng_num_3.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52o" name="ng_num_2.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52p" name="ng_num_0.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z52q" name="ng_txt_minor2.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z52r" name="ng_txt_minor.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z52s" name="ng_txt_mini2.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z52t" name="ng_txt_mini.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z52u" name="ng_txt_major2.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z52v" name="ng_txt_major.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z52w" name="ng_txt_25.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z52x" name="ng_bor_up.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z52y" name="ng_bor_right.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z52z" name="ng_bor_nk.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z530" name="ng_bor_minor.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z531" name="ng_bor_mini.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z532" name="ng_bor_major.png" path="/images/gameMain/gameJackpot/" exported="true"/>
+    <image id="x1z533" name="ng_bor_fgx.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <image id="x1z537" name="ng_num_1.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z538" name="ng_num_0.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z539" name="ng_num_x.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53a" name="ng_num_9.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53b" name="ng_num_8.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53c" name="ng_num_7.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53d" name="ng_num_6.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53e" name="ng_num_5.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53f" name="ng_num_4.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53g" name="ng_num_3.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53h" name="ng_num_2.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53i" name="ng_num_1.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53j" name="ng_num_0.png" path="/images/gameMain/bonusGame/FontBonusMulNum/" exported="true"/>
+    <image id="x1z53k" name="ng_num_tril.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53l" name="ng_num_mil.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53m" name="ng_num_kil.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53n" name="ng_num_dot.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53o" name="ng_num_dollar.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53p" name="ng_num_com.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53q" name="ng_num_bil.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53r" name="ng_num_9.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53s" name="ng_num_8.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53t" name="ng_num_7.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53u" name="ng_num_6.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53v" name="ng_num_5.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53w" name="ng_num_4.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53x" name="ng_num_3.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53y" name="ng_num_2.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z53z" name="ng_num_1.png" path="/images/gameMain/gameJackpot/FontGameJackpot/" exported="true"/>
+    <image id="x1z540" name="ng_num_2.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z541" name="ng_num_3.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z542" name="ng_num_4.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z543" name="ng_num_5.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54i" name="ng_num_tril.png" path="/images/gameMain/normalGame/BigWinNum/" exported="true"/>
+    <image id="x1z54n" name="ng_num_tril.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54o" name="ng_num_mil.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54p" name="ng_num_kil.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54q" name="ng_num_dot.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54r" name="ng_num_dollar.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54s" name="ng_num_com.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54t" name="ng_num_bil.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54u" name="ng_num_9.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54v" name="ng_num_8.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54w" name="ng_num_7.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54x" name="ng_num_6.png" path="/images/gameMain/bonusGame/FontBonusScoreNum/" exported="true"/>
+    <image id="x1z54z" name="ng_img_bg_01.png" path="/images/gameMain/normalGame/" exported="true"/>
+    <component id="x1z550" name="PageGameMain.xml" path="/" exported="true"/>
+    <font id="x1z551" name="FontGameJackpot.fnt" path="/Font/" exported="true"/>
+    <component id="x1z552" name="GameJackpotNumReel.xml" path="/moudules/gameJackpot/" exported="true"/>
+    <component id="x1z553" name="GameJackpotMajor.xml" path="/moudules/gameJackpot/" exported="true"/>
+    <component id="x1z554" name="GameJackpotMinor.xml" path="/moudules/gameJackpot/" exported="true"/>
+    <component id="x1z555" name="GameJackpotMini.xml" path="/moudules/gameJackpot/" exported="true"/>
+    <component id="x1z556" name="NormalOutFrame.xml" path="/components/gameMain/" exported="true"/>
+    <component id="x1z557" name="AnchorPanelPush.xml" path="/components/gameMain/" exported="true"/>
+    <component id="x1z558" name="PayTable1.xml" path="/moudules/pageGameMain/" exported="true"/>
+    <image id="x1z559" name="payTable2.png" path="/images/payTable/" exported="true"/>
+    <image id="x1z55b" name="payTable3.png" path="/images/payTable/" exported="true"/>
+    <image id="x1z55d" name="payTable4.png" path="/images/payTable/" exported="true"/>
+    <image id="x1z55f" name="payTable5.png" path="/images/payTable/" exported="true"/>
+    <image id="x1z55h" name="payTable1.png" path="/images/payTable/" exported="true"/>
+    <component id="x1z55j" name="PayTable2.xml" path="/moudules/pageGameMain/" exported="true"/>
+    <component id="x1z55k" name="PayTable3.xml" path="/moudules/pageGameMain/" exported="true"/>
+    <component id="x1z55l" name="PayTable4.xml" path="/moudules/pageGameMain/" exported="true"/>
+    <component id="x1z55m" name="PayTable5.xml" path="/moudules/pageGameMain/" exported="true"/>
+    <image id="x1z55n" name="fg_bor_down.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55o" name="fg_bor_fgx.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55p" name="fg_bor_left.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55t" name="fg_bor_nk.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55u" name="fg_bor_right.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55v" name="fg_bor_up.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55w" name="fg_bor_zs.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55x" name="fg_txt_25.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55y" name="fg_txt_free spin.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z55z" name="fg_txt_free spins.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z561" name="fg_img_bg_01.png" path="/images/gameMain/freeGame/" exported="true"/>
+    <image id="x1z562" name="fg_num_0.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z563" name="fg_num_1.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z564" name="fg_num_2.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z565" name="fg_num_3.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z566" name="fg_num_4.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z567" name="fg_num_5.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z568" name="fg_num_6.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z569" name="fg_num_7.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z56a" name="fg_num_8.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <image id="x1z56b" name="fg_num_9.png" path="/images/gameMain/freeGame/freeTimeNum/" exported="true"/>
+    <component id="x1z56c" name="FreeOutFrame.xml" path="/components/gameMain/" exported="true"/>
+    <component id="x1z56d" name="BonusOutFrame.xml" path="/components/gameMain/" exported="true"/>
+    <image id="x1z56e" name="sg_bor_down.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56f" name="sg_txt_respin.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56m" name="sg_bor_up.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56n" name="sg_bor_right.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56o" name="sg_bor_nk.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56s" name="sg_bor_left.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56t" name="sg_bor_fgx.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56u" name="sg_txt_respins.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <image id="x1z56w" name="sg_img_bg_01.png" path="/images/gameMain/bonusGame/" exported="true"/>
+    <component id="x1z56x" name="FreeTimeBox.xml" path="/components/gameMain/" exported="true"/>
+    <font id="x1z56y" name="FontFreeTime.fnt" path="/Font/" exported="true"/>
+    <component id="x1z56z" name="BonusTimeBox.xml" path="/components/gameMain/" exported="true"/>
+    <image id="gxp870" name="ng_sym_03_a.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp871" name="sg_sym_minor.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp872" name="sg_sym_mini.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp873" name="sg_sym_major.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp875" name="sg_sym_cj.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp876" name="ng_sym_06_yun.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp877" name="ng_sym_05_xd.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp878" name="ng_sym_wild2.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp879" name="ng_sym_09_wild.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87a" name="ng_sym_10_scatter.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87b" name="ng_sym_08_qtds.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87c" name="ng_sym_07_qizi.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87d" name="ng_sym_01_q.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87e" name="ng_sym_02_k.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87f" name="ng_sym_04_jiu.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87g" name="ng_sym_00_j.png" path="/images/gameMain/symbols/" exported="true"/>
+    <component id="gxp87k" name="SymbolAnimator.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87l" name="Symbol.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87m" name="Symbols.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87n" name="Reel.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87o" name="Reels.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87p" name="SlotMachine.xml" path="/moudules/slotMachine/"/>
+    <component id="rhw3a0" name="rewardSlotMachine.xml" path="/moudules/rewardSlotMachine/" exported="true"/>
+    <component id="rhw3a1" name="Reels.xml" path="/moudules/rewardSlotMachine/"/>
+    <component id="rhw3a2" name="Reel.xml" path="/moudules/rewardSlotMachine/"/>
+    <component id="rhw3a3" name="Symbols.xml" path="/moudules/rewardSlotMachine/"/>
+    <component id="rhw3a4" name="Symbol.xml" path="/moudules/rewardSlotMachine/"/>
+    <component id="rhw3a5" name="SymbolAnimator.xml" path="/moudules/rewardSlotMachine/"/>
+    <component id="gxp87q" name="SlotCover.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87r" name="AnchorPlayLines.xml" path="/moudules/slotMachine/"/>
+    <component id="gxp87s" name="anchorCom.xml" path="/components/" exported="true"/>
+    <component id="nyj87t" name="PopupBigWin.xml" path="/" exported="true"/>
+    <component id="nyj87u" name="PopupFreeSpinTrigger.xml" path="/" exported="true"/>
+    <component id="nyj87v" name="PopupFreeSpinResult.xml" path="/" exported="true"/>
+    <component id="nyj87w" name="PopupOnlineJackpot.xml" path="/" exported="true"/>
+    <component id="nyj87x" name="PopupSmallGameTrigger.xml" path="/" exported="true"/>
+    <component id="nyj87y" name="PopupSmallGameResult.xml" path="/" exported="true"/>
+    <component id="nyj87z" name="PopupSmallGameJackpotWin.xml" path="/" exported="true"/>
+    <font id="nyj880" name="FontBigWin.fnt" path="/Font/" exported="true"/>
+    <component id="nyj881" name="ButtonCom.xml" path="/components/" exported="true"/>
+    <font id="asoca6" name="FontBonusMulNum.fnt" path="/Font/" exported="true"/>
+    <font id="asoca7" name="FontBonusScoreNum.fnt" path="/Font/" exported="true"/>
+    <component id="asoca9" name="SmallGameNum.xml" path="/components/gameMain/" exported="true"/>
+    <component id="asoca8" name="anchorPag.xml" path="/components/" exported="true"/>
+    <image id="mlbbaa" name="ng_sym_11_bonus.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="dx91ab" name="sg_btn_COLLECT.png" path="/images/gameMain/bonusGame/"/>
+    <image id="dx91ac" name="sg_btn_COLLECT2.png" path="/images/gameMain/bonusGame/"/>
+    <component id="dx91ad" name="ButtonCollect.xml" path="/components/gameMain/" exported="true"/>
+  </resources>
+  <publish name="" path="../../Assets\GameRes\Games\Mei Hou Wang 3983\FGUIs" packageCount="2"/>
+</packageDescription>

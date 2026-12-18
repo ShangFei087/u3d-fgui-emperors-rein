@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="110,110">
+  <controller name="button" pages="0,t0,1,t1" selected="0">
+    <action type="play_transition" fromPage="" toPage="0" transition="t0"/>
+    <action type="play_transition" fromPage="" toPage="1" transition="t1"/>
+  </controller>
+  <displayList>
+    <loader id="n2_x1z5" name="n2" xy="0,-1" size="110,110" url="ui://fmcvo8hvx1z524" autoSize="true"/>
+  </displayList>
+  <transition name="t0">
+    <item time="0" type="Icon" target="n2_x1z5" value="ui://fmcvo8hvx1z524"/>
+  </transition>
+  <transition name="t1">
+    <item time="0" type="Icon" target="n2_x1z5" value="ui://fmcvo8hvx1z54b"/>
+  </transition>
+</component>

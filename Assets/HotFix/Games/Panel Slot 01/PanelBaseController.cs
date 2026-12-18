@@ -864,9 +864,6 @@ namespace SlotMaker
             PagLifecycle.ReleaseCurrentGame();
             switch (MainModel.Instance.gameID)
             {
-                case 1700:
-                    PageManager.Instance.ClosePage(PageName.SlotZhuZaiJinBiPageGameMain);
-                    break;
                 case 3993:
                     PageManager.Instance.ClosePage(PageName.MeiZhouHeiBaoPageGameMain);
                     break;
@@ -887,12 +884,6 @@ namespace SlotMaker
                     break;
                 case 3996:
                     PageManager.Instance.ClosePage(PageName.CaiFuHuoChePageGameMain);
-                    break;
-                case 4000:
-                    PageManager.Instance.ClosePage(PageName.SlotFanBeiChaoRenPageGameMain);
-                    break;
-                case 4001:
-                    PageManager.Instance.ClosePage(PageName.SlotCkmTestPageGameMain);
                     break;
             }
 

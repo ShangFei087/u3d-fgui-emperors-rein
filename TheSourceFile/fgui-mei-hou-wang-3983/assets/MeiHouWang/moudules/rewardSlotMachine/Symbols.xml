@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="208,208">
+  <displayList>
+    <component id="n4_rhw3" name="rollElement1" src="rhw3a4" fileName="moudules/rewardSlotMachine/Symbol.xml" xy="0,0"/>
+    <component id="n5_rhw3" name="rollElement2" src="rhw3a4" fileName="moudules/rewardSlotMachine/Symbol.xml" xy="0,-300"/>
+    <component id="n6_rhw3" name="rollElement3" src="rhw3a4" fileName="moudules/rewardSlotMachine/Symbol.xml" xy="0,-600"/>
+    <component id="n7_rhw3" name="rollElement4" src="rhw3a4" fileName="moudules/rewardSlotMachine/Symbol.xml" xy="0,-900"/>
+  </displayList>
+</component>

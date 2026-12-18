@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1,1">
+  <displayList>
+    <component id="n3_sl3a" name="anchorPeachNumEff" src="gxp87s" fileName="components/anchorCom.xml" xy="0,27"/>
+    <text id="n0_asoc" name="txtScore" xy="0,-23" pivot="0.5,0.5" anchor="true" size="391,104" font="ui://fi64ihvqasoca7" fontSize="100" align="center" vAlign="middle" letterSpacing="-10" autoSize="none" text="9999"/>
+    <text id="n1_asoc" name="txtMultiple" xy="1,97" pivot="0.5,0.5" anchor="true" size="208,54" font="ui://fi64ihvqasoca6" fontSize="50" align="center" vAlign="middle" letterSpacing="-5" autoSize="none" text="x99"/>
+  </displayList>
+</component>

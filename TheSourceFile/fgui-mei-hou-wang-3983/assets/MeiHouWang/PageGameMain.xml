@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920" overflow="hidden">
+  <controller name="pageControl" pages="0,normalGame,1,freeGame,2,bonusGame" selected="0">
+    <action type="play_transition" fromPage="" toPage="0" transition="normal"/>
+    <action type="play_transition" fromPage="" toPage="1" transition="free"/>
+    <action type="play_transition" fromPage="" toPage="2" transition="bonus"/>
+  </controller>
+  <displayList>
+    <loader id="n0_x1z5" name="BG" xy="0,0" size="1080,1920" url="ui://fi64ihvqx1z54z" autoSize="true">
+      <gearDisplay controller="pageControl" pages="0,1,2"/>
+    </loader>
+    <component id="n16_asoc" name="anchorNpc" src="gxp87s" fileName="components/anchorCom.xml" xy="539,671"/>
+    <component id="n2_x1z5" name="jpMajor" src="x1z553" fileName="moudules/gameJackpot/GameJackpotMajor.xml" xy="264,41" group="n6_x1z5"/>
+    <component id="n4_x1z5" name="jpMinor" src="x1z554" fileName="moudules/gameJackpot/GameJackpotMinor.xml" xy="2,188" group="n6_x1z5"/>
+    <component id="n3_x1z5" name="jpMini" src="x1z555" fileName="moudules/gameJackpot/GameJackpotMini.xml" xy="669,191" group="n6_x1z5"/>
+    <group id="n6_x1z5" name="jackpots" xy="2,41" size="1075,251"/>
+    <loader id="n7_x1z5" name="innerFrame" xy="22,1091" size="1036,618" url="ui://fi64ihvqx1z52z" align="center" vAlign="middle" autoSize="true"/>
+    <component id="n13_gxp8" name="slotMachine" src="gxp87p" fileName="moudules/slotMachine/SlotMachine.xml" xy="-10,1095" size="1100,600"/>
+    <component id="n20_dx91" name="rewardSlotMachine" src="rhw3a0" fileName="moudules/rewardSlotMachine/rewardSlotMachine.xml" xy="0,1087"/>
+    <loader id="n8_x1z5" name="outFrame" xy="0,0" size="1080,1920" url="ui://fi64ihvqx1z56d" autoSize="true"/>
+    <component id="n14_idix" name="anchorFrame" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <component id="n18_sl3a" name="anchorSpeedBorder" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <component id="n10_x1z5" name="freeTimeBox" src="x1z56x" fileName="components/gameMain/FreeTimeBox.xml" xy="382,1013"/>
+    <component id="n12_x1z5" name="bonusTimeBox" src="x1z56z" fileName="components/gameMain/BonusTimeBox.xml" xy="388,1004"/>
+    <component id="n19_sl3a" name="anchorRewardFrame" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <component id="n9_x1z5" name="panel" src="x1z557" fileName="components/gameMain/AnchorPanelPush.xml" xy="0,0"/>
+    <component id="n17_asoc" name="anchorPagFade" src="asoca8" fileName="components/anchorPag.xml" xy="534,956"/>
+  </displayList>
+  <transition name="normal">
+    <item time="0" type="Icon" target="n0_x1z5" value="ui://fi64ihvqx1z54z"/>
+    <item time="0" type="Icon" target="n7_x1z5" value="ui://fi64ihvqx1z52z"/>
+    <item time="0" type="Icon" target="n8_x1z5" value="ui://fi64ihvqx1z556"/>
+    <item time="0" type="Visible" target="n10_x1z5" value="false"/>
+    <item time="0" type="Visible" target="n12_x1z5" value="false"/>
+    <item time="0" type="Visible" target="n13_gxp8" value="true"/>
+    <item time="0" type="Visible" target="n20_dx91" value="false"/>
+  </transition>
+  <transition name="free">
+    <item time="0" type="Icon" target="n0_x1z5" value="ui://fi64ihvqx1z561"/>
+    <item time="0" type="Icon" target="n7_x1z5" value="ui://fi64ihvqx1z55t"/>
+    <item time="0" type="Icon" target="n8_x1z5" value="ui://fi64ihvqx1z56c"/>
+    <item time="0" type="Visible" target="n10_x1z5" value="true"/>
+    <item time="0" type="Visible" target="n12_x1z5" value="false"/>
+    <item time="0" type="Visible" target="n13_gxp8" value="true"/>
+    <item time="0" type="Visible" target="n20_dx91" value="false"/>
+  </transition>
+  <transition name="bonus">
+    <item time="0" type="Icon" target="n0_x1z5" value="ui://fi64ihvqx1z56w"/>
+    <item time="0" type="Icon" target="n7_x1z5" value="ui://fi64ihvqx1z56o"/>
+    <item time="0" type="Icon" target="n8_x1z5" value="ui://fi64ihvqx1z56d"/>
+    <item time="0" type="Visible" target="n10_x1z5" value="false"/>
+    <item time="0" type="Visible" target="n12_x1z5" value="true"/>
+    <item time="0" type="Visible" target="n13_gxp8" value="false"/>
+    <item time="0" type="Visible" target="n20_dx91" value="true"/>
+  </transition>
+</component>

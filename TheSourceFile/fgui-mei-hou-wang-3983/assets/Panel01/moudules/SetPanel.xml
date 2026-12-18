@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="127,336">
+  <displayList>
+    <image id="n0_x1z5" name="n0" src="x1z522" fileName="images/SetPanel/ng_num_gnjm1.png" xy="0,0"/>
+    <component id="n2_x1z5" name="btnSound" src="x1z5a" fileName="components/button/ButtonSound.xml" xy="9,7"/>
+    <component id="n1_x1z5" name="btnPayTable" src="x1z57" fileName="components/button/ButtonIntroduce.xml" xy="10,105"/>
+    <component id="n3_x1z5" name="btnHome" src="x1z515" fileName="components/button/ButtonBack.xml" xy="10,209"/>
+    <component id="n4_x1z5" name="silderSound" src="x1z51a" fileName="components/button/SobudSlider.xml" xy="137,40">
+      <Slider value="50" max="100"/>
+    </component>
+  </displayList>
+</component>

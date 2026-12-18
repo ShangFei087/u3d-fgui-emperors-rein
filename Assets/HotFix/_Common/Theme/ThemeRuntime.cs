@@ -17,6 +17,7 @@ public static class ThemeRuntime
         "TreasuryHall.TreasuryThemeEntry",
         "SavageHall.SavageThemeEntry",
         "TestHall.TestThemeEntry",
+        "CnStyleHall.CnStyleThemeEntry"
     };
 
     static ThemeKind _selectedKind = ThemeKind.Treasury;
@@ -160,6 +161,11 @@ public static class ThemeRuntime
             return true;
         }
 
+        if (EqualsIgnoreCase(key, "CnStyle"))
+        {
+            kind = ThemeKind.CnStyle;
+            return true;
+        }
         return false;
     }
 

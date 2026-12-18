@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="208,208">
+  <displayList>
+    <component id="n3_rhw3" name="animator" src="rhw3a5" fileName="moudules/rewardSlotMachine/SymbolAnimator.xml" xy="0,0"/>
+    <text id="n2_rhw3" name="txtScoreNum" xy="0,0" size="208,209" font="ui://fi64ihvqx1z56y" fontSize="16" align="center" vAlign="middle" letterSpacing="-10" autoSize="none" text="9999"/>
+    <text id="n5_asoc" name="txtMulNum" xy="0,129" size="207,54" font="ui://fi64ihvqasoca6" fontSize="20" align="center" vAlign="middle" autoSize="none" text="x9"/>
+    <loader id="n4_asoc" name="mask" xy="104,104" pivot="0.5,0.5" anchor="true" size="50,50" alpha="0.6" url="ui://fi64ihvqgxp875" align="center" vAlign="middle" color="#000000"/>
+  </displayList>
+</component>

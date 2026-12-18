@@ -27,6 +27,10 @@
     <component id="gh8wny" name="ButtonTestItem.xml" path="/components/"/>
     <component id="ek7snz" name="TestTableControl.xml" path="/moudules/"/>
     <component id="ek7so0" name="TestItemTableControl.xml" path="/moudules/TestItem/"/>
+    <component id="abch01" name="AlgoBench.xml" path="/" exported="true"/>
+    <component id="abch02" name="TestItemAlgo.xml" path="/moudules/TestItem/"/>
+    <component id="abch03" name="AlgoRoundItem.xml" path="/components/" exported="true"/>
+    <component id="abch04" name="AlgoRoundBox.xml" path="/moudules/" exported="true"/>
   </resources>
   <publish name="" path="../../Assets/GameRes/Games/Common/FGUIs" packageCount="2"/>
 </packageDescription>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1,1">
+  <displayList>
+    <component id="n2_x1z5" name="reel1" src="x1z5r" fileName="moudules/Exhibition/ReelBtn.xml" xy="71,1061"/>
+    <component id="n1_x1z5" name="reel2" src="x1z5r" fileName="moudules/Exhibition/ReelBtn.xml" xy="296,1061"/>
+    <component id="n3_x1z5" name="reel3" src="x1z5r" fileName="moudules/Exhibition/ReelBtn.xml" xy="504,1061"/>
+    <component id="n4_x1z5" name="reel4" src="x1z5r" fileName="moudules/Exhibition/ReelBtn.xml" xy="715,1061"/>
+    <component id="n5_x1z5" name="reel5" src="x1z5r" fileName="moudules/Exhibition/ReelBtn.xml" xy="922,1061"/>
+    <component id="n0_x1z5" name="btnExhibition" src="x1z5q" fileName="moudules/Exhibition/ButtonExhibition.xml" xy="-5,297"/>
+  </displayList>
+</component>

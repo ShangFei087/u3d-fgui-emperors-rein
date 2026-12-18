@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<branchDescription>
+  <resources>
+    <image id="gxp874" name="sg_sym_major.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87i" name="sg_sym_mini.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="gxp87j" name="sg_sym_minor.png" path="/images/gameMain/symbols/" exported="true"/>
+    <image id="x1z58" name="load_bg_txt.png" path="/images/popupGameLoading/"/>
+    <image id="x1z51a" name="load_txt_loading.png" path="/images/popupGameLoading/"/>
+    <image id="x1z55a" name="免费游戏-中文.png" path="/images/payTable/"/>
+    <image id="x1z55c" name="蟠桃园-中文.png" path="/images/payTable/"/>
+    <image id="x1z55e" name="中奖表-中文.png" path="/images/payTable/"/>
+    <image id="x1z55g" name="中奖线-中文.png" path="/images/payTable/"/>
+    <image id="x1z55i" name="主游戏-中文.png" path="/images/payTable/"/>
+    <image id="x1z560" name="fg_txt_free spins.png" path="/images/gameMain/freeGame/"/>
+    <image id="x1z56v" name="sg_txt_respins.png" path="/images/gameMain/bonusGame/"/>
+  </resources>
+</branchDescription>

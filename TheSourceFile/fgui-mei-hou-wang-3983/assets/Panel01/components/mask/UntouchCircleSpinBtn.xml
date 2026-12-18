@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="208,211">
+  <displayList>
+    <image id="n0_x1z5" name="n0" src="x1z55" fileName="images/btn/circle_24.png" xy="12,14" pivot="0.5,0.5" size="183,183" aspect="true" alpha="0.5" color="#000000"/>
+  </displayList>
+</component>

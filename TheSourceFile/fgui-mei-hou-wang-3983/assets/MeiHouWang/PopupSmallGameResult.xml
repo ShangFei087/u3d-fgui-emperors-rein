@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <component id="n0_asoc" name="anchorSmallResult" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <text id="n2_asoc" name="txtScoreWin" xy="12,1155" size="1057,121" font="ui://fi64ihvqnyj880" fontSize="12" align="center" vAlign="middle" autoSize="none" text="999,999.999"/>
+    <component id="n1_asoc" name="btnCollect" src="nyj881" fileName="components/ButtonCom.xml" xy="328,1415" size="425,122" alpha="0"/>
+  </displayList>
+</component>

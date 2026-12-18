@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1,1">
+  <displayList>
+    <graph id="n0_x1z5" name="mask" xy="0,0" size="1080,1920" type="rect" lineColor="#80000000" fillColor="#80000000"/>
+    <image id="n1_x1z5" name="n1" src="x1z5t" fileName="images/instructions/ng_bor_smsk.png" xy="-56,113"/>
+    <component id="n6_x1z5" name="introduce" src="x1z514" fileName="moudules/payTable1/Introduce.xml" xy="102,232"/>
+    <component id="n3_x1z5" name="btnPrev" src="x1z513" fileName="moudules/payTable1/BtnNext.xml" xy="201,1764"/>
+    <component id="n4_x1z5" name="btnNect" src="x1z513" fileName="moudules/payTable1/BtnNext.xml" xy="801,1760" scale="-1,1"/>
+    <component id="n5_x1z5" name="btnBackGame" src="x1z512" fileName="moudules/payTable1/BtnBackGame.xml" xy="310,1741"/>
+  </displayList>
+</component>

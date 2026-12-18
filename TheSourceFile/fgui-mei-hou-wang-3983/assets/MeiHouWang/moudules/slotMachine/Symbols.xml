@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="220,600">
+  <displayList>
+    <component id="n1_gxp8" name="symbol01" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,-410"/>
+    <component id="n2_gxp8" name="symbol02" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,-210"/>
+    <component id="n3_gxp8" name="symbol03" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,-10"/>
+    <component id="n4_gxp8" name="symbol04" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,190"/>
+    <component id="n5_gxp8" name="symbol05" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,390"/>
+    <component id="n6_gxp8" name="symbol06" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,590"/>
+    <component id="n0_gxp8" name="symbol07" src="gxp87l" fileName="moudules/slotMachine/Symbol.xml" xy="0,790"/>
+  </displayList>
+</component>

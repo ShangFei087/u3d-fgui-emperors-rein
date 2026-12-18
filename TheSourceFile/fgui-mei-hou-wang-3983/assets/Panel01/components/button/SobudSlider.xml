@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="242,29" extention="Slider">
+  <displayList>
+    <image id="n3_x1z5" name="n3" src="x1z521" fileName="images/SetPanel/ng_num_gnjm2.png" xy="-1,-19" size="264,69"/>
+    <component id="n0_x1z5" name="n0" src="x1z517" fileName="components/button/SetPanel/SobudSliderBack.xml" xy="0,0" size="242,29">
+      <relation target="" sidePair="width-width,height-height"/>
+    </component>
+    <image id="n1_x1z5" name="bar" src="x1z534" fileName="images/SetPanel/ng_btn_ylt.png" xy="16,6" size="211,16"/>
+    <component id="n2_x1z5" name="grip" src="x1z519" fileName="components/button/SobudSlider_grip.xml" xy="211,-2">
+      <relation target="n1_x1z5" sidePair="right-right"/>
+    </component>
+  </displayList>
+  <Slider/>
+</component>

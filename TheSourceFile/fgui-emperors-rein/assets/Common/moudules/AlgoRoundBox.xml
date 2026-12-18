@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="780,620">
+  <displayList>
+    <list id="n0_abrd" name="menu" xy="0,0" size="780,620" overflow="scroll" defaultItem="ui://9ffscgs4abch03" autoClearItems="true">
+      <relation target="" sidePair="width-width,height-height"/>
+    </list>
+  </displayList>
+</component>

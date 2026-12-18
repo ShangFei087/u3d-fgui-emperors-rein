@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <component id="n1_nyj8" name="anchorFreeTrigger" src="gxp87s" fileName="components/anchorCom.xml" xy="493,977"/>
+    <component id="n2_nyj8" name="btnCollect" src="nyj881" fileName="components/ButtonCom.xml" xy="338,1402" size="410,101" alpha="0"/>
+    <richtext id="n3_nyj8" name="txtTotalFreeTime" xy="74,1026" size="918,194" font="ui://fi64ihvqnyj880" fontSize="30" align="center" vAlign="middle" leading="0" letterSpacing="-30" autoSize="none" text="99999"/>
+  </displayList>
+</component>

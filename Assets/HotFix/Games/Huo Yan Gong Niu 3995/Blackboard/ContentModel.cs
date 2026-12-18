@@ -48,7 +48,7 @@ namespace HuoYanGongNiu_3995
                 return m_Observable;
             }
         }
-        public PageName pageName => PageName.SlotZhuZaiJinBiPageGameMain;
+        public PageName pageName => PageName.HuoYanGongNiuPageGameMain;
 
         #region 游戏对象节点
         public GComponent goAnthorPanel

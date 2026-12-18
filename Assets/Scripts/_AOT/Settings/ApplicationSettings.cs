@@ -862,6 +862,8 @@ public class ApplicationSettingsEditor : Editor
             return "TreasuryPageLaunch";
         if (string.Equals(theme, "Treasury", StringComparison.OrdinalIgnoreCase))
             return "TreasuryPageLaunch";
+        if (string.Equals(theme, "CnStyle", StringComparison.OrdinalIgnoreCase))
+            return "TreasuryPageLaunch";
         return null;
     }
 

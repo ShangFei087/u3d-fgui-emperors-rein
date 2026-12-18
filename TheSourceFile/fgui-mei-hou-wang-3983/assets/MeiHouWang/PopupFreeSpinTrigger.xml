@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <component id="n0_nyj8" name="anchorFreeTrigger" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <component id="n1_nyj8" name="BtnStart" src="nyj881" fileName="components/ButtonCom.xml" xy="344,1459" size="397,113" alpha="0"/>
+  </displayList>
+</component>

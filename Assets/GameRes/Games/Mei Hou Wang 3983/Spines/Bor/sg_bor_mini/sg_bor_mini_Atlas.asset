@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6b194f808b1af6499c93410e504af42, type: 3}
+  m_Name: sg_bor_mini_Atlas
+  m_EditorClassIdentifier: 
+  atlasFile: {fileID: 4900000, guid: d4e567f46bf34104ca1dcd7ec5e16a10, type: 3}
+  materials:
+  - {fileID: 2100000, guid: a275e87c22be5ff48869830d0abaa053, type: 2}
+  - {fileID: 2100000, guid: ff783e233e16eb24a86398c318b44221, type: 2}
+  - {fileID: 2100000, guid: 74066bd451f52b643adc4a0f0411a6dc, type: 2}
+  - {fileID: 2100000, guid: 2c7e5d2ecdb013347b1b72b6118ca5a5, type: 2}
+  - {fileID: 2100000, guid: 66dbd665079894649a37e93c6add63bd, type: 2}
+  - {fileID: 2100000, guid: bc4bc54b3b936314db06e4a1d8fb8220, type: 2}
+  - {fileID: 2100000, guid: 30676f54a3b695245968f0e99591629c, type: 2}
