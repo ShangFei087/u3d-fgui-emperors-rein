@@ -1,13 +1,21 @@
 {
-  "updated_at": 1787625717302,
+  "updated_at": 1788577696840,
   "data": [
     {
       "agent_name": "EmperorsRein200",
       "app": "--",
-      "app_key": "ljz_debug_android_20260825104157",
+      "app_key": "ljz_Savage_debug_machine_20260905110816",
+      "app_version": "1.4.0",
+      "version_suggest": null,
+      "hotfix_url": "./debug/machine/1_4_0"
+    },
+    {
+      "agent_name": "EmperorsRein200",
+      "app": "--",
+      "app_key": "ljz_debug_machine_20260831142719",
       "app_version": "1.2.0",
       "version_suggest": null,
-      "hotfix_url": "./debug/android/1_2_0"
+      "hotfix_url": "./debug/machine/1_2_0"
     },
     {
       "agent_name": "EmperorsRein200",
