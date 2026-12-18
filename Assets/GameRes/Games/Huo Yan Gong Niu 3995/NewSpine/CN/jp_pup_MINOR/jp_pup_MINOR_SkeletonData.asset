@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1b3b4b945939a54ea0b23d3396115fb, type: 3}
-  m_Name: fg_pup_Start_SkeletonData
+  m_Name: jp_pup_MINOR_SkeletonData
   m_EditorClassIdentifier: 
   atlasAssets:
-  - {fileID: 11400000, guid: 57ce6628a4c8c98439c4d4e41ffebe8f, type: 2}
+  - {fileID: 11400000, guid: b3e3d8852a9a9a141a10597083f25b15, type: 2}
   scale: 0.01
-  skeletonJSON: {fileID: 4900000, guid: 97f15118e82f7544eafdf9b8f0fe3532, type: 3}
+  skeletonJSON: {fileID: 4900000, guid: 1d2609e479ad08b46b11c0f438cb255a, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0
@@ -28,4 +28,4 @@ MonoBehaviour:
   toAnimation: []
   duration: []
   defaultMix: 0.2
-  controller: {fileID: 0}
+  controller: {fileID: 9100000, guid: 99a3de523267aba44b915f19347860d1, type: 2}

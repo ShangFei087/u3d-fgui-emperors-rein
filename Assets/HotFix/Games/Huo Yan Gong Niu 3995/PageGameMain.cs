@@ -1,6 +1,5 @@
 using FairyGUI;
 using GameMaker;
-using MeiZhouHeiBao_3993;
 using Newtonsoft.Json;
 using PusherEmperorsRein;
 using SBoxApi;
@@ -89,7 +88,9 @@ namespace HuoYanGongNiu_3995
         private GameObject wheelTip, wheelTip2, wheelTip3, wheelEffect, wheelEffObj;
         private GameObject wheelTipObj, wheelTip2Obj, wheelTip3Obj;
         private GComponent gWheelTip, gWheelTip2, gWheelTip3;
-        private Animator wheelTipAnim, wheelTipAnim2, wheelTipAnim3;
+        private Animator[] wheelTipAnim = new Animator[2];
+        private Animator[] wheelTipAnim2 = new Animator[2];
+        private Animator[] wheelTipAnim3 = new Animator[2];
         private GTextField wheelWinCredit, collectedNums, wheelSpinTimesTxt;
         private bool isStartSpin, isEndSpin;
         private Transition freeTiggerInWheel;
@@ -181,6 +182,14 @@ namespace HuoYanGongNiu_3995
         MiniReelGroup uiJPMinorCtrl = new MiniReelGroup();
         MiniReelGroup uiJPMiniCtrl = new MiniReelGroup();
 
+        /// <summary>已处理的联网彩金订单，避免主机重发重复加分。</summary>
+        private readonly HashSet<long> _handledOnlineJackpotOrderIds = new HashSet<long>();
+
+
+        /// <summary>英文用原节点；cn / tw / hk 等走中文节点。</summary>
+        public bool isEnglish => I18nMgr.language == I18nLang.en;
+
+        public int curLang = 0;
 
         //测试按钮
         private GButton testBtn;
@@ -414,6 +423,7 @@ namespace HuoYanGongNiu_3995
             EventCenter.Instance.AddEventListener<EventData>(PanelEvent.ON_PANEL_INPUT_EVENT, OnClickSpinButton);
             EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
             EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
+            EventCenter.Instance.AddEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
             //EventCenter.Instance.AddEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
             //EventCenter.Instance.AddEventListener<EventData>("JackpotWinCredit", OnJackpotWinEvent);
 
@@ -434,6 +444,7 @@ namespace HuoYanGongNiu_3995
             EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_EVENT, OnStopSlot);
             EventCenter.Instance.RemoveEventListener<EventData>(PanelEvent.ON_PANEL_EVENT, OnBottomPanelReadyForPreload);
             EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
+            EventCenter.Instance.RemoveEventListener<WinJackpotInfo>(GlobalEvent.JackpotOnlineWin, OnJackpotOnLine);
             //EventCenter.Instance.RemoveEventListener<EventData>(SlotMachineEvent.ON_SLOT_DETAIL_EVENT, OnSlotDetailEvent);
             //EventCenter.Instance.RemoveEventListener<EventData>("JackpotWinCredit", OnJackpotWinEvent);
             if (goGameCtrl != null && goGameCtrl.activeSelf)
@@ -680,6 +691,10 @@ namespace HuoYanGongNiu_3995
             resetWheelTran = contentPane.GetTransition("WheelReset");
             showWheelTran = contentPane.GetTransition("ShowWheel");
 
+
+            creditsStart = contentPane.GetChild("anchorCreditStart").asCom;
+            creditsTarget = contentPane.GetChild("anchorCreditTarget").asCom;
+
             resetWheelTran.Play();
 
             GComponent loadAnchorJpBgEff = contentPane.GetChild("anchorJpEff").asCom;
@@ -767,6 +782,7 @@ namespace HuoYanGongNiu_3995
 
             smallGameReels = contentPane.GetChild("smallGameReels").asCom;
             jackpotTimes = contentPane.GetChild("jackpotGroup").asCom.GetChild("jackpotTimes").asTextField;
+            collectedStart = contentPane.GetChild("anchorCollectedStart").asCom;
 
             #region 预制体和GComponent绑定
             if (npcAnchor != loadNpc)
@@ -785,7 +801,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(gWheelTip);
                 gWheelTip = loadWheelTip;
                 wheelTipObj = GameObject.Instantiate(wheelTip);
-                wheelTipAnim = wheelTipObj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                wheelTipAnim[0] = wheelTipObj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                wheelTipAnim[1] = wheelTipObj.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(gWheelTip, wheelTipObj);
                 wheelTipObj.SetActive(false);
             }
@@ -795,7 +812,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(gWheelTip2);
                 gWheelTip2 = loadWheelTip2;
                 wheelTip2Obj = GameObject.Instantiate(wheelTip2);
-                wheelTipAnim2 = wheelTip2Obj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                wheelTipAnim2[0] = wheelTip2Obj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                wheelTipAnim2[1] = wheelTip2Obj.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(gWheelTip2, wheelTip2Obj);
                 wheelTip2Obj.SetActive(false);
             }
@@ -805,7 +823,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(gWheelTip3);
                 gWheelTip3 = loadWheelTip3;
                 wheelTip3Obj = GameObject.Instantiate(wheelTip3);
-                wheelTipAnim3 = wheelTip3Obj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                wheelTipAnim3[0] = wheelTip3Obj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                wheelTipAnim3[1] = wheelTip3Obj.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(gWheelTip3, wheelTip3Obj);
                 wheelTip3Obj.SetActive(false);
             }
@@ -829,12 +848,12 @@ namespace HuoYanGongNiu_3995
                 changeIconAnim = GameObject.Instantiate(changeIconAnimPre);
                 GameCommon.FguiUtils.AddWrapper(anchorChangeIconAnim, changeIconAnim);
                 anchorChangeIconAnim.visible = false;
-
-                StartChangeIcon = contentPane.GetTransition("StartChangeIcon");
-                EndChangeIcon = contentPane.GetTransition("EndChangeIcon");
             }
 
-            if(eagleIcon != loadEagleIcon)
+            StartChangeIcon = contentPane.GetTransition("StartChangeIcon");
+            EndChangeIcon = contentPane.GetTransition("EndChangeIcon");
+
+            if (eagleIcon != loadEagleIcon)
             {
                 GameCommon.FguiUtils.DeleteWrapper(eagleIcon);
                 eagleIcon = loadEagleIcon;  
@@ -885,8 +904,6 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(creditsReward);
                 creditsEff = GameObject.Instantiate(creditsEffPrefab);
                 GameCommon.FguiUtils.AddWrapper(creditsReward, creditsEff);
-                creditsStart = contentPane.GetChild("anchorCreditStart").asCom;
-                creditsTarget = contentPane.GetChild("anchorCreditTarget").asCom;
             }
 
             if (collectedReward == null)
@@ -895,7 +912,6 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(collectedReward);
                 collectEff = GameObject.Instantiate(collectedEffPrefab);
                 GameCommon.FguiUtils.AddWrapper(collectedReward, collectEff);
-                collectedStart = contentPane.GetChild("anchorCollectedStart").asCom;
                 
             }
 
@@ -1197,32 +1213,13 @@ namespace HuoYanGongNiu_3995
                 yield break;
             }
 
-            //检查是否启用在线彩金
-            //根据运行环境（模拟或实际）请求彩金数据
-            if (SBoxModel.Instance.isJackpotOnLine)
+            if (SBoxModel.Instance.isJackpotOnLine
+                && ClientWS.Instance != null
+                && ClientWS.Instance.CurNetStatus == NET_STATUS.NET_STATUS_CONNECTED)
             {
-                if (ApplicationSettings.Instance.isMock)
-                {
-                    // 模拟在线彩金中奖数据
-                    MachineDataManager.Instance.RequestJackpotOnLine();
-                }
-                else
-                {
-                    /*
-                    JackpotOnLineManager.Instance.RequestsJackpotOnLineData(
-                        new JackBetInfo
-                        {
-                            seat = 1,  // 固定死
-                            bet = (int)_contentBB.Instance.totalBet,  // 总压注
-                            betPercent = 100, // 固定死
-                            scoreRate =  _consoleBB.Instance.jackpotScoreRate,      //10000,  // 1 除以 币值 乘以 1000 整形   （联网彩金分值比 ：只能该币值）
-                            JPPercent =  _consoleBB.Instance.jackpotPercent,    //5  // 千分之几（1 - 100 可调 ；名称： 联网彩金比（千分）  ）
-                        },
-                        null, null
-                    );
-                    */
-                }
+                RequestOnlineJackpotBetByCurrentBet();
             }
+
 
             //开始滚动
             slotMachineCtrl.BeginSpin();
@@ -1276,13 +1273,19 @@ namespace HuoYanGongNiu_3995
                 }
             }
 
-
             yield return WaitCoinPushSpinEnd();
 
 
             //线赢的数据
             List<SymbolWin> winList = ContentModel.Instance.winList;
             long allWinCredit = 0;
+
+            #region 先进行彩金单独加分，防止事件产生时断电导致断电重连时再次进入下面分数对不上
+
+            yield return ShowOnlineJackpotPopups();
+
+            #endregion
+
 
             #region Win
             //普通赢
@@ -1339,12 +1342,6 @@ namespace HuoYanGongNiu_3995
                     //bigwin弹窗
                     yield return BigWinPopup(winLevelType, ContentModel.Instance.baseGameWinCredit);
                 }
-                else
-                {
-                    // 普通赢钱处理
-                    bool isAddToCredit = totalWinLineCredit > ContentModel.Instance.totalBet * 4;
-                    slotMachineCtrl.SendPrepareTotalWinCreditEvent(totalWinLineCredit, isAddToCredit);
-                }
 
                 //加钱动画
                 //MainBlackboardController.Instance.AddMyTempCredit(totalWinLineCredit, true, isAddCreditAnim);
@@ -1395,7 +1392,6 @@ namespace HuoYanGongNiu_3995
                 yield return new WaitUntil(() => isNext == true);
                 isNext = false;
             }
-
 
             // 本剧同步玩家金钱
             MainBlackboardController.Instance.SyncMyTempCreditToReal(true);
@@ -1485,22 +1481,24 @@ namespace HuoYanGongNiu_3995
         {
             FreeGameInit();
 
+            curLang = isEnglish ? 0 : 1;
+
             slotMachineCtrl.SkipWinLine(false);
             slotMachineCtrl.CloseSlotCover();
 
             
             wheelTipObj.SetActive(true);
-            PlayAnim(wheelTipAnim, "Wheel_in");
+            PlayAnim(wheelTipAnim[curLang], "Wheel_in", true, wheelTipObj);
 
             yield return new WaitForSeconds(2f);
 
-            PlayAnim(wheelTipAnim, "Wheel_out");
+            PlayAnim(wheelTipAnim[curLang], "Wheel_out");
 
             yield return new WaitForSeconds(1f);
 
             wheelTipObj.SetActive(false);
             wheelTip2Obj.SetActive(true); 
-            PlayAnim(wheelTipAnim2, "Collect_in");
+            PlayAnim(wheelTipAnim2[curLang], "Collect_in", true, wheelTip2Obj);
             isStartSpin = false;
             isEndSpin = false;
             mono.updateHandle.AddListener(WheelTrun);
@@ -1532,7 +1530,7 @@ namespace HuoYanGongNiu_3995
 
             yield return new WaitUntil(() => isStartSpin == true);
 
-            PlayAnim(wheelTipAnim2, "Collect_out");
+            PlayAnim(wheelTipAnim2[curLang], "Collect_out");
 
             yield return new WaitForSeconds(1f);
             wheelTip2Obj.SetActive(false);
@@ -1542,7 +1540,7 @@ namespace HuoYanGongNiu_3995
             wheelWinCredit.alpha = 1;
 
             wheelTip3Obj.SetActive(true); 
-            PlayAnim(wheelTipAnim3, "3X_in");
+            PlayAnim(wheelTipAnim3[curLang], "3X_in", true, wheelTip3Obj);
 
             yield return new WaitUntil(() => isWheelSpin == false);
 
@@ -1654,7 +1652,7 @@ namespace HuoYanGongNiu_3995
 
             collectedNums.alpha = 0;
             wheelWinCredit.alpha = 0;
-            PlayAnim(wheelTipAnim3, "3X_out");
+            PlayAnim(wheelTipAnim3[curLang], "3X_out");
             StopEffectAnim(Win);
             yield return new WaitForSeconds(0.85f);
             wheelTip3Obj.SetActive(false);
@@ -1704,6 +1702,12 @@ namespace HuoYanGongNiu_3995
             ChangeBGPanel(0); 
             PlayAnim(npcAnim, "idle");
 
+
+            ContentModel.Instance.freeSpinTotalTimes = 0;
+            ContentModel.Instance.freeSpinPlayTimes = 0;
+            ContentModel.Instance.PendingAlgoFreeSettle = false;
+            FreeSpinSessionStoreG3995.FinishAndClearAll();
+
             slotMachineCtrl.SkipWinLine(true);
             successCallback?.Invoke();
         }
@@ -1727,6 +1731,7 @@ namespace HuoYanGongNiu_3995
         IEnumerator GameFreeSpinOnce(Action successCallback, Action<string> errorCallback)
         {
             OnGameReset();
+
 
             ContentModel.Instance.isSpin = true;
             LockStopButton();
@@ -1872,14 +1877,6 @@ namespace HuoYanGongNiu_3995
 
                     slotMachineCtrl.SkipWinLine(false);
                 }
-                else
-                {
-                    // 总线赢分（同步？？）
-                    bool isAddToCredit = totalWinLineCredit > TotalBet * 4;
-                    slotMachineCtrl.SendPrepareTotalWinCreditEvent(totalWinLineCredit, isAddToCredit);
-                }
-
-
 
                 // 总线赢分事件
                 slotMachineCtrl.SendTotalWinCreditEvent(_allWinCredit);
@@ -1889,6 +1886,7 @@ namespace HuoYanGongNiu_3995
                 ContentModel.Instance.freeOnceCredit = totalWinLineCredit;
 
             }
+
 
             #endregion
 
@@ -2380,8 +2378,14 @@ namespace HuoYanGongNiu_3995
         }
 
         //播放指定动画
-        private void PlayAnim(Animator animator, string animName)
+        private void PlayAnim(Animator animator, string animName, bool changeVisiable = false, GameObject gameObj = null)
         {
+            if (changeVisiable && gameObj != null)
+            {
+                int tempIndex = isEnglish ? 1 : 0;
+                gameObj.transform.GetChild(0).GetChild(tempIndex).gameObject.SetActive(false);
+                gameObj.transform.GetChild(0).GetChild(curLang).gameObject.SetActive(true);
+            }
             animator.Rebind();
             animator.Play(animName);
             animator.Update(0f);
@@ -3594,6 +3598,119 @@ namespace HuoYanGongNiu_3995
             OnGameReset();
             _allWinCredit = 0;
             FreeSpinSessionStoreG3995.FinishAndClearAll();
+        }
+
+        /// <summary>向大厅彩金主机上报本局押分。</summary>
+        private void RequestOnlineJackpotBetByCurrentBet()
+        {
+            try
+            {
+                JackBetInfo betInfo = new JackBetInfo()
+                {
+                    gameType = 300,
+                    seat = 1,
+                    bet = (int)TotalBet * 100,
+                    betPercent = 1 * 100,
+                    scoreRate = 1 * 1000,
+                    JPPercent = 5 * 1000,
+                };
+                NetMessageController.Instance.SendJackBet(new List<JackBetInfo> { betInfo });
+            }
+            catch (Exception ex)
+            {
+                DebugUtils.LogError($"请求大厅彩金下注失败: {ex.Message}");
+            }
+        }
+
+        /// <summary>大厅彩金中奖：去重、入库、通知算法卡。界面弹窗等本局玩法结束后再播。</summary>
+        private void OnJackpotOnLine(WinJackpotInfo winInfo)
+        {
+            try
+            {
+                if (winInfo == null)
+                    return;
+
+                if (_handledOnlineJackpotOrderIds.Contains(winInfo.orderId))
+                    return;
+
+                _handledOnlineJackpotOrderIds.Add(winInfo.orderId);
+                ContentModel.Instance.jpOnlineWin.Add(winInfo);
+
+                int jpLevel = winInfo.jackpotId + 1;
+                string jpName = GetOnlineJackpotName(winInfo.jackpotId);
+                long winCredit = winInfo.win;
+                long creditBefore = MainBlackboardController.Instance.myRealCredit;
+                long creditAfter = creditBefore + winCredit;
+                string gameUID = MachineDataG3995Controller.Instance.EnsureGameGuid();
+                TableJackpotRecordAsyncManager.Instance.AddJackpotRecord(jpLevel, jpName, winCredit, creditBefore, creditAfter, gameUID, winInfo.time);
+
+                SBoxPlayerAccount account = SBoxModel.Instance.SboxPlayerAccount;
+                if (account == null)
+                {
+                    DebugUtils.LogError("通知算法卡赢得联网彩金失败: 玩家账号为空");
+                    return;
+                }
+
+                SBoxWinNetJackpotInfo sBoxWinNetJackpotInfo = new SBoxWinNetJackpotInfo()
+                {
+                    MachineId = int.Parse(SBoxModel.Instance.MachineId),
+                    PlayerId = account.PlayerId,
+                    JackpotType = jpLevel,
+                    JackpotWins = winCredit,
+                };
+                MachineDataManager02.Instance.RequestJackpotOnline(sBoxWinNetJackpotInfo, (res) =>
+                {
+                    Debug.Log("通知算法卡赢得联网彩金");
+                    JSONNode data = JSONNode.Parse((string)res);
+                    long jackpotWins = (long)data["JackpotWins"];
+                    long realBefore = MainBlackboardController.Instance.myRealCredit;
+                    MainBlackboardController.Instance.SetMyRealCredit(realBefore + jackpotWins);
+                }, (BagelCodeError err) =>
+                {
+                    DebugUtils.Log(err.msg);
+                });
+            }
+            catch (Exception ex)
+            {
+                DebugUtils.LogError($"处理大厅彩金中奖下发失败: {ex.Message}");
+            }
+        }
+
+        /// <summary>联网彩金档位名称。0 Grand，1 Major，2 Minor，3 Mini。</summary>
+        private static string GetOnlineJackpotName(int jackpotId)
+        {
+            switch (jackpotId)
+            {
+                case 0: return "Grand";
+                case 1: return "Major";
+                case 2: return "Minor";
+                case 3: return "Mini";
+                default: return "Unknown";
+            }
+        }
+
+        /// <summary>逐条播放联网彩金弹窗。</summary>
+        private IEnumerator ShowOnlineJackpotPopups()
+        {
+            while (ContentModel.Instance.jpOnlineWin.Count > 0)
+            {
+                WinJackpotInfo data = ContentModel.Instance.jpOnlineWin[0];
+                ContentModel.Instance.jpOnlineWin.RemoveAt(0);
+
+                long winCredit = data.win;
+                MainBlackboardController.Instance.AddMyTempCredit(winCredit, true, true);
+
+                bool closed = false;
+                PageManager.Instance.OpenPageAsync(PageName.MeiZhouHeiBaoPopupOnlineJackpot,
+                    new EventData<Dictionary<string, object>>("", new Dictionary<string, object>
+                    {
+                        ["winCredit"] = winCredit,
+                        ["jackpotType"] = data.jackpotId,
+                    }),
+                    (res) => { closed = true; });
+
+                yield return new WaitUntil(() => closed);
+            }
         }
 
         /// <summary>用本地彩金值刷新顶部 Major/Minor/Mini 数字滚轮。</summary>

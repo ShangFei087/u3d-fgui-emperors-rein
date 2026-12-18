@@ -26,7 +26,7 @@ namespace HuoYanGongNiu_3995
 
         //大奖动画预制体
         private GameObject goFgCloneGrand, goFgCloneMajor, goFgCloneMinor, goFgCloneMini, go;
-        private Animator animator;
+        private Animator[] animator = new Animator[2];
         private bool isClose;
 
         Action jackpotAction;
@@ -38,6 +38,11 @@ namespace HuoYanGongNiu_3995
         private List<TimerCallback> _activeTimers = new List<TimerCallback>(); // 活跃定时器列表
         private TimerCallback _autoModeSimulatedClick; 
         private const float AutoModeSimulateClickDelaySeconds = 3f;
+
+        /// <summary>英文用原节点；cn / tw / hk 等走中文节点。</summary>
+        public bool isEnglish => I18nMgr.language == I18nLang.en;
+
+        public int curLang = 0;
 
         //Pag播放
         private const string GamePagFolder = "Games/Xing Yun Zhi Lun 3998/Pag";
@@ -101,6 +106,7 @@ namespace HuoYanGongNiu_3995
         public override void OnOpen(PageName name, EventData data)
         {
             base.OnOpen(name, data);
+            curLang = isEnglish ? 0 : 1;
             InitParam(data);
         }
 
@@ -117,7 +123,8 @@ namespace HuoYanGongNiu_3995
             {
                 GameCommon.FguiUtils.DeleteWrapper(goAnchor);
                 go = GameObject.Instantiate(goFgCloneMini);
-                animator = go.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                animator[0] = go.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                animator[1] = go.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 goAnchor = lodAnchorBG;
                 GameCommon.FguiUtils.AddWrapper(goAnchor, go);
             }
@@ -214,12 +221,19 @@ namespace HuoYanGongNiu_3995
                     GameObject.Destroy(go);
                     go = null;  
                 }
+                int tempIndex = isEnglish ? 1 : 0;
 
                 GameCommon.FguiUtils.DeleteWrapper(goAnchor);
                 go = GameObject.Instantiate(goFgClone);
-                animator = go.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+
+                GameObject tempObj = go.transform.GetChild(0).GetChild(curLang).gameObject;
+                tempObj.SetActive(true);
+                go.transform.GetChild(0).GetChild(tempIndex).gameObject.SetActive(false);
+
+                animator[0] = go.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                animator[1] = go.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 goAnchor = lodAnchorBG;
-                ChangeParent(credit, go, "Anchor/Spine Mecanim GameObject/SkeletonUtility-SkeletonRoot/root/All/All2/bone6/MAJOR frame", -3.44f, 0.8f);
+                ChangeParent(credit, tempObj, "SkeletonUtility-SkeletonRoot/root/All/All2/bone6/MAJOR frame", -3.44f, 0.8f);
                 GameCommon.FguiUtils.AddWrapper(goAnchor, go);
             }
         }
@@ -253,9 +267,9 @@ namespace HuoYanGongNiu_3995
 
         private void PlayAnim(string animName)
         {
-            animator.Rebind();
-            animator.Play(animName, -1, 0f);
-            animator.Update(0f);
+            animator[curLang].Rebind();
+            animator[curLang].Play(animName, -1, 0f);
+            animator[curLang].Update(0f);
         }
 
         public void SpinDown()

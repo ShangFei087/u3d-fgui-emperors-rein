@@ -68,7 +68,7 @@ namespace MeiZhouHeiBao_3993
             PageName.MeiZhouHeiBaoPopupSmallGameTrigger,
             PageName.MeiZhouHeiBaoPopupSmallGameResult,
             PageName.MeiZhouHeiBaoPopupSmallGameJackpotWin,
-            PageName.MeiZhouHeiBaoPopupOnlineJackpot
+            PageName.MeiZhouHeiBaoPopupOnlineJackpot,
         };
         /// <summary>加载条。</summary>
         private GProgressBar _progressBar;

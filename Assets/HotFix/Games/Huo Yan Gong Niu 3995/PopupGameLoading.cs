@@ -35,7 +35,7 @@ namespace HuoYanGongNiu_3995
 
         private static readonly string[] PagPreloadFiles =
         {
-            //"fg_pup_Collect_bmp/fg_Collect_tran.pag",
+            "fg_pup_Collect_bmp/fg_Collect_tran.pag",
             //"fg_pup_Collect_bmp/fg_pup_Collect_idle_bmp.pag",
             //"fg_pup_Collect_bmp/fg_pup_Collect_out_bmp.pag",
             //"fg_pup_Collect_bmp/fg_pup_Collect_start_bmp.pag",
@@ -48,11 +48,8 @@ namespace HuoYanGongNiu_3995
             //"jp_pup_Collect_bmp/jp_pup_Collect_idle_bmp.pag",
             //"jp_pup_Collect_bmp/jp_pup_Collect_out_bmp.pag",
             //"jp_pup_Collect_bmp/jp_pup_Collect_start_bmp.pag",
-            //"jp_tran_huoqiu_bmp/jp_tran_huoqiuda.pag",
-            //"jp_tran_huoqiu_bmp/jp_tran_huoqiuxiao.pag",
-            //"ng_pup_BigWin_bmp/ng_pup_BigWin_da_bmp.pag",
-            //"ng_pup_BigWin_bmp/ng_pup_BigWin_small_bmp.pag",
-            //"ng_pup_BigWin_bmp/ng_pup_BigWin_zhong_bmp.pag",
+            "jp_tran_huoqiu_bmp/jp_tran_huoqiuda.pag",
+            "jp_tran_huoqiu_bmp/jp_tran_huoqiuxiao.pag",
         };
 
         protected override void OnInit()
@@ -156,6 +153,7 @@ namespace HuoYanGongNiu_3995
                 PageName.HuoYanGongNiuPopupJackpotResult,
                 PageName.HuoYanGongNiuPopupJackpotExit,
                 PageName.HuoYanGongNiuPopupBigWin,
+                PageName.MeiZhouHeiBaoPopupOnlineJackpot,
             };
 
             _preloadTotal = pages.Length;

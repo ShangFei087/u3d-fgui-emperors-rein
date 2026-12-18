@@ -11,11 +11,9 @@
     <component id="q4s8n" name="PageGameMain.xml" path="/" exported="true"/>
     <image id="q4s8o" name="ng_bottom.png" path="/images/gameNormal/TipFrame/" exported="true"/>
     <image id="q4s8p" name="ng_frame.png" path="/images/gameNormal/TipFrame/" exported="true"/>
-    <image id="q4s8q" name="ng_sym_wheel_spin.png" path="/images/gameNormal/TipFrame/" exported="true"/>
     <image id="q4s8r" name="ng_wheel-spin.png" path="/images/gameNormal/TipFrame/" exported="true"/>
     <image id="q4s8s" name="ng_+free game.png" path="/images/gameNormal/Wheel/" exported="true"/>
     <image id="q4s8t" name="ng_sym_Turntable_Taurus.png" path="/images/gameNormal/Wheel/" exported="true"/>
-    <image id="q4s8u" name="ng_sym_Turntable_wheel.png" path="/images/gameNormal/Wheel/" exported="true"/>
     <image id="q4s8w" name="ng_Turntable_bottom.png" path="/images/gameNormal/Wheel/" exported="true"/>
     <image id="q4s8y" name="ng_Turntable_center_2.png" path="/images/gameNormal/Wheel/" exported="true"/>
     <image id="q4s812" name="ng_Turntable_FREE.png" path="/images/gameNormal/Wheel/" exported="true"/>

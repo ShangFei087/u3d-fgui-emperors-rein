@@ -1,4 +1,3 @@
-using CaiFuHuoChe_3996;
 using FairyGUI;
 using GameMaker;
 using SlotMaker;
@@ -20,7 +19,8 @@ namespace HuoYanGongNiu_3995
 
         private EventData _data;
 
-        private Animator spineAnim, effAnim;
+        private Animator effAnim;
+        private Animator[] spineAnim = new Animator[2];
         private GameObject goAnchorSpineObj, go, anchorEffPre, anchorEffObj;
 
         private List<TimerCallback> _activeTimers = new List<TimerCallback>(); // 活跃定时器列表
@@ -31,6 +31,11 @@ namespace HuoYanGongNiu_3995
 
         private const float AutoModeSimulateClickDelaySeconds = 3f;
         private TimerCallback _autoModeSimulatedClick;
+
+        /// <summary>英文用原节点；cn / tw / hk 等走中文节点。</summary>
+        public bool isEnglish => I18nMgr.language == I18nLang.en;
+
+        public int curLang = 0;
 
         //Pag播放
         private const string GamePagFolder = "Games/Huo Yan Gong Niu 3995/Pag/fg_pup_Collect_bmp";
@@ -98,9 +103,10 @@ namespace HuoYanGongNiu_3995
             //GameSoundHelper.Instance.PlayMusicSingle(SoundKey.FreeSpinTriggerBG);
 
             base.OnOpen(name, data);
+
             InitParam(data);
 
-            PlayAnim(spineAnim, "in");
+            PlayAnim(spineAnim[curLang], "in");
             PlayAnim(effAnim, "all_idle");
 
 
@@ -135,9 +141,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(anchorBg);
                 anchorBg = loadAnchor;
                 goAnchorSpineObj = GameObject.Instantiate(go);
-                spineAnim = goAnchorSpineObj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
-                ChangeParent(exitBtn, goAnchorSpineObj, "Anchor/Spine Mecanim GameObject (fg_pup_Collect)/SkeletonUtility-SkeletonRoot/root/all/COLLECT", -1.98f, 0.78f);
-                ChangeParent(sorceTxt, goAnchorSpineObj, "Anchor/Spine Mecanim GameObject (fg_pup_Collect)/SkeletonUtility-SkeletonRoot/root/all/FREE GAMNS", -5.56f, 0.9f);
+                spineAnim[0] = goAnchorSpineObj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                spineAnim[1] = goAnchorSpineObj.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(anchorBg, goAnchorSpineObj);
             }
 
@@ -157,7 +162,7 @@ namespace HuoYanGongNiu_3995
             preLoadedCallback?.Invoke();
 
             if (!isOpen) return;
-
+            ChooseSkin();
 
             exitBtn.touchable = false;
             exitBtn.onClick.Clear();
@@ -208,7 +213,7 @@ namespace HuoYanGongNiu_3995
             if (isClose) return;
             isClose = true;
 
-            PlayAnim(spineAnim, "out");
+            PlayAnim(spineAnim[curLang], "out");
 
             effAnim.Rebind();
             effAnim.Update(0f);
@@ -229,6 +234,22 @@ namespace HuoYanGongNiu_3995
             });
         }
 
+
+        private void ChooseSkin()
+        {
+            curLang = isEnglish ? 0 : 1;
+            if (goAnchorSpineObj != null)
+            {
+                GameObject transObj = goAnchorSpineObj.transform.GetChild(0).GetChild(curLang).gameObject;
+                transObj.SetActive(true);
+                int tempIndex = isEnglish ? 1 : 0;
+                goAnchorSpineObj.transform.GetChild(0).GetChild(tempIndex).gameObject.SetActive(false);
+
+                ChangeParent(exitBtn, transObj, "SkeletonUtility-SkeletonRoot/root/all/COLLECT", -1.98f, 0.78f);
+                ChangeParent(sorceTxt, transObj, "SkeletonUtility-SkeletonRoot/root/all/FREE GAMNS", -5.56f, 0.9f);
+            }
+
+        }
 
         private void PlayAnim(Animator animator, string animName)
         {

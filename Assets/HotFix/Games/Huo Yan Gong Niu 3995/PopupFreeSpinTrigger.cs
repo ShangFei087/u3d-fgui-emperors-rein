@@ -19,7 +19,8 @@ namespace HuoYanGongNiu_3995
 
         private EventData _data;
 
-        private Animator spineAnim, effAnim;
+        private Animator effAnim;
+        private Animator[] spineAnim = new Animator[2];
         private GameObject goAnchorSpineObj, goAnchorSpine, anchorEffObj, anchorEffPre;
 
         private List<TimerCallback> _activeTimers = new List<TimerCallback>(); // 活跃定时器列表
@@ -30,10 +31,15 @@ namespace HuoYanGongNiu_3995
         private const float AutoModeSimulateClickDelaySeconds = 3f;
         private TimerCallback _autoModeSimulatedClick;
 
+        /// <summary>英文用原节点；cn / tw / hk 等走中文节点。</summary>
+        public bool isEnglish => I18nMgr.language == I18nLang.en;
+
+        public int curLang = 0;
+
         ////Pag播放
         private const string GamePagFolder = "Games/Huo Yan Gong Niu 3995/Pag/fg_pup_Collect_bmp";
         private PagSlotBinding effectPag;
-        private string[] stageName = { "fg_pup_Collect_start_bmp.pag", "fg_pup_Collect_idle_bmp.pag", "fg_pup_Collect_out_bmp.pag", "fg_Collect_tran.pag" };
+        //private string[] stageName = { "fg_pup_Collect_start_bmp.pag", "fg_pup_Collect_idle_bmp.pag", "fg_pup_Collect_out_bmp.pag", "fg_Collect_tran.pag" };
 
         protected override void OnInit()
         {
@@ -90,6 +96,7 @@ namespace HuoYanGongNiu_3995
         public override void OnOpen(PageName name, EventData data)
         {
             base.OnOpen(name, data);
+
             InitParam(data);
         }
 
@@ -97,8 +104,8 @@ namespace HuoYanGongNiu_3995
         public override void OnClose(EventData data = null)
         {
             //effectPag.StopWithDefaults();
-
             StopAll();
+
             base.OnClose(data);
         }
 
@@ -119,9 +126,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(anchorBg);
                 anchorBg = loadAnchor;
                 goAnchorSpineObj = GameObject.Instantiate(goAnchorSpine);
-                spineAnim = goAnchorSpineObj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
-                ChangeParent(timeImage, goAnchorSpineObj, "Anchor/Spine Mecanim GameObject (fg_pup_Start)/SkeletonUtility-SkeletonRoot/root/all/number", -3.8f, 1.5f);
-                ChangeParent(btnStart, goAnchorSpineObj, "Anchor/Spine Mecanim GameObject (fg_pup_Start)/SkeletonUtility-SkeletonRoot/root/all/START", -1.96f, 0.8f);
+                spineAnim[0] = goAnchorSpineObj.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                spineAnim[1] = goAnchorSpineObj.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(anchorBg, goAnchorSpineObj);
             }
 
@@ -135,12 +141,14 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.AddWrapper(anchorEff, anchorEffObj);
             }
 
-            EnsureMainPagSlot();
+            //EnsureMainPagSlot();
 
             preLoadedCallback?.Invoke();
 
             if (!isOpen) return;
-            PlayAnim(spineAnim ,"in");
+            ChooseSkin();
+
+            PlayAnim(spineAnim[curLang],"in");
             PlayAnim(effAnim, "all_idle");
 
             //打开时设置免费游戏的免费次数
@@ -194,7 +202,7 @@ namespace HuoYanGongNiu_3995
             if (isClose) return;
             isClose = true;
 
-            PlayAnim(spineAnim, "out");
+            PlayAnim(spineAnim[curLang], "out");
             timeImage.alpha = 0;
 
             effAnim.Rebind();
@@ -203,11 +211,11 @@ namespace HuoYanGongNiu_3995
             //effectPag.StopWithDefaults();
             //effectPag.Play(stageName[2], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale,new PagPlayCallbacks(stopAfterFinished: true));
 
-            AddTimer(1.8f, (object obj) =>
-            {
-                effectPag.StopWithDefaults();
-                effectPag.Play(stageName[3], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale, new PagPlayCallbacks(onFinished: () => effectPag?.StopWithDefaults(), stopAfterFinished: true));
-            });
+            //AddTimer(1.8f, (object obj) =>
+            //{
+            //    effectPag.StopWithDefaults();
+            //    effectPag.Play(stageName[3], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale, new PagPlayCallbacks(onFinished: () => effectPag?.StopWithDefaults(), stopAfterFinished: true));
+            //});
 
             AddTimer(2.8f, (object obj) =>
             {
@@ -215,6 +223,20 @@ namespace HuoYanGongNiu_3995
             });
         }
 
+
+        private void ChooseSkin()
+        {
+            curLang = isEnglish ? 0 : 1;
+            if (goAnchorSpineObj != null)
+            {
+                GameObject transObj = goAnchorSpineObj.transform.GetChild(0).GetChild(curLang).gameObject;
+                transObj.SetActive(true);
+                int tempIndex = isEnglish ? 1 : 0;
+                goAnchorSpineObj.transform.GetChild(0).GetChild(tempIndex).gameObject.SetActive(false);
+                ChangeParent(timeImage, transObj, "SkeletonUtility-SkeletonRoot/root/all/number", -3.8f, 1.5f);
+                ChangeParent(btnStart, transObj, "SkeletonUtility-SkeletonRoot/root/all/START", -1.96f, 0.8f);
+            }
+        }
 
         private void PlayAnim(Animator animator, string animName)
         {

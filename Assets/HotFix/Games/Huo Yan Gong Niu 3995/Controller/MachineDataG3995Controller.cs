@@ -165,6 +165,8 @@ namespace HuoYanGongNiu_3995
             ContentModel.Instance.isFreeSpinTrigger = false;
             ContentModel.Instance.isJackpotSpinTrigger = false;
 
+            ContentModel.Instance.PendingAlgoFreeSettle = false;
+
             int openType = (int)res["OpenType"];
             int resultType = (int)res["ResultType"];
             int lineNum = (int)res["lineNum"];
@@ -539,6 +541,7 @@ namespace HuoYanGongNiu_3995
             // 记录游戏数据到数据库
             Record(totalBet, res);
 
+
             return true;
         }
 
@@ -556,275 +559,18 @@ namespace HuoYanGongNiu_3995
         }
 
 
-        public void ParseSlotSpin02(long totalBet, JSONNode res, SBoxJackpotData sboxJackpotData)
+        /// <summary>这一把的编号。只有联网彩金或免费压栈要读时才拼。</summary>
+        public string EnsureGameGuid()
         {
-            ContentModel.Instance.curGameCreatTimeMS = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            ContentModel cm = ContentModel.Instance;
+            if (!string.IsNullOrEmpty(cm.curGameGuid))
+                return cm.curGameGuid;
 
-            List<SymbolInclude> symbolInclude = new List<SymbolInclude>();
-            ContentModel.Instance.SpecialBullIcon.Clear();
-            //Matrix解析整列
-            int rows = 4; // 3行
-            int cols = 5; // 5列
-            string strDeckRowCol = "";
-            int MatrixLength = (int)res["MatrixLength"];
-            for (int row = 0; row < rows; row++)
-            {
-                for (int col = 0; col < cols; col++)
-                {
-                    int index = row * cols + col;
-                    if (int.Parse(res["WildData"][index].Value) != 0)
-                    {
-                        // 获取原始值并加上 (WildData值 - 1)
-                        int originalValue = int.Parse(res["Matrix"][index].Value);
-                        int wildValue = int.Parse(res["WildData"][index].Value);
-                        int newValue = originalValue + (wildValue - 1);
-                        strDeckRowCol += newValue.ToString();
-                    }
-                    else
-                    {
-                        // 如果没有WildData，直接使用原值
-                        strDeckRowCol += res["Matrix"][index].Value;
-                    }
-
-                    if (int.Parse(res["Matrix"][index].Value) == 15)
-                    {
-                        ContentModel.Instance.SpecialBullIcon.Add(new Cell()
-                        { 
-                            column = col,
-                            row = row,
-                        });
-                    }
-
-                    if (col < cols - 1)
-                    {
-                        strDeckRowCol += ","; // 列之间用逗号分隔
-                    }
-                }
-
-                if (row < rows - 1)
-                {
-                    strDeckRowCol += "#"; // 行之间用#号分隔
-                }
-            }
-
-            ContentModel.Instance.strDeckRowCol = strDeckRowCol;
-
-            //IDVec 中奖线
-            int lineNum = (int)res["lineNum"];
-            int totalEarnCredit = 0;
-            int credit = 0;
-            List<SymbolWin> winList = new List<SymbolWin>();
-            for (int i = 0; i < lineNum; i++)
-            {
-                //-IDVec:万千位标识线， 百位标识消除多少个， 十个位标识ID。
-                int ID = (int)res["IDVec"][i];
-
-                int symbolNumber = ID % 100; // 十个位：Symbol ID
-                int hitCount = (ID / 100) % 10; // 百位：消除数量（WinCount）
-                int lineNumber = ID / 1000; // 万千位：线编号
-
-                // 输出调试信息（可选）
-                Debug.Log($"ID: {ID}, Line: {lineNumber}, HitCount: {hitCount}, Symbol: {symbolNumber}");
-
-                int lineIndex = lineNumber;
-                int[] lineInfo = CustomModel.Instance.payLines[lineIndex].ToArray();
-                List<Cell> _cells = new List<Cell>();
-
-                for (int c = 0; c < hitCount; c++)
-                {
-                    int rowIdx = lineInfo[c];
-                    int colIdx = c;
-                    _cells.Add(new Cell(colIdx, rowIdx));
-                }
-
-                SymbolWin sw = new SymbolWin()
-                {
-                    earnCredit = credit,
-                    multiplier = 1,
-                    lineNumber = lineNumber,
-                    symbolNumber = symbolNumber,
-                    cells = _cells,
-                };
-                winList.Add(sw);
-
-                totalEarnCredit += credit;
-            }
-
-            ContentModel.Instance.winList = winList;
-
-            //判断彩金
-            JackpotRes jpGameRes = new JackpotRes();
-            bool isJackpotMajor = sboxJackpotData != null && (sboxJackpotData.Lottery != null && sboxJackpotData.Lottery.Length > 0 && sboxJackpotData.Lottery[0] == 1);
-            bool isJackpotMinor = sboxJackpotData != null && (sboxJackpotData.Lottery != null && sboxJackpotData.Lottery.Length > 1 && sboxJackpotData.Lottery[1] == 1);
-            bool isJackpotMini = sboxJackpotData != null && (sboxJackpotData.Lottery != null && sboxJackpotData.Lottery.Length > 2 && sboxJackpotData.Lottery[2] == 1);
-
-            jpGameRes.curJackpotMajor = sboxJackpotData != null && sboxJackpotData.JackpotOut.Length >= 0
-                ? sboxJackpotData.JackpotOut[0]
-                : 0;
-            jpGameRes.curJackpotMinior = sboxJackpotData != null && sboxJackpotData.JackpotOut.Length >= 1
-                ? sboxJackpotData.JackpotOut[1]
-                : 0;
-            jpGameRes.curJackpotMini = sboxJackpotData != null && sboxJackpotData.JackpotOut.Length >= 2
-                ? sboxJackpotData.JackpotOut[2]
-                : 0;
-            //Debug.Log("curJackpotMajor:" + jpGameRes.curJackpotMajor);
-            //Debug.Log("curJackpotMinior:" + jpGameRes.curJackpotMinior);
-            //Debug.Log("curJackpotMini:" + jpGameRes.curJackpotMini);
-            ContentModel.Instance.jpGameRes = jpGameRes;
-
-            if (isJackpotMajor)
-            {
-                int winCredit = (int)res["num"];
-                jpGameRes.jpWinLst.Add(new JackpotWinInfo()
-                {
-                    name = "major",
-                    id = 1,
-                    winCredit = sboxJackpotData.Jackpotlottery[1],
-                    whenCredit = sboxJackpotData.JackpotOld[1],
-                    curCredit = sboxJackpotData.JackpotOut[1],
-                });
-            }
-
-            if (isJackpotMinor)
-            {
-                int winCredit = (int)res["num"];
-                jpGameRes.jpWinLst.Add(new JackpotWinInfo()
-                {
-                    name = "minor",
-                    id = 1,
-                    winCredit = sboxJackpotData.Jackpotlottery[1],
-                    whenCredit = sboxJackpotData.JackpotOld[1],
-                    curCredit = sboxJackpotData.JackpotOut[1],
-                });
-            }
-
-            if (isJackpotMini)
-            {
-                int winCredit = (int)res["num"];
-                jpGameRes.jpWinLst.Add(new JackpotWinInfo()
-                {
-                    name = "mini",
-                    id = 1,
-                    winCredit = sboxJackpotData.Jackpotlottery[2],
-                    whenCredit = sboxJackpotData.JackpotOld[2],
-                    curCredit = sboxJackpotData.JackpotOut[2],
-                });
-            }
-
-            if (++MainModel.Instance.gameNumber < 0)
-                MainModel.Instance.gameNumber = 1;
-            ContentModel.Instance.response = res.ToString();
-
-            ContentModel.Instance.curReelStripsIndex = "BS";
-            ContentModel.Instance.nextReelStripsIndex = "BS";
-
-            //判断免费奖或大奖
-            int ResultType = (int)res["ResultType"];
-            int OpenType = (int)res["OpenType"];
-            int TotalFreeTime = (int)res["TotalFreeTime"];
-
-            //免费奖
-            ContentModel.Instance.isFreeSpinTrigger = false;
-            if (ResultType == 2)
-            {
-                Debug.Log("-------免费奖--------");
-                ContentModel.Instance.curReelStripsIndex = "BS";
-                ContentModel.Instance.nextReelStripsIndex = "FS";
-
-                ContentModel.Instance.wheelData.Clear();
-                ContentModel.Instance.isFreeSpinTrigger = true;
-                ContentModel.Instance.freeSpinTotalTimes = TotalFreeTime;
-                ContentModel.Instance.newFreeOnceCredit.Clear();
-                ContentModel.Instance.freeSpinPlayTimes = 0;
-
-
-                for(int i = 0; i < res["WheelData"].AsArray.Count; i++)
-                {
-                    ContentModel.Instance.wheelData.Add((int)res["WheelData"][i]);
-                }
-
-                for (int i = 0; i < TotalFreeTime; i++)
-                {
-                    ContentModel.Instance.newFreeOnceCredit.Add((int)res["FreeBetArray"][i]);
-                }
-            }
-
-            //赠送局
-            if (OpenType == 1)
-            {
-                Debug.Log("-------赠送局--------");
-                ContentModel.Instance.curReelStripsIndex = "FS";
-                ContentModel.Instance.freeSpinPlayTimes += 1;
-                if (ContentModel.Instance.freeSpinTotalTimes == ContentModel.Instance.freeSpinPlayTimes)
-                {
-                    ContentModel.Instance.nextReelStripsIndex = "BS";
-                }
-                else
-                {
-                    ContentModel.Instance.nextReelStripsIndex = "FS";
-                }
-            }
-
-            ContentModel.Instance.isFreeSpinResult = ContentModel.Instance.curReelStripsIndex == "FS" &&
-                                                     ContentModel.Instance.nextReelStripsIndex == "BS";
-
-
-            ContentModel.Instance.curGameCreatTimeMS = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-            long creditBefore = MainBlackboardController.Instance.myRealCredit;
-            //赢分
-            long TotalWins = (int)res["TotalBet"] * MainModel.Instance.contentMD.betmultiple; //乘以下注倍数
-            DebugUtils.Log("本局赢分TotalBet==" + TotalWins);
-            long afterBetCredit = 0;
-            if (OpenType == 1)
-            {
-                afterBetCredit = creditBefore - totalBet + TotalWins;
-            }
-            else
-            {
-                afterBetCredit = creditBefore - totalBet + TotalWins;
-            }
-
-            long creditAfter = afterBetCredit + totalEarnCredit;
-
-            if (res.HasKey("creditAfter"))
-            {
-                creditAfter = res["creditAfter"];
-            }
-
-            // 免费游戏累计总赢
-            long freeSpinTotalWinCredit = 0;
-            if (OpenType == 1)
-            {
-                ContentModel.Instance.freeSpinTotalWinCredit = 0;
-            }
-            else
-            {
-                ContentModel.Instance.freeSpinTotalWinCredit += totalEarnCredit;
-                freeSpinTotalWinCredit = ContentModel.Instance.freeSpinTotalWinCredit;
-            }
-
-
-            List<List<int>> deckColRow = SlotTool.GetDeckColRow02(strDeckRowCol);
-            //bool isReelsSlowMotion = (deckColRow[0].Contains(10) && deckColRow[1].Contains(10)) ? true : false;
-            bool isReelsSlowMotion = false;
-            ContentModel.Instance.isReelsSlowMotion = isReelsSlowMotion;
-
-            // bonus数据
-            var bonusResult = new Dictionary<int, JSONNode>();
-            ContentModel.Instance.bonusResult = bonusResult;
-            ContentModel.Instance.targetSlotGameEffect = SlotGameEffect.Default;
-            SlotGameEffectManager.Instance.SetEffect(ContentModel.Instance.targetSlotGameEffect);
-
-            // 记录游戏数据到数据库
-            Record(totalBet, res);
-
-            MainBlackboardController.Instance.SetMyRealCredit(creditAfter);
-
-            DebugUtils.Log(
-                $"押注前分数：creditBefore = {creditBefore} 押注分数：{totalBet} 押注后分数:  afterBetCredit = {afterBetCredit}  totalEarnCredit={totalEarnCredit} ");
+            string machineId = string.IsNullOrEmpty(SBoxModel.Instance.MachineId) ? "00000000" : SBoxModel.Instance.MachineId;
+            string algorithmVer = string.IsNullOrEmpty(SBoxModel.Instance.AlgorithmVer) ? "0_0_0" : SBoxModel.Instance.AlgorithmVer.Replace(".", "_");
+            cm.curGameGuid = $"{MainModel.Instance.gameID}-{cm.curGameCreatTimeMS}-{machineId}-A{algorithmVer}";
+            return cm.curGameGuid;
         }
-
-
         private int GetLineOdds(int symbolType, int hitCount)
         {
             List<PayTableSymbolInfo> payTable = CustomModel.Instance.payTableSymbolWin;

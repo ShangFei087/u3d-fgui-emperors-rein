@@ -16,7 +16,7 @@ namespace HuoYanGongNiu_3995
 
         private GameObject goSpine, go;
         private GComponent anchorSpine;
-        private Animator animator;
+        private Animator[] animator = new Animator[2];
         private GButton closeBtn;
         private GTextField winCredit;
 
@@ -29,10 +29,15 @@ namespace HuoYanGongNiu_3995
         private Action callback = null;
         private const float AutoModeSimulateClickDelaySeconds = 3f;
 
+        /// <summary>英文用原节点；cn / tw / hk 等走中文节点。</summary>
+        public bool isEnglish => I18nMgr.language == I18nLang.en;
+
+        public int curLang = 0;
+
         //Pag播放
         private const string GamePagFolder = "Games/Huo Yan Gong Niu 3995/Pag/jp_tran_huoqiu_bmp";
-        private PagSlotBinding JackpotExit_bmp, JackpotBg_bmp;
-        private readonly string[] effBgName = { "jp_pup_Collect_start_bmp.pag" , "jp_pup_Collect_idle_bmp.pag", "jp_pup_Collect_out_bmp.pag" };
+        private PagSlotBinding JackpotExit_bmp; //, JackpotBg_bmp
+        //private readonly string[] effBgName = { "jp_pup_Collect_start_bmp.pag" , "jp_pup_Collect_idle_bmp.pag", "jp_pup_Collect_out_bmp.pag" };
 
         protected override void OnInit()
         {
@@ -81,12 +86,13 @@ namespace HuoYanGongNiu_3995
         public override void OnOpen(PageName name, EventData data)
         {
             base.OnOpen(name, data);
+            
             InitParam(data);
         }
 
         public override void OnClose(EventData data = null)
         {
-            JackpotBg_bmp.StopWithDefaults();
+            //JackpotBg_bmp.StopWithDefaults();
             JackpotExit_bmp.StopWithDefaults();
 
             StopAll();
@@ -110,9 +116,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(anchorSpine);
                 anchorSpine = loadSpine;
                 goSpine = GameObject.Instantiate(go);
-                animator = goSpine.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
-                ChangeParent(closeBtn, goSpine, "Anchor/Spine Mecanim GameObject (jp_pup_Collect)/SkeletonUtility-SkeletonRoot/root/all/COLLECT", -2.05f, 0.78f);
-                ChangeParent(winCredit, goSpine, "Anchor/Spine Mecanim GameObject (jp_pup_Collect)/SkeletonUtility-SkeletonRoot/root/all/FREE GAMNS", -3.9f, 0.76f);
+                animator[0] = goSpine.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                animator[1] = goSpine.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(anchorSpine, goSpine);
             }
 
@@ -126,9 +131,11 @@ namespace HuoYanGongNiu_3995
             preLoadedCallback?.Invoke();
             if (!isOpen) return;
 
+            ChooseSkin();
+
             PlayAnim("in");
-            JackpotBg_bmp.StopWithDefaults();
-            JackpotBg_bmp.Play(new PagSequencePlay(PagPlaySpecs.IntroLoop(effBgName[0], effBgName[1]), PagPlayLayout.Center, useGpuSyncGroup: false));
+            //JackpotBg_bmp.StopWithDefaults();
+            //JackpotBg_bmp.Play(new PagSequencePlay(PagPlaySpecs.IntroLoop(effBgName[0], effBgName[1]), PagPlayLayout.Center, useGpuSyncGroup: false));
 
 
             if (_data != null)
@@ -175,10 +182,10 @@ namespace HuoYanGongNiu_3995
             }
 
             if (JackpotExit_bmp == null) JackpotExit_bmp = new PagSlotBinding("JackpotExit_bmp", GamePagFolder);
-            if (JackpotBg_bmp == null) JackpotBg_bmp = new PagSlotBinding("JackpotBg_bmp", GamePagFolder);
+            //if (JackpotBg_bmp == null) JackpotBg_bmp = new PagSlotBinding("JackpotBg_bmp", GamePagFolder);
 
             JackpotExit_bmp.EnsureSlot(anchor, "pagEffect");
-            JackpotBg_bmp.EnsureSlot(anchorBg, "pagEffect");
+            //JackpotBg_bmp.EnsureSlot(anchorBg, "pagEffect");
         }
 
 
@@ -188,15 +195,15 @@ namespace HuoYanGongNiu_3995
             isClose = true;
 
             PlayAnim("out");
-            JackpotBg_bmp.StopWithDefaults();
-            JackpotBg_bmp.Play(effBgName[2], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale, new PagPlayCallbacks(onFinished: () => JackpotExit_bmp?.StopWithDefaults(), stopAfterFinished: true));
+            //JackpotBg_bmp.StopWithDefaults();
+            //JackpotBg_bmp.Play(effBgName[2], 1, PagPlayLayout.Center, PagPresentationDefaults.DisplayScale, new PagPlayCallbacks(onFinished: () => JackpotExit_bmp?.StopWithDefaults(), stopAfterFinished: true));
 
             AddTimer(0.6f, (object obj) =>
             {
                 winCredit.visible = false;
                 if (JackpotExit_bmp != null)
                 {
-                    JackpotBg_bmp.StopWithDefaults();
+                    //JackpotBg_bmp.StopWithDefaults();
                     JackpotExit_bmp.StopWithDefaults();
                     JackpotExit_bmp.Play("jp_tran_huoqiuxiao.pag",
                     1,
@@ -238,6 +245,23 @@ namespace HuoYanGongNiu_3995
         }
 
 
+        private void ChooseSkin()
+        {
+            curLang = isEnglish ? 0 : 1;
+
+            if (goSpine != null)
+            {
+                GameObject transObj = goSpine.transform.GetChild(0).GetChild(curLang).gameObject;
+                transObj.SetActive(true);
+                int tempIndex = isEnglish ? 1 : 0;
+                goSpine.transform.GetChild(0).GetChild(tempIndex).gameObject.SetActive(false);
+
+                ChangeParent(closeBtn, transObj, "SkeletonUtility-SkeletonRoot/root/all/COLLECT", -2.05f, 0.78f);
+                ChangeParent(winCredit, transObj, "SkeletonUtility-SkeletonRoot/root/all/FREE GAMNS", -3.9f, 0.76f);
+            }
+
+        }
+
 
         private void AddTimer(float delaySeconds, TimerCallback onComplete)
         {
@@ -266,9 +290,9 @@ namespace HuoYanGongNiu_3995
 
         private void PlayAnim(string animName, Action OnComplete = null)
         {
-            animator.Rebind();
-            animator.Play(animName, -1, 0);
-            animator.Update(0);
+            animator[curLang].Rebind();
+            animator[curLang].Play(animName, -1, 0);
+            animator[curLang].Update(0);
             OnComplete?.Invoke();
         }
 

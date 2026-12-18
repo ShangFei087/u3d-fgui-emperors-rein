@@ -8,5 +8,14 @@
     <image id="mwe7fcj" name="5.png" path="/images/Panel/payTable/" exported="true"/>
     <image id="mwe7fck" name="6.png" path="/images/Panel/payTable/" exported="true"/>
     <image id="mwe7fcl" name="jp_txt_SPINS_REMAINING.png" path="/images/gameJackpot/"/>
+    <image id="roymfcm" name="load_ic_Lava_Buffalo.png" path="/images/gameLoading/"/>
+    <image id="roymfcn" name="fg_free-game.png" path="/images/gameFree/FreeFrame/"/>
+    <image id="roymfcp" name="fg_of.png" path="/images/gameFree/FreeFrame/"/>
+    <image id="roymfcq" name="fg_Measuring instrument_Right_too-change-all.png" path="/images/gameFree/gameFreeRight/"/>
+    <image id="roymfcr" name="fg_Measuring instrument_Right_T0.png" path="/images/gameFree/gameFreeRight/"/>
+    <image id="roymfcs" name="fg_Measuring instrument_Right_collect.png" path="/images/gameFree/gameFreeRight/"/>
+    <image id="roymfct" name="fg_Measuring instrument_The left_collect.png" path="/images/gameFree/gameFreeLeft/"/>
+    <image id="roymfcu" name="ng_Turntable_FREE.png" path="/images/gameNormal/Wheel/"/>
+    <image id="roymfcv" name="ng_wheel-spin.png" path="/images/gameNormal/TipFrame/"/>
   </resources>
 </branchDescription>

@@ -16,7 +16,7 @@ namespace HuoYanGongNiu_3995
 
         private GameObject goSpine, go;
         private GComponent anchorSpine;
-        private Animator animator;
+        private Animator[] animator = new Animator[2];
         private GButton closeBtn;
 
         private bool isClose = false;
@@ -27,6 +27,11 @@ namespace HuoYanGongNiu_3995
         private TimerCallback _autoModeSimulatedClick;
         private Action callback = null;
         private const float AutoModeSimulateClickDelaySeconds = 3f;
+
+        /// <summary>英文用原节点；cn / tw / hk 等走中文节点。</summary>
+        public bool isEnglish => I18nMgr.language == I18nLang.en;
+
+        public int curLang = 0;
 
         //Pag播放
         private const string GamePagFolder = "Games/Huo Yan Gong Niu 3995/Pag/jp_tran_huoqiu_bmp";
@@ -79,6 +84,7 @@ namespace HuoYanGongNiu_3995
         public override void OnOpen(PageName name, EventData data)
         {
             base.OnOpen(name, data);
+            
             InitParam(data);
         }
 
@@ -104,8 +110,8 @@ namespace HuoYanGongNiu_3995
                 GameCommon.FguiUtils.DeleteWrapper(anchorSpine);
                 anchorSpine = loadSpine;
                 goSpine = GameObject.Instantiate(go);
-                animator = goSpine.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
-                ChangeParent(closeBtn, goSpine, "Anchor/Spine Mecanim GameObject (jp_pup_Start)/SkeletonUtility-SkeletonRoot/root/all/fg_ic_START", -1.99f, 0.8f);
+                animator[0] = goSpine.transform.GetChild(0).GetChild(0).GetComponent<Animator>();
+                animator[1] = goSpine.transform.GetChild(0).GetChild(1).GetComponent<Animator>();
                 GameCommon.FguiUtils.AddWrapper(anchorSpine, goSpine);
             }
 
@@ -119,6 +125,8 @@ namespace HuoYanGongNiu_3995
 
             preLoadedCallback?.Invoke();
             if (!isOpen) return;
+
+            ChooseSkin();
 
             PlayAnim("in");
 
@@ -180,14 +188,13 @@ namespace HuoYanGongNiu_3995
                 if (JackpotTrigger_bmp != null)
                 {
                     JackpotTrigger_bmp.StopWithDefaults();
-                    JackpotTrigger_bmp.Play("jp_tran_huoqiuda.pag",
+                    JackpotTrigger_bmp.Play("jp_tran_huoqiuda.pag", 
                     1,
                     PagPlayLayout.Center,
                     PagPresentationDefaults.DisplayScale,
                     new PagPlayCallbacks(
                     onFinished: () => JackpotTrigger_bmp?.StopWithDefaults(),
                     stopAfterFinished: true));
-
                 }
             });
 
@@ -203,6 +210,22 @@ namespace HuoYanGongNiu_3995
             });
         }
 
+
+        private void ChooseSkin()
+        {
+            curLang = isEnglish ? 0 : 1;
+
+            if (goSpine != null)
+            {
+                GameObject transObj = goSpine.transform.GetChild(0).GetChild(curLang).gameObject;
+                transObj.SetActive(true);
+                int tempIndex = isEnglish ? 1 : 0;
+                goSpine.transform.GetChild(0).GetChild(tempIndex).gameObject.SetActive(false);
+
+                ChangeParent(closeBtn, transObj, "SkeletonUtility-SkeletonRoot/root/all/fg_ic_START", -1.99f, 0.8f);
+            }
+
+        }
 
 
         private void AddTimer(float delaySeconds, TimerCallback onComplete)
@@ -232,9 +255,9 @@ namespace HuoYanGongNiu_3995
 
         private void PlayAnim(string animName, Action OnComplete = null)
         {
-            animator.Rebind();
-            animator.Play(animName, -1, 0);
-            animator.Update(0);
+            animator[curLang].Rebind();
+            animator[curLang].Play(animName, -1, 0);
+            animator[curLang].Update(0);
             OnComplete?.Invoke();
         }
 

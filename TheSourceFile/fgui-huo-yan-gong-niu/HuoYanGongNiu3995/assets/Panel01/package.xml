@@ -19,7 +19,7 @@
     <image id="s82qi" name="db_ic_SPIN_button3.png" path="/images/panel/SpinBtn/" exported="true"/>
     <image id="s82qj" name="db_txt_STOP.png" path="/images/panel/SpinBtn/" exported="true"/>
     <image id="s82qk" name="db_txt_AUTO.png" path="/images/panel/SpinBtn/" exported="true"/>
-    <image id="s82ql" name="db_txt_SPIN .png" path="/images/panel/SpinBtn/" exported="true"/>
+    <image id="s82ql" name="db_txt_SPIN.png" path="/images/panel/SpinBtn/" exported="true"/>
     <component id="s82qm" name="ButtonSpin.xml" path="/modules/panel/" exported="true"/>
     <component id="s82q9s" name="AnchorSpin.xml" path="/modules/panel/" exported="true"/>
     <component id="s82qo" name="UntouchCircle24.xml" path="/modules/panel/" exported="true"/>
