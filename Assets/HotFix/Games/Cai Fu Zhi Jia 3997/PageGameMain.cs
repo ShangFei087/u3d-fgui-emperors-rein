@@ -757,7 +757,6 @@ namespace CaiFuZhiJia_3997
                     break;
             }
         }
-
         private void OnClickTotalSpinsButtonClick(EventData res)
         {
             if (ContentModel.Instance.isSpin || ContentModel.Instance.isAuto)

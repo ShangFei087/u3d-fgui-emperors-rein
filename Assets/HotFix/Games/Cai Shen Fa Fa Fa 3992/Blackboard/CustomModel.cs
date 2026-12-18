@@ -35,7 +35,7 @@ namespace CaiShenFaFaFa_3992
 
         public string[] payTable => new[] { "ui://CaiShenFaFaFa/payTable1", "ui://CaiShenFaFaFa/payTable2", "ui://CaiShenFaFaFa/payTable3", "ui://CaiShenFaFaFa/payTable4", "ui://CaiShenFaFaFa/payTable5" };
 
-        public List<int> symbolNumber => new List<int>() { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, };
+        public List<int> symbolNumber => new List<int>() { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, };
 
         public Dictionary<string, string> symbolHitEffect => new Dictionary<string, string>()
         {
@@ -48,9 +48,9 @@ namespace CaiShenFaFaFa_3992
             { "6", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym07_lu.prefab" },
             { "7", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym08_cs.prefab" },
             { "8", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym09_yin.prefab" },
-            { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym10_jin.prefab" }, // 免费游戏中拓展的Wild图标
-            { "10", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym11_scatter.prefab" },
-            { "11", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym12_bonus.prefab" },
+            // { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym10_jin.prefab" }, // 免费游戏中拓展的Wild图标
+            { "9", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym11_scatter.prefab" },
+            { "10", "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/Prefabs/Symbols/SymbolAppear/ng_sym12_bonus.prefab" },
         };
 
         public Dictionary<string, string> symbolIcon => new Dictionary<string, string>()
@@ -64,9 +64,9 @@ namespace CaiShenFaFaFa_3992
             { "6", "ui://CaiShenFaFaFa/ng_sym07_lu" },
             { "7", "ui://CaiShenFaFaFa/ng_sym08_cs" },
             { "8", "ui://CaiShenFaFaFa/ng_sym09_yin" }, // 普通游戏 Wild
-            { "9", "ui://CaiShenFaFaFa/ng_sym10_jin" }, // 免费游戏 Wild
-            { "10", "ui://CaiShenFaFaFa/ng_sym11_scatter" },
-            { "11", "ui://CaiShenFaFaFa/ng_sym12_bonus" },
+            // { "9", "ui://CaiShenFaFaFa/ng_sym10_jin" }, // 免费游戏 Wild
+            { "9", "ui://CaiShenFaFaFa/ng_sym11_scatter" },
+            { "10", "ui://CaiShenFaFaFa/ng_sym12_bonus" },
         };
 
         public List<List<int>> payLines { get; set; } = new List<List<int>>()

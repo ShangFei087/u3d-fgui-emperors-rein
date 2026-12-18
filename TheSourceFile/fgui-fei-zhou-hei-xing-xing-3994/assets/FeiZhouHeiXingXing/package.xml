@@ -207,17 +207,17 @@
     <image id="s1hwac" name="sg_num_8.png" path="/images/common/gameFont/bonusSpinFont/" exported="true"/>
     <image id="s1hwad" name="sg_num_9.png" path="/images/common/gameFont/bonusSpinFont/" exported="true"/>
     <font id="s1hwae" name="bonusSpinFont.fnt" path="/fonts/" exported="true"/>
-    <image id="s1hwaf" name="sg_num_0.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwag" name="sg_num_1.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwah" name="sg_num_2.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwai" name="sg_num_3.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwaj" name="sg_num_4.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwak" name="sg_num_5.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwal" name="sg_num_6.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwam" name="sg_num_7.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwan" name="sg_num_8.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwao" name="sg_num_9.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
-    <image id="s1hwap" name="sg_num_mil.png" path="/images/common/gameFont/bonusGameFont/" exported="true"/>
+    <image id="s1hwaf" name="sg_num_0.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwag" name="sg_num_1.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwah" name="sg_num_2.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwai" name="sg_num_3.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwaj" name="sg_num_4.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwak" name="sg_num_5.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwal" name="sg_num_6.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwam" name="sg_num_7.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwan" name="sg_num_8.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwao" name="sg_num_9.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
+    <image id="s1hwap" name="sg_num_mil.png" path="/images/common/gameFont/bonusGameFont/" exported="true" atlas="10"/>
     <font id="s1hwaq" name="bonusGameFont.fnt" path="/fonts/" exported="true"/>
     <image id="s1hwar" name="sg_num_0.png" path="/images/common/gameFont/bonusResultFont/" exported="true"/>
     <image id="s1hwas" name="sg_num_mil.png" path="/images/common/gameFont/bonusResultFont/" exported="true"/>
@@ -309,6 +309,30 @@
     <component id="10v7h1dj" name="smallEmptyBox.xml" path="/moudules/pageGameMain/small/" exported="true"/>
     <component id="yp5yh1dk" name="anchorReset.xml" path="/moudules/pageGameMain/anchor/" exported="true"/>
     <component id="phvoh1dl" name="anchorCollectEffectParent.xml" path="/moudules/pageGameMain/anchor/" exported="true"/>
+    <component id="fuz5h1dm" name="PopupOnlineJackpot.xml" path="/" exported="true"/>
+    <image id="fuz5h1dn" name="frame_grand.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1do" name="comma.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dp" name="9.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dq" name="8.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dr" name="7.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1ds" name="6.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dt" name="5.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1du" name="4.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dv" name="3.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dw" name="dollar.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dx" name="2.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dy" name="0.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1dz" name="text_minor.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e0" name="text_mini.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e1" name="text_major.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e2" name="text_grand.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e3" name="frame_minor.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e4" name="frame_mini.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e5" name="frame_major.png" path="/images/popupOnlineJackpot/" exported="true"/>
+    <image id="fuz5h1e6" name="1.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <image id="fuz5h1e7" name="dot.png" path="/images/popupOnlineJackpot/font/" exported="true"/>
+    <font id="fuz5h1e8" name="FontOnlineJackpot.fnt" path="/fonts/" exported="true"/>
+    <component id="fuz5h1e9" name="ButtonCom.xml" path="/components/popupOnlineJackpot/" exported="true"/>
   </resources>
   <publish name="" path="../../Assets\GameRes\Games\Fei Zhou Hei Xing Xing 3994\FGUIs" packageCount="2"/>
 </packageDescription>

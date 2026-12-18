@@ -179,7 +179,7 @@ namespace FeiZhouHeiXingXing_3994
         private readonly List<GameObject> _bonusResultObjs = new List<GameObject>() { null, null };
 
         private readonly List<string> _bonusResultIcons = new List<string>() { "ui://FeiZhouHeiXingXing/ng_sym15_caijin", "ui://FeiZhouHeiXingXing/ng_sym14_sx" };
-
+        
         #endregion
 
         protected override void OnInit()
@@ -617,11 +617,15 @@ namespace FeiZhouHeiXingXing_3994
 
         protected override void OnLanguageChange(I18nLang lang)
         {
-            // FguiI18nTextAssistant.Instance.DisposeAllTranslate(contentPane);
-            // contentPane.Dispose(); // 释放当前UI
-            // contentPane = UIPackage.CreateObject(pkgName, resName).asCom;
-            // _currentBonusReelList = null;
             if (!isOpen) return;
+
+            // 切语言时基类已 Dispose 并重建 contentPane，彩金滚轮控制器引用的
+            // FairyGUI 对象随之失效。仅在完全空闲（未触发且未进行彩金）时清空列表；
+            // 彩金已触发或进行中时列表正被协程使用，交由 BonusReelController.IsDisposed
+            // 兜底，下一局 GetOnceBonusData 会基于新挂点重建。
+            if (!ContentModel.Instance.isSmallGameTrigger && !ContentModel.Instance.isSmallGameSpin)
+                _currentBonusReelList = new List<BonusReelController>();
+
             InitParam();
         }
 
@@ -1049,7 +1053,7 @@ namespace FeiZhouHeiXingXing_3994
                 yield break;
             }
 
-            if (SBoxModel.Instance.myCredit < TotalBet) // 检测玩家积分是否足够
+            if (SBoxModel.Instance.myCredit < TotalBet && !ContentModel.Instance.SuppressBetDeduct) // 检测玩家积分是否足够
             {
                 _tipCoinIn = true;
                 errorCallback?.Invoke(I18nMgr.language == I18nLang.cn
@@ -1115,11 +1119,16 @@ namespace FeiZhouHeiXingXing_3994
             }
 
             // 检查是否启用在线彩金,请求彩金数据
-            if (SBoxModel.Instance.isJackpotOnLine)
+            if (SBoxModel.Instance.isJackpotOnLine
+                && ClientWS.Instance != null
+                && ClientWS.Instance.CurNetStatus == NET_STATUS.NET_STATUS_CONNECTED)
+            {
                 RequestOnlineJackpotBetByCurrentBet();
+            }
 
             //--------------------- 卷轴开始滚动 --------------------------
             _slotMachineController.BeginSpin();
+            SetSpinButtonRolling();
             if (ContentModel.Instance.isReelsSlowMotion) _slotMachineController.ShowSymbolAppearEffectAfterReelStop();
             else _slotMachineController.ShowSymbolAppearEffectAfterReelStop(ContentModel.Instance.winList.Count == 0);
             if (_slotMachineController.isStopImmediately)
@@ -1145,6 +1154,21 @@ namespace FeiZhouHeiXingXing_3994
                     isNext = false;
                 }
             }
+
+            // Auto 模式下无中奖的普通局保持 Auto 按钮状态，不切换到 Stop/置灰
+            bool autoNoWin = ContentModel.Instance.isAuto
+                             && ContentModel.Instance.winList.Count == 0
+                             && !ContentModel.Instance.isFreeSpinTrigger
+                             && !ContentModel.Instance.isSmallGameTrigger;
+            if (!autoNoWin)
+            {
+                UnlockStopButton();
+                SetSpinButtonSpinGray();
+            }
+
+            // 普通局卷轴停稳后同步上报 20102 结束确认，
+            // 确保免费触发局的 FreePersistTriggerAcked 被置位，避免断电重连时重复触发免费游戏。
+            yield return WaitCoinPushSpinEnd();
 
             List<SymbolWin> winList = ContentModel.Instance.winList;
             long totalWinLineCredit = 0;
@@ -1178,6 +1202,8 @@ namespace FeiZhouHeiXingXing_3994
                 _slotMachineController.SendTotalWinCreditEvent(totalWinLineCredit); // 积分同步和退币处理
                 MainBlackboardController.Instance.AddMyTempCredit(totalWinLineCredit, true); // 加钱动画
                 MainBlackboardController.Instance.SyncMyTempCreditToReal(true); // 同步玩家真实金币
+                yield return _slotMachineController.ShowSymbolWinBySetting(_slotMachineController.GetTotalSymbolWin(winList), true, PusherEmperorsRein.SpinWinEvent.TotalWinLine);
+                yield return _slotMachineController.SlotWaitForSeconds(0.5f);
             }
             else
                 _notHitSpinCount++;
@@ -1199,8 +1225,18 @@ namespace FeiZhouHeiXingXing_3994
                 _notHitSpinCount = 0;
             }
 
+            yield return ShowOnlineJackpotPopups();
+
             if (!ContentModel.Instance.isAuto)
+            {
                 _panelController.ChangButtonNo(false);
+            }
+            else
+            {
+                // Auto 模式下免费游戏结束后恢复 Auto 按钮，避免停留在 Stop/置灰/锁定状态
+                ContentModel.Instance.btnSpinState = SpinButtonState.Auto;
+                UnlockStopButton();
+            }
             DebugUtils.Log("进入空闲模式！！！");
             long score = ContentModel.Instance.smallGameWinCredit + _allWinCredit; // 如果中彩金或者免费的时候，同时中普通奖，同步UI显示分数
             _slotMachineController.SendTotalWinCreditEvent(score + totalWinLineCredit);
@@ -1285,7 +1321,7 @@ namespace FeiZhouHeiXingXing_3994
                 cmBet.SpinBetDeducted = true;
             }
 
-            bool parsed = MachineDataController3994.Instance.ParseSlotSpin(totalBet, resNode, sBoxJackpotData);
+            bool parsed = MachineDataController3994.Instance.ParseSlotSpin(totalBet, resNode, sBoxJackpotData, skipBetDeduct);
             //普通局先保存免费数据
             yield return WaitFreeReconnectPersist();
             if (!parsed)
@@ -1402,7 +1438,7 @@ namespace FeiZhouHeiXingXing_3994
                 ["./isFreeSpinTrigger"] = ContentModel.Instance.isFreeSpinTrigger,
                 ["./curGameNumber"] = ContentModel.Instance.curGameNumber,
                 ["./curGameCreatTimeMS"] = ContentModel.Instance.curGameCreatTimeMS,
-                ["./curGameGuid"] = ContentModel.Instance.curGameGuid,
+                ["./curGameGuid"] = MachineDataController3994.Instance.EnsureGameGuid(),
             };
             _freeSaveStack.Push(context);
             inputStackCallBack?.Invoke(context);
@@ -1584,25 +1620,26 @@ namespace FeiZhouHeiXingXing_3994
         }
 
         // /// <summary>当前是否在断电重连续跑免费。</summary>
-        // private bool _isFreeSpinReconnect;
+        private bool _isFreeSpinReconnect;
 
         /// <summary>断电重连恢复免费局：自动跑完整段免费，并统一结算与切回普通游戏。</summary>
         private IEnumerator GameFreeSpinFromReconnect(Action successCallback, Action<string> errorCallback)
         {
-            // _isFreeSpinReconnect = true;
+            _isFreeSpinReconnect = true;
             _slotMachineController.BeginBonusFreeSpin();
             ContentModel.Instance.isFreeSpinTrigger = false;
             if (_pageController != null && _pageController.selectedPage != "free") EnterFreeSpin();
 
             //执行免费剩余次数
             yield return FreeGameSpin(null, errorCallback);
-            if (ContentModel.Instance.PendingAlgoFreeSettle) yield return WaitCoinPushSpinEnd();
+            if (ContentModel.Instance.PendingAlgoFreeSettle)
+                yield return WaitCoinPushSpinEnd();
             if (ContentModel.Instance.FreeSpinTotalTimes <= 0)
             {
                 ApplyPendingAlgoFreeSettleCredit();
                 ExitFreeSpin();
                 _panelController?.ChangButtonNo(false);
-                // _isFreeSpinReconnect = false;
+                _isFreeSpinReconnect = false;
                 successCallback?.Invoke();
                 yield break;
             }
@@ -1610,7 +1647,7 @@ namespace FeiZhouHeiXingXing_3994
             bool isNext = false;
             PageManager.Instance.OpenPageAsync(PageName.FeiZhouHeiXingXingPopupFreeSpinResult,
                 new EventData<Dictionary<string, object>>("",
-                    new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins }, { "changeNormalPage", new Action(() => _pageController.selectedPage = "normal") }, }),
+                    new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins + ContentModel.Instance.triggerWinCredit }, { "changeNormalPage", new Action(() => _pageController.selectedPage = "normal") }, }),
                 (ed) =>
                 {
                     ContentModel.Instance.FreeSpinTotalTimes = 0;
@@ -1623,7 +1660,7 @@ namespace FeiZhouHeiXingXing_3994
             ExitFreeSpin();
             yield return _slotMachineController.SlotWaitForSeconds(3.0f);
             _panelController?.ChangButtonNo(false);
-            // _isFreeSpinReconnect = false;
+            _isFreeSpinReconnect = false;
             MainBlackboardController.Instance.SyncMyTempCreditToReal(true);
             ContentModel.Instance.gameState = GameState.Idle;
             successCallback?.Invoke();
@@ -1744,7 +1781,7 @@ namespace FeiZhouHeiXingXing_3994
             });
             PageManager.Instance.OpenPageAsync(PageName.FeiZhouHeiXingXingPopupFreeSpinResult,
                 new EventData<Dictionary<string, object>>("",
-                    new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins }, { "changeNormalPage", new Action(() => _pageController.selectedPage = "normal") }, }),
+                    new Dictionary<string, object>() { { "freeTotalScore", ContentModel.Instance.freeSpinTotalWinCoins + ContentModel.Instance.triggerWinCredit }, { "changeNormalPage", new Action(() => _pageController.selectedPage = "normal") }, }),
                 (ed) =>
                 {
                     ContentModel.Instance.FreeSpinTotalTimes = 0;
@@ -2258,7 +2295,8 @@ namespace FeiZhouHeiXingXing_3994
         {
             for (int i = 0; i < _currentBonusReelList.Count; i++)
             {
-                if (_currentBonusReelList[i].ResultInfo.Type == BonusResultType.None)
+                if (_currentBonusReelList[i].IsDisposed ||
+                    _currentBonusReelList[i].ResultInfo.Type == BonusResultType.None)
                 {
                     continue;
                 }
@@ -2382,6 +2420,7 @@ namespace FeiZhouHeiXingXing_3994
 
         #region 在线彩金
 
+        /// <summary>向大厅彩金主机上报本局押分。</summary>
         private void RequestOnlineJackpotBetByCurrentBet()
         {
             try
@@ -2395,7 +2434,7 @@ namespace FeiZhouHeiXingXing_3994
                     bet = (int)TotalBet * 100,
                     betPercent = 100,
                     scoreRate = 1 * 1000,
-                    JPPercent = 1 * 1000,
+                    JPPercent = 5 * 1000,
                 };
                 jackBetInfoList.Add(betInfo);
                 NetMessageController.Instance.SendJackBet(jackBetInfoList);
@@ -2406,8 +2445,10 @@ namespace FeiZhouHeiXingXing_3994
             }
         }
 
+        // <summary>已处理的联网彩金订单，避免主机重发重复加分。</summary>
         private readonly HashSet<long> _handledOnlineJackpotOrderIds = new HashSet<long>();
-
+        
+        /// <summary>联网彩金档位名称。0 Grand，1 Major，2 Minor，3 Mini。</summary>
         private string GetOnlineJackpotName(int jackpotId)
         {
             switch (jackpotId)
@@ -2420,7 +2461,7 @@ namespace FeiZhouHeiXingXing_3994
             }
         }
 
-        //大厅彩金主机赢分数据
+        /// <summary>大厅彩金中奖：去重、入库、通知算法卡。界面弹窗等本局玩法结束后再播。</summary>
         private void OnJackpotOnLine(WinJackpotInfo winInfo)
         {
             try
@@ -2441,36 +2482,64 @@ namespace FeiZhouHeiXingXing_3994
                 int jpLevel = winInfo.jackpotId + 1;
                 string jpName = GetOnlineJackpotName(winInfo.jackpotId);
                 long winCredit = winInfo.win;
-                long crcreditBefore = MainBlackboardController.Instance.myRealCredit;
-                long creditAfter = MainBlackboardController.Instance.myRealCredit + winCredit;
-                string gameUID = string.IsNullOrEmpty(ContentModel.Instance.curGameGuid) ? "-1" : ContentModel.Instance.curGameGuid;
-                long createdAt = winInfo.time;
-                TableJackpotRecordAsyncManager.Instance.AddJackpotRecord(jpLevel, jpName, winCredit, crcreditBefore,
-                    creditAfter, gameUID, createdAt);
+                long creditBefore = MainBlackboardController.Instance.myRealCredit;
+                long creditAfter = creditBefore + winCredit;
+                string gameUID = MachineDataController3994.Instance.EnsureGameGuid();
+                TableJackpotRecordAsyncManager.Instance.AddJackpotRecord(jpLevel, jpName, winCredit, creditBefore,
+                    creditAfter, gameUID, winInfo.time);
+
+                SBoxPlayerAccount account = SBoxModel.Instance.SboxPlayerAccount;
+                if (account == null)
+                {
+                    DebugUtils.LogError("通知算法卡赢得联网彩金失败: 玩家账号为空");
+                    return;
+                }
 
                 //通知算法卡赢得联网彩金
                 SBoxWinNetJackpotInfo sBoxWinNetJackpotInfo = new SBoxWinNetJackpotInfo()
                 {
-                    MachineId = int.Parse(SBoxModel.Instance.MachineId), PlayerId = SBoxModel.Instance.SboxPlayerAccount.PlayerId, JackpotType = jpLevel, JackpotWins = winCredit,
+                    MachineId = int.Parse(SBoxModel.Instance.MachineId),
+                    PlayerId = account.PlayerId,
+                    JackpotType = jpLevel,
+                    JackpotWins = winCredit,
                 };
                 MachineDataManager02.Instance.RequestJackpotOnline(sBoxWinNetJackpotInfo, (res) =>
                 {
                     //算法卡加分后同步分数
                     Debug.Log("通知算法卡赢得联网彩金");
                     JSONNode jsonData = JSONNode.Parse((string)res);
-                    int jackpotWin = (int)jsonData["JackpotWin"];
-                    PageManager.Instance.OpenPageAsync(PageName.FeiZhouHeiXingXingPopupSmallGameJackpotWin,
-                        new EventData<Dictionary<string, object>>("", new Dictionary<string, object>() { { "resultType", winInfo.jackpotId }, { "winScore", jackpotWin } }), (eventData) =>
-                        {
-                            long creditBefore = MainBlackboardController.Instance.myRealCredit;
-                            long creditResult = creditBefore + jackpotWin;
-                            MainBlackboardController.Instance.SetMyRealCredit(creditResult);
-                        });
+                    long jackpotWins = (long)jsonData["JackpotWins"];
+                    long realBefore = MainBlackboardController.Instance.myRealCredit;
+                    MainBlackboardController.Instance.SetMyRealCredit(realBefore + jackpotWins);
                 }, (err) => { DebugUtils.Log(err.msg); });
             }
             catch (Exception ex)
             {
                 DebugUtils.LogError($"处理大厅彩金中奖下发失败: {ex.Message}");
+            }
+        }
+
+        /// <summary>逐条播放联网彩金弹窗。</summary>
+        private IEnumerator ShowOnlineJackpotPopups()
+        {
+            while (ContentModel.Instance.JpOnlineWin.Count > 0)
+            {
+                WinJackpotInfo data = ContentModel.Instance.JpOnlineWin[0];
+                ContentModel.Instance.JpOnlineWin.RemoveAt(0);
+
+                long winCredit = data.win;
+                MainBlackboardController.Instance.AddMyTempCredit(winCredit, true, true);
+
+                bool closed = false;
+                PageManager.Instance.OpenPageAsync(PageName.FeiZhouHeiXingXingPopupOnlineJackpot,
+                    new EventData<Dictionary<string, object>>("", new Dictionary<string, object>
+                    {
+                        ["winCredit"] = winCredit,
+                        ["jackpotType"] = data.jackpotId,
+                    }),
+                    (res) => { closed = true; });
+
+                yield return new WaitUntil(() => closed);
             }
         }
 

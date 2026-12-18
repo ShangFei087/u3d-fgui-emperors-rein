@@ -215,6 +215,7 @@ public class UIConst
             [PageName.FeiZhouHeiXingXingPopupSmallGameResult] = new object[] { "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/FGUIs", "FeiZhouHeiXingXing_3994.PopupSmallGameResult" },
             [PageName.FeiZhouHeiXingXingPopupSmallGameJackpotWin] = new object[] { "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/FGUIs", "FeiZhouHeiXingXing_3994.PopupSmallGameJackpotWin" },
             [PageName.FeiZhouHeiXingXingPopupBigWin] = new object[] { "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/FGUIs", "FeiZhouHeiXingXing_3994.PopupBigWin" },
+            [PageName.FeiZhouHeiXingXingPopupOnlineJackpot] = new object[] { "Assets/GameRes/Games/Fei Zhou Hei Xing Xing 3994/FGUIs", "FeiZhouHeiXingXing_3994.PopupOnlineJackpot" },
             
             // 财神发发发
             [PageName.CaiShenFaFaFaPopupGameLoading] = new object[] { "Assets/GameRes/Games/Cai Shen Fa Fa Fa 3992/FGUIs", "CaiShenFaFaFa_3992.PopupGameLoading" },
@@ -416,6 +417,7 @@ public enum PageName
     FeiZhouHeiXingXingPopupSmallGameResult,
     FeiZhouHeiXingXingPopupSmallGameJackpotWin,
     FeiZhouHeiXingXingPopupBigWin,
+    FeiZhouHeiXingXingPopupOnlineJackpot,
     
     // 财神发发发_3992
     CaiShenFaFaFaPopupGameLoading,

@@ -230,11 +230,11 @@ namespace CaiShenFaFaFa_3992
                 for (int row = 0; row < rowCount; row++)
                 {
                     int syb = deckColRow[col * rowCount + row];
-                    if (syb == 10)
+                    if (syb == 9)
                     {
                         freeIconCols.Add(col);
                     }
-                    else if (syb == 11)
+                    else if (syb == 10)
                     {
                         jackpotIconCols.Add(col);
                     }
@@ -388,8 +388,8 @@ namespace CaiShenFaFaFa_3992
             int row = CustomModel.Instance.row;
             if (column0Based < 0 || column0Based >= CustomModel.Instance.column) return;
 
-            int scatterId = CustomModel.Instance.symbolNumber[10];
-            int bonusId = CustomModel.Instance.symbolNumber[11];
+            int scatterId = CustomModel.Instance.symbolNumber[9];
+            int bonusId = CustomModel.Instance.symbolNumber[10];
             for (int i = 2; i < 2 + row; i++)
             {
                 if (i >= reel.symbolList.Count) break;

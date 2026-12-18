@@ -506,16 +506,6 @@ namespace CaiShenFaFaFa_3992
             };
         }
 
-        /// <summary> 初始化游戏基本信息：游戏数据，说明书，资源对象池，滚轮控制器，底部Panel，彩金数据等  </summary>
-        private void InitGameBase()
-        {
-        }
-
-        /// <summary> 初始化游戏特殊数据：免费游戏资源加载，彩金游戏资源加载，Spine以及特效资源的加载等  </summary>
-        private void InitCustomObj()
-        {
-        }
-
         // <summary>3992：底部 Panel 异步就绪后触发 PageManager 的 preLoadedCallback。</summary>
         private void OnBottomPanelReadyForPreload(EventData res)
         {
@@ -609,14 +599,6 @@ namespace CaiShenFaFaFa_3992
         private void OnStopSlot(EventData res)
         {
             if (res.name == SlotMachineEvent.StoppedSlotMachine) _isStoppedSlotMachine = true;
-            // switch (res.name)
-            // {
-            //     case SlotMachineEvent.StoppedSlotMachine:
-            //         {
-            //             _isStoppedSlotMachine = true;
-            //         }
-            //         break;
-            // }
         }
 
         /// <summary> 触发加速框时播放的函数 </summary>
@@ -1010,7 +992,7 @@ namespace CaiShenFaFaFa_3992
             if (ContentModel.Instance.isFreeSpinTrigger)
             {
                 _slotMachineController.SkipWinLine(true);
-                _slotMachineController.ShowSymbolEffect(TagPoolObject.SymbolHit, new List<int>() { 10 }, true, 10, true);
+                _slotMachineController.ShowSymbolEffect(TagPoolObject.SymbolHit, new List<int>() { 9 }, true, 9, true);
                 yield return _slotMachineController.SlotWaitForSeconds(1.333f);
                 yield return FreeSpinTrigger(null, errorCallback);
             }
@@ -1020,7 +1002,7 @@ namespace CaiShenFaFaFa_3992
             {
                 InitSmallGameView();
                 _slotMachineController.SkipWinLine(true);
-                _slotMachineController.ShowSymbolEffect(TagPoolObject.SymbolHit, new List<int>() { 11 }, true, 11, true);
+                _slotMachineController.ShowSymbolEffect(TagPoolObject.SymbolHit, new List<int>() { 10 }, true, 10, true);
                 yield return _slotMachineController.SlotWaitForSeconds(1.333f);
                 yield return SmallGameTrigger();
             }
@@ -1367,7 +1349,7 @@ namespace CaiShenFaFaFa_3992
             {
                 for (int i = 0; i < tempList.Count; i++)
                 {
-                    if (tempList[i] != 9)
+                    if (tempList[i] != 8)
                     {
                         continue;
                     }
@@ -1403,7 +1385,7 @@ namespace CaiShenFaFaFa_3992
         {
             for (int i = 0; i < middleData.Count; i++)
             {
-                if (middleData[i] != 9) continue;
+                if (middleData[i] != 8) continue;
                 _freeWildComponents[i].visible = true;
                 _freeExpandComponents[i].visible = true;
             }

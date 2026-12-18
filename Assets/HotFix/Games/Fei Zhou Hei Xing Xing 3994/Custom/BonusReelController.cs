@@ -80,20 +80,27 @@ namespace HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom
 
         public void Dispose()
         {
-            IconLoader.url = string.Empty;
-            ScoreText.text = string.Empty;
-            GameCommon.FguiUtils.DeleteWrapper(ObjAnchor);
+            if (IconLoader != null && !IconLoader.isDisposed)
+                IconLoader.url = string.Empty;
+            if (ScoreText != null && !ScoreText.isDisposed)
+                ScoreText.text = string.Empty;
+            if (ObjAnchor != null && !ObjAnchor.isDisposed)
+                GameCommon.FguiUtils.DeleteWrapper(ObjAnchor);
         }
     }
 
     public class BonusReelController
     {
         private BonusReelState _reelState;
+        private readonly GComponent _root;
         public BonusGameSymbol ResultSymbol;
         private readonly Transition _roll, _rollReset, _result, _resultReset;
         private readonly BonusGameSymbol[] _rollSymbols = new BonusGameSymbol[4];
         public BonusReelResultInfo ResultInfo = new BonusReelResultInfo();
         public GameObject ResultObj;
+
+        /// <summary> 切语言会 Dispose 并重建 contentPane，原挂点随之为空；控制器失效。 </summary>
+        public bool IsDisposed => _root == null || _root.isDisposed;
 
         /// <summary> 参考非洲黑猩猩的彩金滚轮初始化，卷轴上只显示正常的游戏图标 </summary>
         public BonusReelController(GComponent reelRootNode, int reelIndex, Dictionary<string, string> iconPaths,
@@ -101,6 +108,7 @@ namespace HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom
         {
             ResultInfo.Index = reelIndex;
             _reelState = BonusReelState.Idle;
+            _root = reelRootNode;
 
             _roll = reelRootNode.GetTransition("roll");
             _rollReset = reelRootNode.GetTransition("rollReset");
@@ -122,6 +130,7 @@ namespace HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom
 
         public void NormalRoll(Action onRollCompleted)
         {
+            if (IsDisposed) { onRollCompleted?.Invoke(); return; }
             if (_reelState != BonusReelState.Idle) return;
             _reelState = BonusReelState.Rolling;
             _roll.Stop();
@@ -139,6 +148,7 @@ namespace HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom
 
         public void HitRoll(Action onRollCompleted)
         {
+            if (IsDisposed) { onRollCompleted?.Invoke(); return; }
             if (_reelState != BonusReelState.Idle) return;
             _reelState = BonusReelState.Rolling;
             _roll.Stop();
@@ -204,6 +214,7 @@ namespace HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom
         {
             _reelState = BonusReelState.Idle;
             ResultInfo = new BonusReelResultInfo();
+            if (IsDisposed) return;
 
             _roll.Stop();
             _result.Stop();

@@ -271,7 +271,7 @@ namespace FeiZhouHeiXingXing_3994
             //优先以算法是否为赠送局为主
             if (isInFreeSpin && !inFreeGive && !isTriggerResult)
             {
-                DebugUtils.LogError($"[G3993] 算法已结束赠送 OpenType={openType}，本地剩余 {ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes}。按算法结束免费。");
+                DebugUtils.LogError($"[G3994] 算法已结束赠送 OpenType={openType}，本地剩余 {ContentModel.Instance.FreeSpinTotalTimes - ContentModel.Instance.FreeSpinPlayTimes}。按算法结束免费。");
                 ContentModel.Instance.curReelStripsIndex = "BS";
                 ContentModel.Instance.nextReelStripsIndex = "BS";
                 ContentModel.Instance.isFreeSpinFinish = true;
@@ -384,6 +384,9 @@ namespace FeiZhouHeiXingXing_3994
                         ContentModel.Instance.FreeSpinTotalTimes = totalFreeTime;
                         ContentModel.Instance.FreeSpinPlayTimes = 0;
                         ContentModel.Instance.freeSpinTotalWinCoins = 0;
+                        // 记录触发局的线奖，断电重连结算时按「展示分 + 免费累计赢 + 触发局赢」合入
+                        ContentModel.Instance.triggerWinCredit = ContentModel.Instance.baseGameWinCredit;
+                        ContentModel.Instance.gameNumberFreeSpinTrigger = MainModel.Instance.gameNumber;
 
                         // 立即更新剩余次数显示 修改代码
                         ContentModel.Instance.ShowFreeSpinRemainTime = totalFreeTime;
@@ -1128,6 +1131,23 @@ namespace FeiZhouHeiXingXing_3994
         {
             long absNum = Math.Abs((long)num);
             return (int)((absNum / 10000) % 10);
+        }
+
+        #endregion
+
+        #region 在线彩金
+
+        /// <summary>这一把的编号。只有联网彩金或免费压栈要读时才拼。</summary>
+        public string EnsureGameGuid()
+        {
+            ContentModel cm = ContentModel.Instance;
+            if (!string.IsNullOrEmpty(cm.curGameGuid))
+                return cm.curGameGuid;
+
+            string machineId = string.IsNullOrEmpty(SBoxModel.Instance.MachineId) ? "00000000" : SBoxModel.Instance.MachineId;
+            string algorithmVer = string.IsNullOrEmpty(SBoxModel.Instance.AlgorithmVer) ? "0_0_0" : SBoxModel.Instance.AlgorithmVer.Replace(".", "_");
+            cm.curGameGuid = $"{MainModel.Instance.gameID}-{cm.curGameCreatTimeMS}-{machineId}-A{algorithmVer}";
+            return cm.curGameGuid;
         }
 
         #endregion

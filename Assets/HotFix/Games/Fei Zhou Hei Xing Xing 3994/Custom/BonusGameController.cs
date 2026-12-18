@@ -70,6 +70,12 @@ namespace HotFix.Games.Fei_Zhou_Hei_Xing_Xing_3994.Custom
         /// <summary> 一次BonusGame游戏 </summary>
         public IEnumerator BonusGameOnce(List<BonusReelController> reelControllers, Action onOnceCompleted)
         {
+            if (reelControllers == null || reelControllers.Count == 0)
+            {
+                onOnceCompleted?.Invoke();
+                yield break;
+            }
+
             int completedCount = 0;
             int totalCount = reelControllers.Count;
             bool isCompleted = false;

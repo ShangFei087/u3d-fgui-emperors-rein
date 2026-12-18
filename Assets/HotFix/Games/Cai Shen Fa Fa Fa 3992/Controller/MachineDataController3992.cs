@@ -1,4 +1,3 @@
-using FeiZhouHeiXingXing_3994;
 using GameMaker;
 using GameUtil;
 using Newtonsoft.Json;
@@ -12,6 +11,16 @@ using UnityEngine;
 
 namespace CaiShenFaFaFa_3992
 {
+    public enum SpinDataType
+    {
+        None,
+        AlwaysWin,
+        Normal,
+        FreeSpin,
+        BonusSpin,
+        Jackpot,
+        BigWin
+    }
     public class MachineDataController3992 : MonoSingleton<MachineDataController3992>
     {
         private enum OpenType
@@ -195,6 +204,7 @@ namespace CaiShenFaFaFa_3992
             }
 
             ContentModel.Instance.strDeckRowCol = strDeckRowCol;
+            Debug.Log("strDeckRowCol: " + strDeckRowCol);
 
             //IDVec 
             for (int i = 0; i < lineNum; i++)
@@ -276,9 +286,9 @@ namespace CaiShenFaFaFa_3992
             }
 
             List<int> deckRowCol = SlotTool.GetDeckRowCol(strDeckRowCol);
-            int wild = CustomModel.Instance.symbolNumber[9];
-            int scatter = CustomModel.Instance.symbolNumber[10];
-            const int bonus = 11;
+            int wild = CustomModel.Instance.symbolNumber[8];
+            int scatter = CustomModel.Instance.symbolNumber[9];
+            const int bonus = 10;
 
             //判断免费奖
             if (CustomModel.Instance.FreeGameConfig.IsHasFreeGame && !CustomModel.Instance.FreeGameConfig.IsScatterInLine)
@@ -392,7 +402,7 @@ namespace CaiShenFaFaFa_3992
                     }
                     else
                     {
-                        DebugUtils.LogError($"[G3994][CheckBonus] 校验不一致，算法回ResultType={resultType} ，本地计算isBonus={isBonus}");
+                        DebugUtils.LogError($"[G3992][CheckBonus] 校验不一致，算法回ResultType={resultType} ，本地计算isBonus={isBonus}");
                     }
                 }
             }
@@ -428,9 +438,9 @@ namespace CaiShenFaFaFa_3992
             List<List<int>> deckColRow = isInFreeSpin ? GetDeckColRow(strDeckRowCol) : SlotTool.GetDeckColRow03(strDeckRowCol);
 
             // 获取特殊图标
-            const int bonus = 11;
-            int wild = CustomModel.Instance.symbolNumber[9];
-            int scatter = CustomModel.Instance.symbolNumber[10];
+            const int bonus = 10;
+            int wild = CustomModel.Instance.symbolNumber[8];
+            int scatter = CustomModel.Instance.symbolNumber[9];
 
             int colCount = CustomModel.Instance.column;
             int calcTotalWin = 0; // 本地累计的总赢分（用于和服务器回包对比）
@@ -438,7 +448,7 @@ namespace CaiShenFaFaFa_3992
             List<PayTableSymbolInfo> payTable = CustomModel.Instance.payTableSymbolWin; // 赔率表
             if (deckColRow == null || deckColRow.Count == 0 || winLinesRule == null || payTable == null)
             {
-                DebugUtils.LogError("[G3994][CheckGameResult] 数据为空，无法校验中奖结果。");
+                DebugUtils.LogError("[G3992][CheckGameResult] 数据为空，无法校验中奖结果。");
                 return;
             }
 
@@ -500,9 +510,9 @@ namespace CaiShenFaFaFa_3992
 
             int diff = Math.Abs(calcTotalWin - totalWin); // 计算本地校验值与算法差值
             if (diff != 0)
-                DebugUtils.LogError($"[G3994][CheckGameResult] 中奖校验不一致，算法回包={totalWin}，本地计算={calcTotalWin}");
+                DebugUtils.LogError($"[G3992][CheckGameResult] 中奖校验不一致，算法回包={totalWin}，本地计算={calcTotalWin}");
             else
-                DebugUtils.Log($"[G3994][CheckGameResult] 校验通过，TotalWin={totalWin}");
+                DebugUtils.Log($"[G3992][CheckGameResult] 校验通过，TotalWin={totalWin}");
         }
 
         private int GetLineOdds(int symbolType, int hitCount)

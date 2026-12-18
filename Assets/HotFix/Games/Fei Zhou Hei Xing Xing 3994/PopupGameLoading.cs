@@ -208,7 +208,7 @@ namespace FeiZhouHeiXingXing_3994
             PageName[] pages =
             {
                 PageName.FeiZhouHeiXingXingPageGameMain, PageName.FeiZhouHeiXingXingPopupBigWin, PageName.FeiZhouHeiXingXingPopupSmallGameJackpotWin, PageName.FeiZhouHeiXingXingPopupFreeSpinResult, PageName.FeiZhouHeiXingXingPopupFreeSpinTrigger, PageName.FeiZhouHeiXingXingPopupSmallGameResult,
-                PageName.FeiZhouHeiXingXingPopupSmallGameTrigger,
+                PageName.FeiZhouHeiXingXingPopupSmallGameTrigger,PageName.FeiZhouHeiXingXingPopupOnlineJackpot
             };
 
             _preloadTotal = pages.Length;

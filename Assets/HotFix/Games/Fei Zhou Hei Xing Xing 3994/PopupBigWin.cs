@@ -159,9 +159,8 @@ namespace FeiZhouHeiXingXing_3994
         /// <summary> 清除Pag对象，避免造成多余的内存占用</summary>
         private void ClearPag()
         {
-            // _bigWinPag?.Dispose();
+            _bigWinPag?.Dispose();
             _bigWinPag = null;
-            if (_bigWinPag != null) _bigWinPag.StopWithDefaults();
         }
 
         /// <summary> 清除对Timers的事件监听，避免造成多余的内存占用</summary>

@@ -71,7 +71,8 @@ namespace CaiShenFaFaFa_3992
             InitUICom();
             BindPrefabs();
             preLoadedCallback?.Invoke();
-            if (PageManager.Instance.IndexOf(PageName.CaiShenFaFaFaPopupGameLoading) == 0) StartPreloadGamePagesThenOpenMain();
+            // if (PageManager.Instance.IndexOf(PageName.CaiShenFaFaFaPopupGameLoading) == 0) StartPreloadGamePagesThenOpenMain();
+            if (isOpen) StartPreloadGamePagesThenOpenMain();
         }
 
         /// <summary> 订阅事件，开启音乐，调用InitParam </summary>
