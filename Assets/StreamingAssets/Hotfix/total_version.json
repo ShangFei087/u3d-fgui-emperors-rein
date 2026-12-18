@@ -1,13 +1,53 @@
 {
-  "updated_at": 1787625717302,
+  "updated_at": 1796286835050,
   "data": [
     {
-      "agent_name": "EmperorsRein200",
+      "agent_name": "CnStyle",
       "app": "--",
-      "app_key": "ljz_debug_android_20260825104157",
+      "app_key": "CnStyle_release_machine_20261203163355",
+      "app_version": "1.7.0",
+      "version_suggest": null,
+      "hotfix_url": "./release/machine/1_7_0"
+    },
+    {
+      "agent_name": "CnStyle",
+      "app": "--",
+      "app_key": "CnStyle_debug_machine_20261203163335",
+      "app_version": "1.6.0",
+      "version_suggest": null,
+      "hotfix_url": "./debug/machine/1_6_0"
+    },
+    {
+      "agent_name": "Savage",
+      "app": "--",
+      "app_key": "Savage_release_machine_20260908164536",
+      "app_version": "1.5.0",
+      "version_suggest": null,
+      "hotfix_url": "./release/machine/1_5_0"
+    },
+    {
+      "agent_name": "Savage",
+      "app": "--",
+      "app_key": "Savage_debug_machine_20260908164531",
+      "app_version": "1.4.0",
+      "version_suggest": null,
+      "hotfix_url": "./debug/machine/1_4_0"
+    },
+    {
+      "agent_name": "Treasury",
+      "app": "--",
+      "app_key": "Treasury_release_machine_20260908164516",
+      "app_version": "1.3.0",
+      "version_suggest": null,
+      "hotfix_url": "./release/machine/1_3_0"
+    },
+    {
+      "agent_name": "Treasury",
+      "app": "--",
+      "app_key": "Treasury_debug_machine_20260810192219",
       "app_version": "1.2.0",
       "version_suggest": null,
-      "hotfix_url": "./debug/android/1_2_0"
+      "hotfix_url": "./debug/machine/1_2_0"
     },
     {
       "agent_name": "EmperorsRein200",

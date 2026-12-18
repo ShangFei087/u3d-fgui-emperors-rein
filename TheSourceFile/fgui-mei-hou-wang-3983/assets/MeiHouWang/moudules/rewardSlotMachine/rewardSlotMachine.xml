@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,625">
+  <displayList>
+    <component id="n2_dx91" name="reels" src="rhw3a1" fileName="moudules/rewardSlotMachine/Reels.xml" xy="0,0"/>
+  </displayList>
+</component>

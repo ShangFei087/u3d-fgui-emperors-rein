@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="551,133">
+  <displayList>
+    <image id="n1_x1z5" name="ng_bor_major" src="x1z532" fileName="images/gameMain/gameJackpot/ng_bor_major.png" xy="0,0"/>
+    <image id="n0_x1z5" name="ng_txt_major" src="x1z52v" fileName="images/gameMain/gameJackpot/ng_txt_major.png" xy="171,-39"/>
+    <list id="n2_x1z5" name="reels" xy="57,35" size="436,62" layout="row" overflow="hidden" align="center" vAlign="bottom">
+      <item url="ui://fi64ihvqx1z552"/>
+      <item url="ui://fi64ihvqx1z552"/>
+      <item url="ui://fi64ihvqx1z552"/>
+      <item url="ui://fi64ihvqx1z552"/>
+      <item url="ui://fi64ihvqx1z552"/>
+      <item url="ui://fi64ihvqx1z552"/>
+    </list>
+  </displayList>
+</component>

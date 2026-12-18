@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="820,70" extention="ProgressBar">
+  <ProgressBar/>
+  <displayList>
+    <component id="n0_x1z5" src="x1z5v" name="n0" xy="0,0" size="820,70">
+      <relation target="" sidePair="width,height"/>
+    </component>
+    <component id="n1_x1z5" src="x1z5w" name="bar" xy="0,0" size="820,70"/>
+  </displayList>
+</component>

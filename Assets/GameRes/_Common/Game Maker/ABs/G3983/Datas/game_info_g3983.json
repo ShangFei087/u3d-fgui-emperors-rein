@@ -1,0 +1,12 @@
+{
+	"game_id": 3983,
+	"game_name": "MeiHouWang3983",
+	"display_name": "美猴王",
+	"line_num": 25,
+	"bet_lst": [25, 50, 75, 100, 125, 150, 175, 200],
+	"win_level_multiple": {
+		"BIG": 15,
+		"HUGE": 30,
+		"MASSIVE": 50
+	}
+}

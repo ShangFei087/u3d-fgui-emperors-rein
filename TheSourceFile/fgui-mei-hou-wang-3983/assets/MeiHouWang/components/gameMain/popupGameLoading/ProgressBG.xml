@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="820,70">
+  <displayList>
+    <image id="n0_x1z5" name="n0" src="x1z55" fileName="images/popupGameLoading/load_bg_05.png" xy="8,11"/>
+    <image id="n1_x1z5" name="n1" src="x1z53" fileName="images/popupGameLoading/load_bg_03.png" xy="2,7"/>
+  </displayList>
+</component>

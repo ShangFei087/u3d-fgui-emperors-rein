@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// 主题静态配置：大厅页、启动页 FGUI、本主题 gameId 与 Loading 映射等。
@@ -86,6 +87,8 @@ public sealed class ThemeProfile
                 return Savage;
             case ThemeKind.Test:
                 return Test;
+            case ThemeKind.CnStyle:
+                return CnStyle;
             default:
                 throw new ArgumentOutOfRangeException(nameof(kind), kind, "未知 ThemeKind");
         }
@@ -127,6 +130,7 @@ public sealed class ThemeProfile
         [3999] = new[] { "GameRes/Games/Cai Fu Zhi Men 3999/" },
         [1700] = new[] { "GameRes/Games/Slot Zhu Zai Jin Bi 1700/" },
         [200] = new[] { "GameRes/Games/Emperors Rein 200/" },
+        [3983] = new[]{"GameRes/Games/Mei Hou Wang 3983/","GameRes/Panel/Panel3983/",},
     };
 
     /// <summary>无独立 gameId、任意正式/测试主题都不带的遗留目录。</summary>
@@ -198,5 +202,18 @@ public sealed class ThemeProfile
         PageName.TestHallMain,
         "GameRes/Halls/TestHall/");
 
-    public static IReadOnlyList<ThemeProfile> All { get; } = new[] { Treasury, Savage, Test };
+    /// <summary>CnStyle 主题：大厅 CnStyleHallMain，游戏 3990/3983/3992。</summary>
+    public static ThemeProfile CnStyle { get; } = new ThemeProfile(
+    ThemeKind.CnStyle,
+    PageName.CnStyleHallMain,
+    "TreasuryPageLaunch",
+    new[] { 3983 },
+    new Dictionary<int, PageName>
+    {
+        [3983] = PageName.MeiHouWangPopupGameLoading,
+    },
+    PageName.CnStyleHallMain,
+    "GameRes/Halls/CnStyleHall/");
+
+    public static IReadOnlyList<ThemeProfile> All { get; } = new[] { Treasury, Savage, Test, CnStyle };
 }

@@ -17,14 +17,14 @@ MonoBehaviour:
   isMock: 1
   isExpoMode: 1
   isUseProtectApplication: 0
-  platformName: ljz
-  gameTheme: Test
+  platformName: CnStyle
+  gameTheme: CnStyle
   launchFguiName: TreasuryPageLaunch
-  agentName: EmperorsRein200
-  appKey: ljz_debug_machine_20260828164706
-  appVersion: 1.2.0
+  agentName: CnStyle
+  appKey: CnStyle_debug_machine_20261203163335
+  appVersion: 1.6.0
   resourceServer: http://47.112.14.190/StandSlot
-  machineDebugUrl: 192.168.0.25
+  machineDebugUrl: 192.168.0.151
   reportUrl: http://192.168.3.152/api/game_log/send
   posterUrl: 
   logoUrl: ui://Native/eyeryparty

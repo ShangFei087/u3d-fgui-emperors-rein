@@ -197,9 +197,13 @@ namespace SBoxApi
          * 获取滚轮结果
          * pid:玩家id
          */
+        /// <summary>算法跑局时关掉每把 20101/20102 日志，避免十万局把控制台撑满。</summary>
+        public static bool QuietCoinPushLog;
+
         public static void CoinPushGetSpinResult(int pid)
         {
-            Debug.Log("SBoxIdea 20101");
+            if (!QuietCoinPushLog)
+                Debug.Log("SBoxIdea 20101");
             SBoxPacket sBoxPacket = new SBoxPacket(cmd: 20101, source: 1, target: 2, size: 1);
             sBoxPacket.data[0] = pid;
             SBoxIOEvent.AddListener(sBoxPacket.cmd, CoinPushGetSpinResultR);
@@ -255,7 +259,8 @@ namespace SBoxApi
          */
         public static void CoinPushGetSpinEnd(int pid)
         {
-            Debug.Log("SBoxIdea 20102：" + pid);
+            if (!QuietCoinPushLog)
+                Debug.Log("SBoxIdea 20102：" + pid);
 
             SBoxPacket sBoxPacket = new SBoxPacket(cmd: 20102, source: 1, target: 2, size: 1);
             sBoxPacket.data[0] = pid;

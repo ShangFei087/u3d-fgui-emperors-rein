@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <image id="n1_x1z5" name="n1" src="x1z529" fileName="images/gameMain/normalGame/ng_bor_left.png" xy="-9,1059"/>
+    <image id="n2_x1z5" name="n2" src="x1z52y" fileName="images/gameMain/normalGame/ng_bor_right.png" xy="1054,1061"/>
+    <image id="n0_x1z5" name="n0" src="x1z533" fileName="images/gameMain/normalGame/ng_bor_fgx.png" xy="225,1100"/>
+    <image id="n6_x1z5" name="n6" src="x1z533" fileName="images/gameMain/normalGame/ng_bor_fgx.png" xy="433,1100"/>
+    <image id="n7_x1z5" name="n7" src="x1z533" fileName="images/gameMain/normalGame/ng_bor_fgx.png" xy="640,1100"/>
+    <image id="n8_x1z5" name="n8" src="x1z533" fileName="images/gameMain/normalGame/ng_bor_fgx.png" xy="848,1100"/>
+    <image id="n3_x1z5" name="n3" src="x1z52x" fileName="images/gameMain/normalGame/ng_bor_up.png" xy="-22,1032"/>
+    <image id="n4_x1z5" name="n4" src="x1z528" fileName="images/gameMain/normalGame/ng_bor_down.png" xy="-9,1703"/>
+    <image id="n9_x1z5" name="n9" src="x1z52w" fileName="images/gameMain/normalGame/ng_txt_25.png" xy="0,1375"/>
+    <image id="n10_x1z5" name="n10" src="x1z52w" fileName="images/gameMain/normalGame/ng_txt_25.png" xy="1065,1375"/>
+  </displayList>
+</component>

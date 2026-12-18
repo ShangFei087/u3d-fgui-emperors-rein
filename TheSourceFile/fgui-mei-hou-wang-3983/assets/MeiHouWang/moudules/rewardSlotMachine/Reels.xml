@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,625">
+  <displayList>
+    <component id="n0_rhw3" name="reel1" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="27,3"/>
+    <component id="n1_rhw3" name="reel2" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="231,3"/>
+    <component id="n3_rhw3" name="reel3" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="436,3"/>
+    <component id="n4_rhw3" name="reel4" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="640,3"/>
+    <component id="n5_rhw3" name="reel5" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="846,3"/>
+    <component id="n6_rhw3" name="reel6" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="27,211"/>
+    <component id="n7_rhw3" name="reel7" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="231,211"/>
+    <component id="n8_rhw3" name="reel8" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="436,211"/>
+    <component id="n9_rhw3" name="reel9" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="640,211"/>
+    <component id="n10_rhw3" name="reel10" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="846,211"/>
+    <component id="n11_rhw3" name="reel11" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="27,419"/>
+    <component id="n12_rhw3" name="reel12" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="231,419"/>
+    <component id="n13_rhw3" name="reel13" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="436,419"/>
+    <component id="n14_rhw3" name="reel14" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="640,419"/>
+    <component id="n2_rhw3" name="reel15" src="rhw3a2" fileName="moudules/rewardSlotMachine/Reel.xml" xy="846,419"/>
+  </displayList>
+</component>

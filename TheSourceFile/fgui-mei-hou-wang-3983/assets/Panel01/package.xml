@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="fmcvo8hv">
+  <resources>
+    <image id="x1z51u" name="ng_txt_win1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z51w" name="ng_txt_ts1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z51y" name="ng_txt_credits1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z520" name="ng_txt_bet1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z521" name="ng_num_gnjm2.png" path="/images/SetPanel/" exported="true" scale="9grid" scale9grid="63,14,102,44"/>
+    <image id="x1z522" name="ng_num_gnjm1.png" path="/images/SetPanel/" exported="true"/>
+    <image id="x1z523" name="ng_icon_tb.png" path="/images/btn/" exported="true"/>
+    <image id="x1z524" name="ng_btn_ys.png" path="/images/btn/" exported="true"/>
+    <image id="x1z525" name="ng_btn_yltwk.png" path="/images/SetPanel/" exported="true"/>
+    <image id="x1z527" name="ng_btn_yltnk.png" path="/images/SetPanel/" exported="true"/>
+    <image id="x1z534" name="ng_btn_ylt.png" path="/images/SetPanel/" exported="true"/>
+    <image id="x1z535" name="ng_btn_subtrac.png" path="/images/btn/" exported="true"/>
+    <image id="x1z545" name="ng_btn_stop.png" path="/images/btn/" exported="true"/>
+    <image id="x1z546" name="ng_btn_stop-1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z549" name="ng_btn_spin.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54a" name="ng_btn_spin-1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54b" name="ng_btn_jy.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54d" name="ng_btn_help1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54e" name="ng_btn_hdan.png" path="/images/SetPanel/" exported="true"/>
+    <image id="x1z54f" name="ng_btn_function.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54g" name="ng_btn_back.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54k" name="ng_btn_auto-1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54l" name="ng_btn_add.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54m" name="ng_bor_bottom1.png" path="/images/btn/" exported="true"/>
+    <image id="x1z54y" name="ng_btn_auto.png" path="/images/btn/" exported="true"/>
+    <image id="x1z51d" name="ng_num_mil.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51e" name="ng_num_kil.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51f" name="ng_num_dot.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51g" name="ng_num_dollar.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51h" name="ng_num_com.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51i" name="ng_num_bil.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51j" name="ng_num_9.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51k" name="ng_num_8.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51l" name="ng_num_7.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51m" name="ng_num_6.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51n" name="ng_num_5.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51o" name="ng_num_4.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51p" name="ng_num_3.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51q" name="ng_num_2.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51r" name="ng_num_1.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z51s" name="ng_num_0.png" path="/images/FontPanel/" exported="true"/>
+    <image id="x1z526" name="ng_num_tril.png" path="/images/FontPanel/" exported="true"/>
+    <component id="x1z50" name="Panel.xml" path="/moudules/" exported="true"/>
+    <component id="x1z52" name="SetPanel.xml" path="/moudules/" exported="true"/>
+    <component id="x1z53" name="btnBetDown.xml" path="/components/button/"/>
+    <component id="x1z54" name="ButtonBetUp.xml" path="/components/button/"/>
+    <image id="x1z55" name="circle_24.png" path="/images/btn/"/>
+    <component id="x1z57" name="ButtonIntroduce.xml" path="/components/button/"/>
+    <component id="x1z58" name="ButtonHelp.xml" path="/components/button/"/>
+    <component id="x1z5a" name="ButtonSound.xml" path="/components/button/"/>
+    <component id="x1z5b" name="ButtonSpin.xml" path="/components/button/"/>
+    <component id="x1z5c" name="UntouchCircleSpinBtn.xml" path="/components/mask/"/>
+    <font id="x1z5g" name="FontPanel.fnt" path="/Font/" exported="true"/>
+    <image id="x1z5h" name="btn_exhibition_01.png" path="/images/exhibition/" exported="true"/>
+    <image id="x1z5i" name="btn_exhibition_02.png" path="/images/exhibition/" exported="true"/>
+    <image id="x1z5j" name="ng_Below the button.png" path="/images/exhibition/" exported="true"/>
+    <image id="x1z5k" name="txt_close.png" path="/images/exhibition/" exported="true"/>
+    <image id="x1z5l" name="txt_open.png" path="/images/exhibition/" exported="true"/>
+    <component id="x1z5o" name="ButtonColDown.xml" path="/moudules/Exhibition/" exported="true"/>
+    <component id="x1z5p" name="ButtonColUp.xml" path="/moudules/Exhibition/" exported="true"/>
+    <component id="x1z5q" name="ButtonExhibition.xml" path="/moudules/Exhibition/" exported="true"/>
+    <component id="x1z5r" name="ReelBtn.xml" path="/moudules/Exhibition/" exported="true"/>
+    <component id="x1z5s" name="ExhibitionPanel.xml" path="/moudules/Exhibition/" exported="true"/>
+    <image id="x1z5t" name="ng_bor_smsk.png" path="/images/instructions/" exported="true"/>
+    <image id="x1z5u" name="ng_btn_hdyx.png" path="/images/instructions/" exported="true"/>
+    <image id="x1z5v" name="ng_btn_hdyx2.png" path="/images/instructions/" exported="true"/>
+    <image id="x1z5w" name="ng_btn_left、right.png" path="/images/instructions/" exported="true"/>
+    <image id="x1z5x" name="ng_img_wxz.png" path="/images/instructions/" exported="true"/>
+    <image id="x1z5y" name="ng_img_xz.png" path="/images/instructions/" exported="true"/>
+    <image id="x1z5z" name="PayTable1.png" path="/images/instructions/introduce/" exported="true"/>
+    <component id="x1z510" name="Instructions.xml" path="/moudules/" exported="true"/>
+    <component id="x1z512" name="BtnBackGame.xml" path="/moudules/payTable1/" exported="true"/>
+    <component id="x1z513" name="BtnNext.xml" path="/moudules/payTable1/" exported="true"/>
+    <component id="x1z514" name="Introduce.xml" path="/moudules/payTable1/" exported="true"/>
+    <component id="x1z515" name="ButtonBack.xml" path="/components/button/"/>
+    <component id="x1z516" name="SobudSlider_grip.xml" path="/components/button/SetPanel/"/>
+    <component id="x1z517" name="SobudSliderBack.xml" path="/components/button/SetPanel/"/>
+    <component id="x1z519" name="SobudSlider_grip.xml" path="/components/button/"/>
+    <component id="x1z51a" name="SobudSlider.xml" path="/components/button/"/>
+    <component id="idix4z" name="untouch.xml" path="/components/" exported="true"/>
+    <component id="dx9150" name="anchorCom.xml" path="/components/" exported="true"/>
+  </resources>
+  <publish name="" path="../../Assets/GameRes/Panel/Panel3983/FGUIs" packageCount="2"/>
+</packageDescription>

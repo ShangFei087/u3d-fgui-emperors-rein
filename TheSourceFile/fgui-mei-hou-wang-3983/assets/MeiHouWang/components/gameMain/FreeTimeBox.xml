@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="350,100">
+  <displayList>
+    <image id="n0_x1z5" name="n0" src="x1z55z" fileName="images/gameMain/freeGame/fg_txt_free spins.png" xy="-7,25"/>
+    <text id="n1_x1z5" name="TimeNum" xy="250,25" size="85,50" font="ui://fi64ihvqx1z56y" fontSize="12" autoSize="none" text="99"/>
+  </displayList>
+</component>

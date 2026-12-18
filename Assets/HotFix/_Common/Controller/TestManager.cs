@@ -305,6 +305,18 @@ public class TestManager : Singleton<TestManager>
         goAutoMode.onClick.Clear();
         goAutoMode.onClick.Add(OnClickAutoMode);
 
+        GObject algoBenchItem = glstMenu.GetChild("algoBench");
+        if (algoBenchItem == null)
+        {
+            algoBenchItem = glstMenu.AddItemFromPool("ui://9ffscgs4eiu2ns");
+            algoBenchItem.name = "algoBench";
+            GObject algoTitle = algoBenchItem.asCom.GetChild("n3");
+            if (algoTitle != null)
+                algoTitle.asButton.title = "AlgoBench";
+        }
+        algoBenchItem.onClick.Clear();
+        algoBenchItem.onClick.Add(OnClickAlgoBench);
+
         //调控窗口
         goTableControl = glstMenu.GetChild("tablecontrol").asCom;
         goTableControl.onClick.Clear();
@@ -1013,6 +1025,11 @@ public class TestManager : Singleton<TestManager>
     #region AutoMode
     const int AUTO_MODE_MAX_SPINS = 100000;
     int autoModeSpinCount = 0;
+
+    public void OnClickAlgoBench()
+    {
+        AlgoBenchController.Open();
+    }
 
     public void OnClickAutoMode()
     {

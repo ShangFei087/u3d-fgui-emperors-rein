@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="350,100">
+  <displayList>
+    <image id="n0_x1z5" name="n0" src="x1z56f" fileName="images/gameMain/bonusGame/sg_txt_respin.png" xy="-3,21"/>
+    <text id="n1_x1z5" name="n1" xy="275,25" size="40,50" font="ui://fi64ihvqx1z56y" fontSize="12" text="3"/>
+  </displayList>
+</component>

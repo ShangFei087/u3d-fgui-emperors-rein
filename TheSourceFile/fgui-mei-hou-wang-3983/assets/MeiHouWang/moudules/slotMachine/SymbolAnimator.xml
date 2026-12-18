@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="220,220">
+  <displayList>
+    <loader id="n0_gxp8" name="image" xy="110,110" pivot="0.5,0.5" anchor="true" size="234,220" url="ui://fi64ihvqmlbbaa" align="center" vAlign="middle" autoSize="true"/>
+  </displayList>
+</component>

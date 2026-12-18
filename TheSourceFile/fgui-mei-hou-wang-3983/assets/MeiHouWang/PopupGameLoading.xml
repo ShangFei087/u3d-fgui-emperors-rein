@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <image id="n0_x1z5" name="load_bg_01" src="x1z51" fileName="images/popupGameLoading/load_bg_01.png" xy="0,0"/>
+    <image id="n4_x1z5" name="oad_bg_logo_K" src="x1z56" fileName="images/popupGameLoading/load_bg_logo_K.png" xy="87,124"/>
+    <loader id="n1_x1z5" name="Logo" xy="492,281" pivot="0.5,0.5" anchor="true" size="799,337" url="ui://fi64ihvqx1z59" align="center" vAlign="middle" autoSize="true"/>
+    <component id="n12_mlbb" name="anchorLogoEff" src="gxp87s" fileName="components/anchorCom.xml" xy="492,281"/>
+    <image id="n5_x1z5" name="load_bg_logo_K2" src="x1z57" fileName="images/popupGameLoading/load_bg_logo_K2.png" xy="464,362"/>
+    <image id="n8_x1z5" name="load_bg_02" src="x1z52" fileName="images/popupGameLoading/load_bg_02.png" xy="0,1445" visible="false"/>
+    <component id="n11_gxp8" name="anchorNpc" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <image id="n7_x1z5" name="load_img_ty" src="x1z5a" fileName="images/popupGameLoading/load_img_ty.png" xy="148,1656"/>
+    <component id="n6_x1z5" name="progress" src="x1z5x" fileName="components/popupGameLoading/ProgressBar1.xml" xy="126,1682">
+      <ProgressBar max="1"/>
+    </component>
+    <component id="n13_mlbb" name="anchorProgressbarTailingEff" src="gxp87s" fileName="components/anchorCom.xml" xy="147,1718"/>
+    <text id="n9_x1z5" name="textLoading" xy="380,1687" size="295,60" font="ui://fi64ihvqx1z51b" fontSize="12" align="center" vAlign="middle" leading="0" letterSpacing="-16" autoSize="none" text="0%"/>
+    <loader id="n10_x1z5" name="load_txt_loading" xy="535,1778" pivot="0.5,0.5" anchor="true" size="254,26" url="ui://fi64ihvqx1z519" autoSize="true"/>
+  </displayList>
+</component>

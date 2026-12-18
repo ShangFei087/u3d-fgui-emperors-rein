@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="7d1y4yt2">
+  <resources>
+    <component id="zs100" name="ButtonCard.xml" path="/components/" exported="true"/>
+    <component id="zs101" name="CnStyleHallMain.xml" path="/" exported="true"/>
+  </resources>
+  <publish name="CnStyleHall" path="../../Assets/GameRes/Halls/CnStyleHall/FGUIs" packageCount="2"/>
+</packageDescription>

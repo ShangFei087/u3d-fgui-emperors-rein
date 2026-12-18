@@ -17,6 +17,7 @@
       <item url="ui://9ffscgs4eiu2nu" name="selectProject"/>
       <item url="ui://9ffscgs4eiu2ns" name="autoMode"/>
       <item url="ui://9ffscgs4ek7so0" name="tablecontrol"/>
+      <item url="ui://9ffscgs4abch02" name="algoBench"/>
     </list>
   </displayList>
 </component>

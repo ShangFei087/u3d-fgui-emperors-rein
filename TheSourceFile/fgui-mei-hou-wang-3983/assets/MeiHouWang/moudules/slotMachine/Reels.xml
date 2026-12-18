@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1100,600" overflow="hidden">
+  <displayList>
+    <component id="n0_gxp8" name="reel1" src="gxp87n" fileName="moudules/slotMachine/Reel.xml" xy="23,0"/>
+    <component id="n1_gxp8" name="reel2" src="gxp87n" fileName="moudules/slotMachine/Reel.xml" xy="230,0"/>
+    <component id="n2_gxp8" name="reel3" src="gxp87n" fileName="moudules/slotMachine/Reel.xml" xy="439,0"/>
+    <component id="n3_gxp8" name="reel4" src="gxp87n" fileName="moudules/slotMachine/Reel.xml" xy="645,0"/>
+    <component id="n4_gxp8" name="reel5" src="gxp87n" fileName="moudules/slotMachine/Reel.xml" xy="857,0"/>
+  </displayList>
+</component>

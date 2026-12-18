@@ -11,4 +11,6 @@ public enum ThemeKind
 
     /// <summary>测试大厅（TestHall，可进全部已配置子游戏；仅调试用）</summary>
     Test = 2,
+    /// <summary>中国风大厅（CnStyle，游戏3990-中国古道/3983-美猴王/3992-财神发发发2）</summary>
+    CnStyle = 3,
 }

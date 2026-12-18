@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="208,208">
+  <displayList>
+    <loader id="n0_rhw3" name="image" xy="104,104" pivot="0.5,0.5" anchor="true" size="200,200" url="ui://fi64ihvqgxp875" align="center" vAlign="middle" fill="scale">
+      <relation target="" sidePair="center-center,middle-middle"/>
+    </loader>
+  </displayList>
+</component>

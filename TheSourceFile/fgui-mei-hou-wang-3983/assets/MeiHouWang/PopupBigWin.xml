@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1080,1920">
+  <displayList>
+    <component id="n1_nyj8" name="anchorBigWin" src="gxp87s" fileName="components/anchorCom.xml" xy="539,959"/>
+    <text id="n2_nyj8" name="txtWin" xy="109,1254" size="862,158" font="ui://fi64ihvqnyj880" fontSize="30" align="center" vAlign="middle" leading="0" letterSpacing="-30" autoSize="none" text="999,999"/>
+  </displayList>
+</component>

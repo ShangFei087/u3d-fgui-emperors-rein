@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="242,29">
+  <displayList>
+    <image id="n2_x1z5" name="n2" src="x1z527" fileName="images/SetPanel/ng_btn_yltnk.png" xy="13,7"/>
+    <image id="n1_x1z5" name="n1" src="x1z525" fileName="images/SetPanel/ng_btn_yltwk.png" xy="0,0"/>
+  </displayList>
+</component>

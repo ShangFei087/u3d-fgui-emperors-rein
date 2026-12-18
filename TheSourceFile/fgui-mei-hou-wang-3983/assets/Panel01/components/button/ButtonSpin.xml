@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="208,211">
+  <controller name="button" pages="0,spin,1,stop,2,auto,3,hui" selected="0">
+    <action type="play_transition" fromPage="" toPage="0" transition="stop"/>
+    <action type="play_transition" fromPage="" toPage="1" transition="spin"/>
+    <action type="play_transition" fromPage="" toPage="2" transition="auto"/>
+    <action type="play_transition" fromPage="" toPage="3" transition="hui"/>
+  </controller>
+  <displayList>
+    <loader id="n2_x1z5" name="hui" xy="0,0" size="208,211" url="ui://fmcvo8hvx1z54a" autoSize="true"/>
+    <loader id="n0_x1z5" name="normal" xy="0,0" size="208,211" url="ui://fmcvo8hvx1z549" autoSize="true"/>
+  </displayList>
+  <transition name="spin">
+    <item time="0" type="Icon" target="n0_x1z5" value="ui://fmcvo8hvx1z549"/>
+    <item time="0" type="Icon" target="n2_x1z5" value="ui://fmcvo8hvx1z54a"/>
+    <item time="0" type="Visible" target="n0_x1z5" value="true"/>
+  </transition>
+  <transition name="stop">
+    <item time="0" type="Icon" target="n0_x1z5" value="ui://fmcvo8hvx1z545"/>
+    <item time="0" type="Icon" target="n2_x1z5" value="ui://fmcvo8hvx1z546"/>
+    <item time="0" type="Visible" target="n0_x1z5" value="true"/>
+  </transition>
+  <transition name="auto">
+    <item time="0" type="Icon" target="n0_x1z5" value="ui://fmcvo8hvx1z54y"/>
+    <item time="0" type="Icon" target="n2_x1z5" value="ui://fmcvo8hvx1z54k"/>
+    <item time="0" type="Visible" target="n0_x1z5" value="true"/>
+  </transition>
+  <transition name="hui">
+    <item time="0" type="Visible" target="n0_x1z5" value="false"/>
+  </transition>
+</component>

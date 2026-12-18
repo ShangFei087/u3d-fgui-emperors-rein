@@ -101,6 +101,7 @@ MonoBehaviour:
   reelIndex: 0
   state: 0
   symbolList: []
+  fguiPoolHelper: {fileID: 0}
 --- !u!1 &1134754703683599810
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,6 +238,7 @@ MonoBehaviour:
   reelIndex: 0
   state: 0
   symbolList: []
+  fguiPoolHelper: {fileID: 0}
 --- !u!1 &2247083960752332964
 GameObject:
   m_ObjectHideFlags: 0
@@ -326,6 +328,7 @@ MonoBehaviour:
   reelIndex: 0
   state: 0
   symbolList: []
+  fguiPoolHelper: {fileID: 0}
 --- !u!1 &3385845106552474687
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,7 +411,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3735317546338181144}
-  - component: {fileID: 5864498730149156088}
+  - component: {fileID: 4558823942038503634}
   m_Layer: 0
   m_Name: Panel
   m_TagString: Untagged
@@ -430,7 +433,7 @@ Transform:
   m_Father: {fileID: 4939312258636748561}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5864498730149156088
+--- !u!114 &4558823942038503634
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -439,7 +442,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4174703301068901457}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: db8c38424dc036c45a42a97ba58d3b84, type: 3}
+  m_Script: {fileID: 11500000, guid: 1523f8de7c2d7c0449b6b305e066bae2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   IntroduceIndex: 0
@@ -453,7 +456,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7568535558889820515}
-  - component: {fileID: 5693993662622639380}
+  - component: {fileID: 2282828588525184089}
   m_Layer: 0
   m_Name: Slot Machine
   m_TagString: Untagged
@@ -476,7 +479,7 @@ Transform:
   m_Father: {fileID: 4939312258636748561}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5693993662622639380
+--- !u!114 &2282828588525184089
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -674,6 +677,7 @@ MonoBehaviour:
   reelIndex: 0
   state: 0
   symbolList: []
+  fguiPoolHelper: {fileID: 0}
 --- !u!1 &6584009789117728188
 GameObject:
   m_ObjectHideFlags: 0
@@ -726,6 +730,8 @@ MonoBehaviour:
   strDeckRowCol: 
   isFreeSlotTip: 0
   isReelsSlowMotion: 0
+  isPantherWin: 0
+  pantherBonusWin: 0
   curReelStripsIndex: BS
   nextReelStripsIndex: BS
   isFreeSpinTrigger: 0
@@ -733,6 +739,7 @@ MonoBehaviour:
   isFreeSpinFinish: 0
   freeSpinAddNum: 0
   freeSpinTotalWinCredit: 0
+  triggerWinCredit: 0
   gameNumberFreeSpinTrigger: 0
   winFreeSpinTriggerOrAddCopy:
     earnCredit: 0
@@ -748,6 +755,11 @@ MonoBehaviour:
   isSmallGameTrigger: 0
   isSmallGameSpin: 0
   isSmallGameFinish: 0
+  BonusData: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  isJackpotGame: 0
+  JPTypeArray: 
+  JPBetArray: 
+  TotalJackpotBet: 0
   mUIGrandJp:
     name: JPGrand
     id: 0
@@ -1040,6 +1052,7 @@ MonoBehaviour:
   reelIndex: 0
   state: 0
   symbolList: []
+  fguiPoolHelper: {fileID: 0}
 --- !u!1 &8359397282308937984
 GameObject:
   m_ObjectHideFlags: 0

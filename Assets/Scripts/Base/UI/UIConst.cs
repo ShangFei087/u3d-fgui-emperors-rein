@@ -84,7 +84,7 @@ public class UIConst
             [PageName.TestHallMain] = new object[] { "Assets/GameRes/Halls/TestHall/FGUIs", "TestHall.TestHallMain" },
             [PageName.TreasuryHallMain] =new object[] { "Assets/GameRes/Halls/TreasuryHall/FGUIs", "TreasuryHall.TreasuryHallMain" },
             [PageName.SavageHallMain] = new object[] { "Assets/GameRes/Halls/SavageHall/FGUIs", "SavageHall.SavageHallMain" },
-
+            [PageName.CnStyleHallMain] = new object[] { "Assets/GameRes/Halls/CnStyleHall/FGUIs", "CnStyleHall.CnStyleHallMain" },
 
             // 推币机帝国之辉
             [PageName.PusherEmperorsReinPopupERGameLoading] =
@@ -284,6 +284,24 @@ public class UIConst
                 new object[] { "Assets/GameRes/Games/Huo Yan Gong Niu 3995/FGUIs", "HuoYanGongNiu_3995.PopupJackpotExit" },
             [PageName.HuoYanGongNiuPopupBigWin] =
                 new object[] { "Assets/GameRes/Games/Huo Yan Gong Niu 3995/FGUIs", "HuoYanGongNiu_3995.PopupBigWin" },
+
+            //美猴王 3983
+            [PageName.MeiHouWangPopupGameLoading] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupGameLoading" },
+            [PageName.MeiHouWangPageGameMain] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PageGameMain" },
+            [PageName.MeiHouWangPopupBigWin] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupBigWin" },
+            [PageName.MeiHouWangPopupFreeSpinTrigger] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupFreeSpinTrigger" },
+            [PageName.MeiHouWangPopupFreeSpinExit] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupFreeSpinResult" },
+            [PageName.MeiHouWangPopupSmallGameTrigger] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupSmallGameTrigger" },
+            [PageName.MeiHouWangPopupSmallGameResult] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupSmallGameResult" },
+            [PageName.MeiHouWangPopupSmallGameJackpotWin] =
+                new object[] { "Assets/GameRes/Games/Mei Hou Wang 3983/FGUIs", "MeiHouWang_3983.PopupSmallGameJackpotWin" },
         };
     }
 }
@@ -327,6 +345,8 @@ public enum PageName
     TreasuryHallMain,
     //动物大厅
     SavageHallMain,
+    //中国风
+    CnStyleHallMain,
 
     // 推币机-帝国之辉
     PusherEmperorsReinPageERGameMain,
@@ -460,6 +480,17 @@ public enum PageName
     HuoYanGongNiuPopupJackpotExit,
     HuoYanGongNiuPopupBigWin,
 
+    //美猴王Mei Hou Wang 3983
+    MeiHouWangPopupFreeSpinExit,
+    MeiHouWangPopupFreeSpinTrigger,
+    MeiHouWangPopupGameLoading,
+    MeiHouWangPageGameMain,
+    MeiHouWangPopupJackpotTrigger,
+    MeiHouWangPopupJackpotResult,
+    MeiHouWangPopupJackpotExit,
+    MeiHouWangPopupBigWin,
+    MeiHouWangPopupSmallGameTrigger,
+    MeiHouWangPopupSmallGameResult,
+    MeiHouWangPopupSmallGameJackpotWin,
 
- 
 }
